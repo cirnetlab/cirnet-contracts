@@ -21,6 +21,9 @@ const BROWSER: &str = "contracts/browser";
 const OPENAPI: &str = "contracts/api/openapi.json";
 const MANIFEST: &str = "contracts/manifest.json";
 const PROFILE_SOURCE: &str = "contracts/profiles.json";
+const CODEGEN: &str = "tools/codegen";
+const LEGACY_CODEGEN: &str = "contracts/codegen";
+const DESIGN_PARITY: &str = "tests/fixtures/design";
 const PROJECTED_CATALOGS: [&str; 2] = [
     "contracts/design-models/physical-parts.v1.json",
     "contracts/design-models/signal-port-catalog.json",
@@ -78,8 +81,14 @@ pub fn generate(
 ) -> Result<()> {
     let output = new_external_output(root, output_root)?;
     let source = Source(fs::canonicalize(root)?);
-    let emitter = source.file("contracts/codegen/generate_typescript_contracts.mjs")?;
-    let (artifacts, bundles) = project(&source, openapi)?;
+    let codegen = if source.has_path(CODEGEN)? {
+        CODEGEN
+    } else {
+        LEGACY_CODEGEN
+    };
+    let emitter = source.file(format!("{codegen}/generate_typescript_contracts.mjs"))?;
+    let semantics = format!("{codegen}/check_circuit_graph_v13.mjs");
+    let (artifacts, bundles) = project(&source, openapi, &semantics)?;
     let parent = output.parent().expect("validated output parent");
     let stage = tempfile::Builder::new()
         .prefix(".cirnet-sdk-")
@@ -137,6 +146,14 @@ fn require_absent(output: &Path) -> Result<()> {
 struct Source(PathBuf);
 
 impl Source {
+    fn has_path(&self, relative: &str) -> io::Result<bool> {
+        match fs::symlink_metadata(self.0.join(relative)) {
+            Ok(_) => Ok(true),
+            Err(error) if error.kind() == io::ErrorKind::NotFound => Ok(false),
+            Err(error) => Err(error),
+        }
+    }
+
     fn path(&self, relative: impl AsRef<Path>) -> Result<PathBuf> {
         let relative = relative.as_ref();
         if !relative
@@ -250,7 +267,7 @@ fn check_schema_coverage(
     Ok(())
 }
 
-fn project(source: &Source, openapi: Option<&Path>) -> Result<(Artifacts, Value)> {
+fn project(source: &Source, openapi: Option<&Path>, semantics: &str) -> Result<(Artifacts, Value)> {
     let manifest: Manifest = serde_json::from_slice(&source.read(MANIFEST)?)?;
     check_manifest(source, &manifest.contracts)?;
     let registry = Registry::load(&source.0)?;
@@ -310,7 +327,7 @@ fn project(source: &Source, openapi: Option<&Path>) -> Result<(Artifacts, Value)
     catalog::project(source, &registry, &mut artifacts)?;
     project_fixtures(source, public_names, &mut artifacts)?;
     let bundles = Value::Object(bundles);
-    let fingerprint = fingerprints(source, &manifest.contracts, &bundles, &artifacts)?;
+    let fingerprint = fingerprints(source, &manifest.contracts, &bundles, &artifacts, semantics)?;
     add_json(
         &mut artifacts,
         "contracts/fingerprints.json",
@@ -394,13 +411,20 @@ fn project_fixtures(
         ("contracts/fixtures", ""),
         ("contracts/design-models/fixtures", ""),
         ("contracts/fixtures/capture", "capture-"),
+        (DESIGN_PARITY, ""),
     ] {
+        if folder == DESIGN_PARITY && !source.has_path(folder)? {
+            continue;
+        }
         for path in json_files(source, &source.path(folder)?, false)? {
             let name = path
                 .file_name()
                 .and_then(|n| n.to_str())
                 .ok_or("Non-UTF-8 fixture name")?;
             let output = format!("{BROWSER}/fixtures/{prefix}{name}");
+            if artifacts.contains_key(&output) {
+                return Err(format!("Multiple source fixtures project to {output}").into());
+            }
             if folder == "contracts/fixtures" {
                 let mut fixture = read_json(&source.contained(&path)?)?;
                 if let Some(cases) = fixture.get_mut("cases") {
@@ -434,15 +458,12 @@ fn fingerprints(
     entries: &[Entry],
     bundles: &Value,
     artifacts: &Artifacts,
+    semantics: &str,
 ) -> Result<Value> {
     let canonical: BTreeSet<_> = entries
         .iter()
         .map(Entry::native_source_path)
-        .chain([
-            MANIFEST,
-            PROFILE_SOURCE,
-            "contracts/codegen/check_circuit_graph_v13.mjs",
-        ])
+        .chain([MANIFEST, PROFILE_SOURCE, semantics])
         .collect();
     let mut source = Sha256::new();
     for name in canonical {

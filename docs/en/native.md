@@ -38,10 +38,10 @@ From the Contracts checkout in PowerShell with the pinned MSVC toolchain, alloca
 Remove-Item Env:CARGO_TARGET_DIR -ErrorAction SilentlyContinue
 $env:CIRNET_ARTIFACTS_SESSION = node tools/artifact-paths/artifact-paths.mjs
 $bundle = Join-Path $env:CIRNET_ARTIFACTS_SESSION 'contracts-native'
-node scripts/package-native.mjs $bundle
+node tools/packaging/package-native.mjs $bundle
 $receipt = Get-Content -Raw (Join-Path $bundle "contracts-native-manifest.json") | ConvertFrom-Json
 $target = Join-Path $env:CIRNET_ARTIFACTS_SESSION "contracts-native-target"
-node scripts/check-native-package.mjs $bundle (Join-Path $target ("package/" + $receipt.crate.filename))
+node tools/verification/check-native-package.mjs $bundle (Join-Path $target ("package/" + $receipt.crate.filename))
 ~~~
 
 The build uses locked Cargo dependencies and the static MSVC CRT. The `python-tests` feature stays disabled. The bundle contains `bin/cirnet-contracts.exe`, canonical runtime schema and catalog resources, and `contracts-native-manifest.json` with the source SHA-256, available Git revision, worktree state, toolchain and SHA-256 inventory. Point `CIRNET_CONTRACTS_ROOT` to the bundle's `resources` directory. Run `validate` against that directory and use `descriptor` to read the embedded RPC schema. The bundle requires no compiler, Node or Python to execute.
@@ -76,7 +76,7 @@ cargo run --locked --release -- generate-sdk "$repo" "$sdk_projection" "$CIRNET_
 node packages/public-sdk/scripts/build.mjs --source "$sdk_projection/contracts/browser" \
   --node-tools "$CIRNET_SDK_NODE_TOOLS" --output "$CIRNET_ARTIFACTS_SESSION/native-sdk-dist"
 export CIRNET_ARTIFACT_PATHS_MODULE="$(node --input-type=module -e 'import {resolve} from "node:path"; import {pathToFileURL} from "node:url"; console.log(pathToFileURL(resolve("tools/artifact-paths/cirnet_artifact_paths/artifact-paths.mjs")).href)')"
-node scripts/check_public_sdk.mjs --source "$sdk_projection/contracts/browser" \
+node tools/verification/check-public-sdk.mjs --source "$sdk_projection/contracts/browser" \
   --node-tools "$CIRNET_SDK_NODE_TOOLS" --output "$CIRNET_ARTIFACTS_SESSION/native-sdk-pack"
 ~~~
 
@@ -84,22 +84,25 @@ The generator reads the frozen `contracts/api/openapi.json` by default. An optio
 
 For a reviewed native handoff, pass `--native-bundle ABSOLUTE_BUNDLE`,
 `--native-bundle-sha256 REVIEWED_MANIFEST_SHA256`, `--native-crate ABSOLUTE_CRATE`
-and `--remote-openapi ABSOLUTE_EXPORT` to `scripts/check_public_sdk.mjs` with
+and `--remote-openapi ABSOLUTE_EXPORT` to `tools/verification/check-public-sdk.mjs` with
 the same `--node-tools` and `--output` arguments. The checker runs the verified
 binary against the verified source crate and records both identities, the
 raw OpenAPI SHA-256 and the npm archive digest in `native-sdk-receipt.json`.
 The `native-v1` canonical source fingerprint uses `contracts/capture/layout.json`
-for NCAP. The frozen manifest entry and the schema and OpenAPI projections
-retain their existing identities.
+for NCAP. The CircuitGraph 1.3 semantics source now contributes under
+`tools/codegen/check_circuit_graph_v13.mjs`. Its path changes the source
+fingerprint. The schema and OpenAPI fingerprints cover generated content.
+Older source roots can still provide the emitter and semantics under
+`contracts/codegen/`.
 
 ## Parity fixtures
 
 | Test | Inputs and assertions |
 | --- | --- |
-| [Validation](../../tests/validation_parity.rs) | [Shared contract cases](../../contracts/fixtures/conformance.json), [assignment](../../contracts/fixtures/assignment-v2-conformance.json), [instrument control](../../contracts/fixtures/instrument-control-conformance.json), [history](../../contracts/fixtures/history-conformance.json) and [design fixtures](../../contracts/design-models/fixtures/) cover profiles, compatibility, reference designs and malformed inputs. |
+| [Validation](../../tests/validation_parity.rs) | [Shared contract cases](../../contracts/fixtures/conformance.json), [assignment](../../contracts/fixtures/assignment-v2-conformance.json), [instrument control](../../contracts/fixtures/instrument-control-conformance.json), [history](../../contracts/fixtures/history-conformance.json) and design fixtures in [contract resources](../../contracts/design-models/fixtures/) and [test sources](../../tests/fixtures/README.md) cover profiles, compatibility, reference designs and malformed inputs. |
 | [NCAP](../../tests/capture_parity.rs) | [Capture conformance](../../contracts/fixtures/capture/conformance.json) covers NCAP1/NCAP2 bytes, timing, gaps, malformed inputs and INT16, UINT16 and FLOAT32 encodings. |
 | [Hardware RPC v2](../../tests/hardware_v2_parity.rs) | The [canonical proto](../../contracts/hardware/v2/rpc_v2.proto) is the descriptor input. Tests cover both service names, wire tags and absent versus explicitly defaulted fields. |
-| [SDK generation](../../tests/generator_parity.rs) | The ordinary Cargo run includes the local projection check. Run the five ignored cases separately with the locked Node tools and external scratch as shown above. They cover regeneration without committed browser snapshots, rejection of unsafe or stale inputs, and packaging. |
+| [SDK generation](../../tests/generator_parity.rs) | The ordinary Cargo run includes the local projection check. Run the six ignored cases separately with the locked Node tools and external scratch as shown above. They cover regeneration without committed browser snapshots, rejection of unsafe or stale inputs, and packaging. |
 
 ## Verification evidence
 

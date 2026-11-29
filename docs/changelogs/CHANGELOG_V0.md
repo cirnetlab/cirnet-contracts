@@ -12,6 +12,9 @@
 
 ### Changed
 
+- Group CircuitGraph, capture, design validation and generation modules by responsibility.
+- Move generator, packaging and verification implementations into their owning tool directories and retain existing consumer entrypoints.
+- Centralize fixed-lead and sealed-package parity sources under tests and preserve their SDK fixture paths.
 - Standardize English major-version changelog navigation.
 
 ## v0.3.0-dev.1 — Development

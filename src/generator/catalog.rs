@@ -5,6 +5,7 @@ use super::{
 use crate::validation::Registry;
 use serde_json::{Map, Value, json};
 use std::collections::{BTreeMap, BTreeSet};
+#[path = "catalog_lint.rs"]
 mod lint;
 
 const PART_KEYS: &[&str] = &[

@@ -147,12 +147,12 @@ def test_terminal_line_feed_in_plain_patterns_matches_reference(registry, name):
 @pytest.mark.parametrize(
     ("fixture", "case_id"),
     [
-        ("flexible-mounting-parity.json", "axial-horizontal"),
-        ("sealed-package-parity.json", "sealed-generic_resistor-11"),
+        ("contracts/design-models/fixtures/flexible-mounting-parity.json", "axial-horizontal"),
+        ("tests/fixtures/design/sealed-package-parity.json", "sealed-generic_resistor-11"),
     ],
 )
 def test_flexible_world_pose_overflow_matches_reference(registry, fixture, case_id):
-    cases = read_cases("contracts/design-models/fixtures/" + fixture)
+    cases = read_cases(fixture)
     graph = next(case["graph"] for case in cases if case["id"] == case_id)
     board = next(module for module in graph["modules"] if module["type"].startswith("BREADBOARD"))
     board.setdefault("position", {})["x"] = 10**400

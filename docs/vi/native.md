@@ -38,10 +38,10 @@ Từ checkout Contracts trên PowerShell với toolchain MSVC đã ghim, cấp p
 Remove-Item Env:CARGO_TARGET_DIR -ErrorAction SilentlyContinue
 $env:CIRNET_ARTIFACTS_SESSION = node tools/artifact-paths/artifact-paths.mjs
 $bundle = Join-Path $env:CIRNET_ARTIFACTS_SESSION 'contracts-native'
-node scripts/package-native.mjs $bundle
+node tools/packaging/package-native.mjs $bundle
 $receipt = Get-Content -Raw (Join-Path $bundle "contracts-native-manifest.json") | ConvertFrom-Json
 $target = Join-Path $env:CIRNET_ARTIFACTS_SESSION "contracts-native-target"
-node scripts/check-native-package.mjs $bundle (Join-Path $target ("package/" + $receipt.crate.filename))
+node tools/verification/check-native-package.mjs $bundle (Join-Path $target ("package/" + $receipt.crate.filename))
 ~~~
 
 Bản build dùng các phụ thuộc Cargo đã khóa và MSVC CRT tĩnh. Tính năng `python-tests` vẫn tắt. Gói chứa `bin/cirnet-contracts.exe`, tài nguyên schema và catalog runtime chuẩn, cùng `contracts-native-manifest.json` ghi SHA-256 của mã nguồn, revision Git nếu có, trạng thái cây làm việc, toolchain và danh mục SHA-256. Đặt `CIRNET_CONTRACTS_ROOT` thành thư mục `resources` trong gói. Chạy `validate` với thư mục đó và dùng `descriptor` để đọc schema RPC nhúng. Khi thực thi, gói không cần trình biên dịch, Node hoặc Python.
@@ -76,7 +76,7 @@ cargo run --locked --release -- generate-sdk "$repo" "$sdk_projection" "$CIRNET_
 node packages/public-sdk/scripts/build.mjs --source "$sdk_projection/contracts/browser" \
   --node-tools "$CIRNET_SDK_NODE_TOOLS" --output "$CIRNET_ARTIFACTS_SESSION/native-sdk-dist"
 export CIRNET_ARTIFACT_PATHS_MODULE="$(node --input-type=module -e 'import {resolve} from "node:path"; import {pathToFileURL} from "node:url"; console.log(pathToFileURL(resolve("tools/artifact-paths/cirnet_artifact_paths/artifact-paths.mjs")).href)')"
-node scripts/check_public_sdk.mjs --source "$sdk_projection/contracts/browser" \
+node tools/verification/check-public-sdk.mjs --source "$sdk_projection/contracts/browser" \
   --node-tools "$CIRNET_SDK_NODE_TOOLS" --output "$CIRNET_ARTIFACTS_SESSION/native-sdk-pack"
 ~~~
 
@@ -84,21 +84,24 @@ Bộ sinh mặc định đọc `contracts/api/openapi.json` đã chốt. Đối 
 
 Với bàn giao native đã rà soát, truyền `--native-bundle ABSOLUTE_BUNDLE`,
 `--native-bundle-sha256 REVIEWED_MANIFEST_SHA256`, `--native-crate ABSOLUTE_CRATE`
-và `--remote-openapi ABSOLUTE_EXPORT` cho `scripts/check_public_sdk.mjs` cùng
+và `--remote-openapi ABSOLUTE_EXPORT` cho `tools/verification/check-public-sdk.mjs` cùng
 `--node-tools` và `--output` như trên. Trình kiểm tra chạy binary đã xác minh
 trên crate nguồn đã xác minh rồi ghi cả hai định danh, SHA-256 của OpenAPI gốc
 và digest gói npm vào `native-sdk-receipt.json`. Dấu vân tay nguồn `native-v1`
-dùng `contracts/capture/layout.json` cho NCAP. Mục manifest đóng băng, bản
-chiếu schema và bản chiếu OpenAPI giữ nguyên định danh.
+dùng `contracts/capture/layout.json` cho NCAP. Nguồn kiểm tra ngữ nghĩa
+CircuitGraph 1.3 nay được băm tại `tools/codegen/check_circuit_graph_v13.mjs`.
+Đổi đường dẫn này làm đổi dấu vân tay nguồn. Dấu vân tay schema và OpenAPI
+phản ánh nội dung sinh ra. Cây nguồn cũ vẫn có thể cung cấp bộ sinh và phần
+kiểm tra ngữ nghĩa tại `contracts/codegen/`.
 
 ## Fixture đối chứng
 
 | Kiểm thử | Đầu vào và điều kiện kiểm tra |
 | --- | --- |
-| [Xác thực](../../tests/validation_parity.rs) | [Các ca dùng chung](../../contracts/fixtures/conformance.json), [bài tập](../../contracts/fixtures/assignment-v2-conformance.json), [điều khiển thiết bị đo](../../contracts/fixtures/instrument-control-conformance.json), [lịch sử](../../contracts/fixtures/history-conformance.json) và [fixture thiết kế](../../contracts/design-models/fixtures/) kiểm tra profile, tính tương thích, thiết kế tham chiếu và đầu vào sai. |
+| [Xác thực](../../tests/validation_parity.rs) | [Các ca dùng chung](../../contracts/fixtures/conformance.json), [bài tập](../../contracts/fixtures/assignment-v2-conformance.json), [điều khiển thiết bị đo](../../contracts/fixtures/instrument-control-conformance.json), [lịch sử](../../contracts/fixtures/history-conformance.json) và fixture thiết kế trong [tài nguyên hợp đồng](../../contracts/design-models/fixtures/) và [nguồn kiểm thử](../../tests/fixtures/README.md) kiểm tra profile, tính tương thích, thiết kế tham chiếu và đầu vào sai. |
 | [NCAP](../../tests/capture_parity.rs) | [Các ca NCAP](../../contracts/fixtures/capture/conformance.json) kiểm tra byte NCAP1/NCAP2, thời gian, khoảng trống, đầu vào sai và các mã hóa INT16, UINT16, FLOAT32. |
 | [Hardware RPC v2](../../tests/hardware_v2_parity.rs) | [Proto chuẩn](../../contracts/hardware/v2/rpc_v2.proto) là đầu vào của descriptor. Kiểm thử bao quát hai tên dịch vụ, tag trên đường truyền và sự khác nhau giữa trường vắng mặt với trường được gán giá trị mặc định. |
-| [Sinh SDK](../../tests/generator_parity.rs) | Lần chạy Cargo mặc định có kiểm tra bản chiếu cục bộ. Chạy riêng năm ca được đánh dấu bỏ qua với bộ công cụ Node đã khóa và thư mục ngoài kho như trên. Các ca này kiểm tra sinh lại khi không có bản chụp trình duyệt đã commit, từ chối đầu vào không an toàn hoặc cũ, và đóng gói. |
+| [Sinh SDK](../../tests/generator_parity.rs) | Lần chạy Cargo mặc định có kiểm tra bản chiếu cục bộ. Chạy riêng sáu ca được đánh dấu bỏ qua với bộ công cụ Node đã khóa và thư mục ngoài kho như trên. Các ca này kiểm tra sinh lại khi không có bản chụp trình duyệt đã commit, từ chối đầu vào không an toàn hoặc cũ, và đóng gói. |
 
 ## Bằng chứng kiểm chứng
 

@@ -228,14 +228,11 @@ fn analog_capture_quality_paths_point_to_nested_ranges() {
 #[test]
 fn reference_designs_match_rigid_flexible_and_sealed_fixture_corpora() {
     for file in [
-        "flexible-mounting-parity.json",
-        "rigid-leads-parity.json",
-        "sealed-package-parity.json",
+        "contracts/design-models/fixtures/flexible-mounting-parity.json",
+        "tests/fixtures/design/rigid-leads-parity.json",
+        "tests/fixtures/design/sealed-package-parity.json",
     ] {
-        let data: Value = serde_json::from_slice(
-            &fs::read(root().join("contracts/design-models/fixtures").join(file)).unwrap(),
-        )
-        .unwrap();
+        let data: Value = serde_json::from_slice(&fs::read(root().join(file)).unwrap()).unwrap();
         for case in data["cases"].as_array().unwrap() {
             let id = case["id"].as_str().unwrap();
             let value = json!({
@@ -504,15 +501,7 @@ fn pattern_properties_adapt_end_anchors_without_rewriting_escaped_dollars() {
 }
 
 fn reference_assignment(fixture: &str, id: &str) -> Value {
-    let fixtures: Value = serde_json::from_slice(
-        &fs::read(
-            root()
-                .join("contracts/design-models/fixtures")
-                .join(fixture),
-        )
-        .unwrap(),
-    )
-    .unwrap();
+    let fixtures: Value = serde_json::from_slice(&fs::read(root().join(fixture)).unwrap()).unwrap();
     let graph = &fixtures["cases"]
         .as_array()
         .unwrap()
@@ -529,8 +518,14 @@ fn reference_assignment(fixture: &str, id: &str) -> Value {
 fn flexible_reference_design_rejects_out_of_range_world_pose() {
     let huge: Value = serde_json::from_str(&format!("1{}", "0".repeat(400))).unwrap();
     for (fixture, id) in [
-        ("flexible-mounting-parity.json", "axial-horizontal"),
-        ("sealed-package-parity.json", "sealed-generic_resistor-11"),
+        (
+            "contracts/design-models/fixtures/flexible-mounting-parity.json",
+            "axial-horizontal",
+        ),
+        (
+            "tests/fixtures/design/sealed-package-parity.json",
+            "sealed-generic_resistor-11",
+        ),
     ] {
         for field in ["position", "rotation"] {
             let mut value = reference_assignment(fixture, id);
@@ -559,7 +554,7 @@ fn flexible_reference_design_rejects_out_of_range_world_pose() {
 
 #[test]
 fn rigid_reference_design_wraps_integer_yaw_before_float_conversion() {
-    let fixture = "rigid-leads-parity.json";
+    let fixture = "tests/fixtures/design/rigid-leads-parity.json";
     let id = "clear-current-dip";
     let mut value = reference_assignment(fixture, id);
     let modules = value["reference_design_graph"]["modules"]

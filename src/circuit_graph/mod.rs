@@ -1,10 +1,10 @@
 //! Revision-bound CircuitGraph 1.3 exchange and explicit historical migration.
 
-mod legacy;
+mod migration;
 mod model;
-mod semantics;
+mod validation;
 
-pub use legacy::*;
+pub use migration::*;
 pub use model::*;
 
 use crate::wire_json;

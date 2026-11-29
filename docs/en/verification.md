@@ -38,7 +38,7 @@ uses the generated structural validator and mutates the same graph. See
 From the Contracts checkout, use Windows PowerShell 7, CPython 3.14.4 x64 and the pinned Rust toolchain. Allocate and export a fresh `CIRNET_ARTIFACTS_SESSION`, then run the same parity check as the Windows workflow.
 
 ~~~powershell
-./scripts/test-native-parity.ps1
+./tools/verification/test-native-parity.ps1
 ~~~
 
 For an offline run, supply a local `-Wheelhouse <path>` with the locked third-party wheels. Point `CARGO_HOME` to a cache populated with the locked Rust crates and set `CARGO_NET_OFFLINE=true` in the build environment.
@@ -53,6 +53,26 @@ The Windows workflow also runs the Node allocator and Python bridge tests. Set `
 node --test tools/artifact-paths/test/artifact-paths.test.mjs
 python -B -m unittest discover -s tools/artifact-paths/test -p test_python_bridge.py
 ~~~
+
+## Structural consolidation evidence
+
+The baseline was Contracts `38ab976d32b3a670965ebb5d0bcc5e01fc4c4b0c`.
+Local Windows x64 verification used Rust 1.99.1 and Node 26.12.1.
+
+| Status | Check |
+| --- | --- |
+| PASS | Locked release, strict Clippy, Rustdoc and 44 default Rust tests. Existing test names were preserved. |
+| PASS | Six generator tests including legacy layout equivalence and prevention of duplicate fixture sources. The baseline and candidate produced 49 files at identical paths. Forty-eight were byte-identical. |
+| PASS | The public-schema and normalized OpenAPI fingerprints remained unchanged. The canonical-source fingerprint changed from `8e6960a182729e34179503401493a8c39982b73f1f28e53d21b22428e942618b` to `3257bcbb7b70c365dfc14823cb3b8d58c569068e0818933429f45c0e548c303d` because the semantics input moved. |
+| PASS | The adapter and standalone consumer used the local Format Core checkout at `96be1206534e337b2b05f7942aeb2474a3a56cf6` and Project Manager at `3c1bdc29780d748dfd64ec819a203679fc27c0f7`. The generated browser validator accepted the projection and rejected six mutations. |
+| PASS | The Windows native bundle and Rust crate passed their package verifier. SDKs generated from the checkout and from the packaged crate were byte-identical to the sealed SDK baseline when using the checked-in OpenAPI handoff. |
+| PASS | All 20 allocator tests and three Python bridge tests passed. |
+| BLOCKED | The locked Python parity wheels installed offline. Cargo lacked the optional Rust dependency `indoc 2.0.8` and could not build the PyO3 test binding offline. |
+| BLOCKED | The adapter's exact Git source could not be resolved by the offline Cargo cache. |
+| NOT_RUN | Fresh release qualification on other operating systems and a new Remote handoff. |
+
+Find the retained resource paths, version support and before/after layout in
+the [contract reference](contract-reference.md).
 
 ## Inspect and clean up
 

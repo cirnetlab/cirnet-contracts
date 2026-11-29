@@ -1,6 +1,15 @@
 # Circuit Graph Contract
 
-`circuit.schema.json` is the canonical application-level circuit contract. Version `1.0` requires `schema_version`, `circuit_id`, `modules`, and `connections`.
+| Schema resource | Use |
+| --- | --- |
+| [CircuitGraph 1.3](circuit-v1.3.schema.json) | Canonical circuit exchange for new workflows |
+| [CircuitGraph 1.0 and 1.1](circuit.schema.json) | Shared schema for supported application contracts |
+| [CircuitGraph 1.2](circuit-v1.2.schema.json) | Supported flexible mounting and explicit descriptor profile |
+
+The published filenames are also native bundle resource paths. See the
+[CircuitGraph guide](../../docs/en/api/circuit-graph.md) for wire types,
+migration and the optional Format adapter. The historical 1.0 contract
+requires `schema_version`, `circuit_id`, `modules` and `connections`.
 
 The Circuit Graph describes logical intent only. It must never contain FPGA register addresses, Linux SPI paths, or raw switching-fabric addresses. Hardware translation belongs to the Hardware Service.
 

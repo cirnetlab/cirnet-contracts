@@ -51,11 +51,11 @@ out-of-range values are rejected. Older instances may omit newly added fields
 and resolve them from descriptor defaults. Each edited instance owns its own
 property values. Unknown legacy metadata remains preserved.
 
-`contracts/component_properties.py` supplies semantic property validation and
+The historical Python release supplied semantic property validation and
 explicit migration. Only `RESISTOR_AXIAL.properties.resistance_ohm` is migrated
 to `resistanceOhms`; an existing canonical value takes precedence and the old key
-is removed from the normalized copy. The typed API model, Web file/store
-boundaries and virtual compiler entry apply this migration. The renderer reads
+is removed from the normalized copy. The historical typed API model, Web file/store boundaries and virtual compiler
+entry apply that migration. The renderer reads
 the canonical spelling. No migration changes module IDs, part/package revisions,
 mount contacts, endpoints, connections or wire metadata. The mounted legacy
 fixture is `fixtures/legacy-component-properties.json`.
@@ -67,10 +67,13 @@ unsupported multiplier or an unsupported tolerance color keeps its design value
 and reports that it cannot be painted exactly. Values are never silently rounded
 to fit a color code. Zero ohms is rejected; a jumper needs its own component.
 
-## Optional execution presentation
+Current native validation lives in [design.rs](../../src/validation/design.rs).
+The explicit 1.3 migration and caller-selected alias rules live in
+[migration.rs](../../src/circuit_graph/migration.rs).
 
-`contracts/execution_profiles.py` adapts the full registry to the existing
-simulator. Declared profiles are preserved. A missing profile becomes explicitly
+## Historical execution presentation
+
+The former Python runtime adapted the full registry to the simulator. Declared profiles are preserved. A missing profile becomes explicitly
 unavailable and produces `UNSUPPORTED`/unknown pin values instead of invented
 electrical behavior. This data adapter adds no solver and does not replace
 HardwareStation, safety checks, hardware profiles or the execution compiler.

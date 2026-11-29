@@ -68,7 +68,7 @@ struct SampledLayout {
 fn layout() -> &'static Layout {
     static LAYOUT: OnceLock<Layout> = OnceLock::new();
     LAYOUT.get_or_init(|| {
-        serde_json::from_str(include_str!("../contracts/capture/layout.json"))
+        serde_json::from_str(include_str!("../../contracts/capture/layout.json"))
             .expect("committed NCAP layout")
     })
 }
@@ -323,7 +323,7 @@ fn sampled_header_schema() -> &'static jsonschema::Validator {
     static SCHEMA: OnceLock<jsonschema::Validator> = OnceLock::new();
     SCHEMA.get_or_init(|| {
         let mut document: Value =
-            serde_json::from_str(include_str!("../contracts/capture/ncap.schema.json"))
+            serde_json::from_str(include_str!("../../contracts/capture/ncap.schema.json"))
                 .expect("committed NCAP schema");
         document["$ref"] = json!("#/$defs/AnalogCaptureHeader");
         jsonschema::validator_for(&document).expect("valid NCAP header schema")

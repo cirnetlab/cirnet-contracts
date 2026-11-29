@@ -36,7 +36,7 @@ sinh tự động trên cùng đồ thị. Xem [profile trao đổi](api/circuit
 Từ checkout Contracts, dùng Windows PowerShell 7, CPython 3.14.4 x64 và bộ công cụ Rust đã chốt. Cấp phát và xuất một `CIRNET_ARTIFACTS_SESSION` mới, sau đó chạy cùng phép đối chiếu với workflow Windows.
 
 ~~~powershell
-./scripts/test-native-parity.ps1
+./tools/verification/test-native-parity.ps1
 ~~~
 
 Để chạy ngoại tuyến, cung cấp `-Wheelhouse <path>` trỏ đến kho wheel cục bộ chứa các gói bên thứ ba đã khóa. Trỏ `CARGO_HOME` đến bộ nhớ đệm chứa các crate Rust đã khóa và đặt `CARGO_NET_OFFLINE=true` trong môi trường build.
@@ -51,6 +51,26 @@ Workflow Windows cũng chạy kiểm thử công cụ cấp phát Node và cầu
 node --test tools/artifact-paths/test/artifact-paths.test.mjs
 python -B -m unittest discover -s tools/artifact-paths/test -p test_python_bridge.py
 ~~~
+
+## Bằng chứng tái cấu trúc
+
+Mốc đối chiếu là Contracts `38ab976d32b3a670965ebb5d0bcc5e01fc4c4b0c`.
+Kiểm chứng cục bộ trên Windows x64 dùng Rust 1.99.1 và Node 26.12.1.
+
+| Trạng thái | Kiểm tra |
+| --- | --- |
+| PASS | Build release theo lockfile, Clippy nghiêm ngặt, Rustdoc và 44 bài kiểm thử Rust mặc định. Danh sách kiểm thử cũ được giữ. |
+| PASS | Sáu bài kiểm tra sinh mã, gồm đối chiếu bố cục nguồn cũ và từ chối đầu vào fixture trùng. Mốc gốc và ứng viên sinh 49 tệp cùng đường dẫn. 48 tệp giống từng byte. |
+| PASS | Dấu vân tay schema công khai và OpenAPI chuẩn hóa giữ nguyên. Dấu vân tay nguồn chuẩn đổi từ `8e6960a182729e34179503401493a8c39982b73f1f28e53d21b22428e942618b` sang `3257bcbb7b70c365dfc14823cb3b8d58c569068e0818933429f45c0e548c303d` do chuyển vị trí đầu vào kiểm tra ngữ nghĩa. |
+| PASS | Adapter và consumer độc lập dùng checkout Format Core cục bộ tại `96be1206534e337b2b05f7942aeb2474a3a56cf6` và Project Manager tại `3c1bdc29780d748dfd64ec819a203679fc27c0f7`. Bộ kiểm tra trình duyệt chấp nhận kết quả chiếu và từ chối sáu biến thể sai. |
+| PASS | Gói native Windows và crate Rust qua trình kiểm chứng gói. SDK sinh từ checkout và từ crate đã đóng gói giống từng byte với mốc SDK khi dùng bản bàn giao OpenAPI lưu trong kho. |
+| PASS | Cả 20 bài kiểm thử cấp phát và ba bài kiểm thử cầu nối Python đều đạt. |
+| BLOCKED | Đã cài ngoại tuyến các wheel đối chứng Python theo lockfile. Cargo thiếu dependency Rust tùy chọn `indoc 2.0.8` nên chưa build được binding kiểm thử PyO3 ngoại tuyến. |
+| BLOCKED | Cache Cargo ngoại tuyến chưa phân giải được nguồn Git chính xác của adapter. |
+| NOT_RUN | Kiểm chứng release trên hệ điều hành khác và bàn giao Remote mới. |
+
+Xem đường dẫn tài nguyên giữ lại, phiên bản hỗ trợ và bảng trước/sau trong
+[bảng tra hợp đồng](contract-reference.md).
 
 ## Rà soát và dọn dẹp
 

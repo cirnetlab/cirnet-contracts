@@ -16,7 +16,7 @@
 
 | Chủ đề | Ranh giới hiện tại và tài liệu |
 | --- | --- |
-| CircuitGraph | Đồ thị là nguồn dữ liệu chuẩn của thiết kế logic. Hình học hiển thị trong 3D không tạo kết nối điện. Vẫn đọc được phiên bản 1.0 và 1.1. Bản 1.2 bổ sung cụm lắp linh hoạt và bộ mô tả được ghim. Xem [CircuitGraph](api/circuit-graph.md) và [lắp linh hoạt](../../contracts/design-models/flexible-placement.md). |
+| CircuitGraph | CircuitGraph 1.3 là hợp đồng trao đổi chuẩn. Các bên tiêu thụ hiện tại vẫn dùng 1.0–1.2. Hình học hiển thị không tạo kết nối điện. Xem [CircuitGraph](api/circuit-graph.md) và [lắp linh hoạt](../../contracts/design-models/flexible-placement.md). |
 | Bài tập và phòng thí nghiệm vật lý | Assignment 1.0 vẫn dùng được song song với AssignmentDefinitionV2 2.0. Physical Lab 1.0 có phiên bản riêng. Xem [bài tập](assignment.md) và [Physical Lab](api/physical-lab.md). |
 | API công khai và thời gian thực | Remote phụ trách đăng ký thao tác. Bản bàn giao FastAPI đã chốt lưu API Python. Ứng viên native xuất các thao tác được hỗ trợ để dựng SDK riêng. Xem [định danh phát hành và OpenAPI](api/compatibility.md#định-danh-phát-hành-và-openapi). |
 | Bản ghi đo | [Định dạng NCAP](api/ncap.md) mô tả sự kiện số v1 và định dạng lấy mẫu v2. Kiểm tra bố cục và giới hạn độc lập với phiên bản ứng dụng. |
@@ -35,11 +35,43 @@ Crate `cirnet-contracts-native` phân giải ngoại tuyến cả hai host URI c
 
 | Đường dẫn | Trách nhiệm |
 | --- | --- |
-| [`contracts/`](../../contracts/README.md) | Các nhóm schema chuẩn, profile xác thực, protobuf Hardware RPC và bố cục NCAP. Manifest tài nguyên hiện hành đăng ký đường dẫn nguồn và bản chiếu. Bản OpenAPI lưu trong kho bảo toàn profile FastAPI đã phát hành. Remote cung cấp đúng bản xuất cho mỗi lần build SDK native. |
-| [`device-library/`](../../device-library/README.md) và [`contracts/design-models/`](../../contracts/design-models/README.md) | Sửa định nghĩa thiết bị trong Device Library, còn cấu trúc liên kết và quy tắc cơ khí dùng chung nằm trong design models. Bộ sinh native chiếu dữ liệu linh kiện vật lý và cổng tín hiệu vào các đường dẫn danh mục runtime dưới `contracts/design-models/` và xuất danh mục trình duyệt ở `contracts/browser/data/`. [Bản sao catalog-source](../../contracts/catalog-source/README.md) ghi lại cấu trúc gói Python trước đây. |
-| `src/` và `build.rs` | Xác thực Rust, codec NCAP, bộ sinh SDK và CLI. Bản build Cargo biên dịch proto RPC chuẩn thành kiểu Prost và descriptor nhúng trong thư mục đầu ra của Cargo. |
-| `contracts/browser/` và [`packages/public-sdk/`](../../packages/public-sdk/README.md) | Các bản chiếu trình duyệt lưu trong kho là đầu vào đối chiếu. Quy trình sinh native ghi bản chiếu mới từ nguồn chuẩn và bản xuất OpenAPI được chọn. Gói npm được build từ bản chiếu đó. `contracts/browser/artifacts.json` ghi lại ánh xạ cũ giữa đường dẫn sao chép và tài nguyên gói Python. |
-| `contracts/codegen/`, `scripts/` và [`tools/artifact-paths/`](../../tools/artifact-paths/README.md) | Bộ sinh Node tạo TypeScript và trình xác thực biên dịch sẵn từ các bộ schema do Rust chuẩn bị. Các script build và kiểm tra gói native và npm. Công cụ cấp phát là gói phát triển riêng để lưu đầu ra bên ngoài kho. [Lệnh build và kiểm chứng](native.md) |
-| `contracts/fixtures/`, `contracts/design-models/fixtures/` và [`tests/fixtures/`](../../tests/fixtures/README.md) | Dữ liệu kiểm tra tuân thủ hợp đồng cung cấp đầu vào cho kiểm thử native và các fixture SDK được chọn. Thư mục fixture kiểm thử lưu kết quả chuẩn để đối chiếu và bằng chứng trình duyệt trước đây. Các mốc schema và định dạng truyền đã chốt nằm trong [`contracts/compatibility/`](../../contracts/compatibility/README.md). |
+| `src/` và `build.rs` | Mô hình hợp đồng Rust, xác thực, codec NCAP, bộ sinh, CLI và biên dịch Hardware RPC. `src/python_tests.rs` cung cấp cầu nối PyO3 dành cho kiểm thử. |
+| [`contracts/`](../../contracts/README.md) | Schema và giao thức tại các đường dẫn đã đăng ký. `circuit-schema/` nhóm schema trao đổi chuẩn và schema đồ thị cũ còn hỗ trợ. `design/` quản lý cấu trúc trình bày của dây. `design-models/` chứa schema lắp đặt, hình học, tín hiệu và dữ liệu tô pô, cơ khí được khai báo. |
+| [`device-library/`](../../device-library/README.md) | Định nghĩa thiết bị có thể chỉnh sửa. Rust sinh danh mục linh kiện vật lý và cổng tín hiệu vào các đường dẫn runtime trong `contracts/design-models/`. |
+| `contracts/browser/` và [`packages/public-sdk/`](../../packages/public-sdk/README.md) | Bản chiếu lưu trong kho hỗ trợ khởi tạo cục bộ và đối chứng. Gói npm dựng cùng cấu trúc tiêu thụ từ đầu ra đã sinh. `artifacts.json` ghi ánh xạ sao chép trước đây. |
+| `adapters/format-projection/` | Cầu nối tùy chọn từ Format Core portable sang hợp đồng trao đổi chuẩn. Contracts Core build và đóng gói độc lập. |
+| `tools/codegen/`, `tools/packaging/`, `tools/verification/` | Bộ sinh Node và kiểm tra đồ thị, đóng gói native và định danh nguồn, kiểm chứng native và SDK. `scripts/` giữ các điểm vào đang được repo khác sử dụng. [Lệnh build](native.md) |
+| [`tools/artifact-paths/`](../../tools/artifact-paths/README.md) | Gói cấp phát đầu ra ngoài kho và cầu nối Python được phân phối riêng. |
+| [`tests/fixtures/`](../../tests/fixtures/README.md) và `contracts/fixtures/` | Dữ liệu kiểm tra tuân thủ và mốc đối chứng. `tests/fixtures/design/` cấp dữ liệu cho các fixture đối chứng thiết kế trong cấu trúc SDK hiện có. `contracts/design-models/fixtures/` giữ các đầu vào đang được tham chiếu theo đường dẫn tài nguyên. |
+| [`contracts/compatibility/`](../../contracts/compatibility/README.md) và [`contracts/catalog-source/`](../../contracts/catalog-source/README.md) | Bằng chứng định dạng truyền và danh mục trước đây. Gói native giữ bản sao danh mục để tương thích. Bộ sinh hiện tại đọc `device-library/`. |
 
-Tệp `contracts/fingerprints.json` trong kho lưu bản ghi dấu vân tay trước đây. Mỗi lần sinh native ghi dấu vân tay riêng của nguồn chuẩn, schema công khai và OpenAPI đã chuẩn hóa vào cây đầu ra. Manifest phát hành ghi mã băm của các gói phân phối. [Định danh phát hành và OpenAPI](api/compatibility.md#định-danh-phát-hành-và-openapi)
+Đường dẫn tài nguyên là một phần của gói native. Giữ đường dẫn schema
+đã đăng ký, danh mục runtime thiết kế và ví dụ CircuitGraph mà Interface
+đọc trực tiếp. Bộ sinh ghi bản chiếu ra cây bên ngoài với bản bàn giao
+OpenAPI được chọn. Dấu vân tay lưu trong kho mô tả bản chiếu đó. Di chuyển
+đầu vào được băm làm đổi dấu vân tay nguồn. Dấu vân tay schema công khai và
+OpenAPI phản ánh nội dung sinh ra.
+[Định danh phát hành và OpenAPI](api/compatibility.md#định-danh-phát-hành-và-openapi)
+
+## Vòng đời hợp đồng
+
+| Hợp đồng | Trạng thái và cách dùng |
+| --- | --- |
+| CircuitGraph 1.3 | CURRENT cho trao đổi độc lập |
+| CircuitGraph 1.0, 1.1 và 1.2 | SUPPORTED cho bên tiêu thụ hiện tại và di trú tường minh. Hai bản đầu dùng chung schema, còn union hiện có nhận 1.0–1.2. |
+| Hardware RPC 2.0 | CURRENT |
+| Hardware RPC v1 | LEGACY, giữ để tương thích lịch sử |
+| Assignment 1.0 và 2.0, Flexible Mount 1.0 và 1.1 | SUPPORTED theo profile tương ứng |
+| Memory Image 1.0, Physical Lab 1.0 và Public Placement API 2.0 | SUPPORTED, có phiên bản độc lập |
+
+## Đường dẫn triển khai đã chuyển
+
+| Đường dẫn trước đây | Đường dẫn hiện tại |
+| --- | --- |
+| `src/circuit_graph/{legacy,semantics}.rs` | `src/circuit_graph/{migration,validation}.rs` |
+| `src/generator.rs`, `src/generator/catalog/lint.rs` | `src/generator/mod.rs`, `src/generator/catalog_lint.rs` |
+| `src/validation/design/geometry.rs`, `src/capture.rs` | `src/validation/geometry.rs`, `src/capture/mod.rs` |
+| `contracts/codegen/*.mjs` | `tools/codegen/*.mjs` |
+| `scripts/{package-native,source-identity}.mjs` | `tools/packaging/{package-native,source-identity}.mjs` |
+| `scripts/check-native-package.mjs`, `scripts/check_public_sdk.mjs`, `scripts/test-native-parity.ps1` | `tools/verification/check-native-package.mjs`, `tools/verification/check-public-sdk.mjs`, `tools/verification/test-native-parity.ps1` |
+| `contracts/design-models/fixtures/{rigid-leads,sealed-package}-parity.json` | `tests/fixtures/design/{rigid-leads,sealed-package}-parity.json` |

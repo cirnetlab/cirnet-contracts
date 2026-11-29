@@ -79,19 +79,19 @@ exits. Round 0.6 mm new leads use a minimum centerline bend radius of at least
 diagonal of rectangular leads and the full stamped shoulder. New radial models
 use their catalog standoff for exact-pitch placement; historical profiles and
 V1/V2 readers preserve their former reconstruction. The shared 24-case
-`fixtures/sealed-package-parity.json` covers all new two-pin families, four spans,
+[sealed package parity](../../tests/fixtures/design/sealed-package-parity.json) covers all new two-pin families, four spans,
 board yaw, external points, curved lengths and bend radii in both runtimes;
 `fixtures/sealed-package-legacy.json` freezes hashes of all prior descriptors and
 mechanical profiles.
 
 Shaped fixed modules also expose their external metal to collision validation.
-`electrical/rigidPackageLeads.ts` and `contracts/rigid_leads.py` share the DIP
+The Interface implementation and [native geometry validation](../../src/validation/geometry.rs) use the DIP
 shoulder/tail stations, TO-92 fan-out stations and exact fixed two-pin line/arc
 paths. Capsules enclose each segment's actual section; curved fixed leads add
 their bounded chord error. These paths reject intersections with other bodies
 and with flexible or rigid metal, using world bounds as a broad phase. The
 declared hidden feedthrough remains excluded. Historical packages without a
-shape keep their former acceptance semantics. `fixtures/rigid-leads-parity.json`
+shape keep their former acceptance semantics. [Rigid lead parity](../../tests/fixtures/design/rigid-leads-parity.json)
 covers the geometry and accepted/rejected assemblies in both runtimes.
 
 Free physical modules also need a stable identity. New free authoring stores

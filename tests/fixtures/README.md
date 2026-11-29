@@ -1,5 +1,14 @@
 # Verification fixtures
 
+## Design parity inputs
+
+[Fixed lead](design/rigid-leads-parity.json) and
+[sealed package](design/sealed-package-parity.json) cases are maintained here
+with the native verification inputs. The native generator also publishes them
+under their existing browser and SDK fixture names. Compatibility tests
+compare the resulting bytes. Fixture files with established source paths
+remain under [design model resources](../../contracts/design-models/fixtures/).
+
 ## Contracts 0.1.2 parity
 
 `contracts-0.1.2-parity.json` records validated values, the first diagnostic

@@ -50,6 +50,11 @@ fn copy_sdk_sources(run: &Path) -> PathBuf {
     let source = run.join("source");
     copy_sources(&repo.join("contracts"), &source.join("contracts"));
     copy_sources(&repo.join("device-library"), &source.join("device-library"));
+    copy_sources(&repo.join("tools/codegen"), &source.join("tools/codegen"));
+    copy_sources(
+        &repo.join("tests/fixtures/design"),
+        &source.join("tests/fixtures/design"),
+    );
     source
 }
 
@@ -79,6 +84,8 @@ fn generates_sdk_projections_from_sources_without_python_or_browser_snapshots() 
         "data/breadboardMechanics.json",
         "fixtures/conformance.json",
         "fixtures/capture-conformance.json",
+        "fixtures/rigid-leads-parity.json",
+        "fixtures/sealed-package-parity.json",
     ] {
         assert_eq!(
             json(&browser.join(relative)),
@@ -123,6 +130,56 @@ fn generates_sdk_projections_from_sources_without_python_or_browser_snapshots() 
         modified["public_schema_sha256"]
     );
     assert_eq!(original["openapi_sha256"], modified["openapi_sha256"]);
+}
+
+#[test]
+#[ignore = "requires CIRNET_SDK_NODE_TOOLS and CIRNET_SDK_TEST_OUTPUT"]
+fn legacy_source_layout_projects_identical_browser_assets() {
+    let (node_tools, run) = sdk_inputs();
+    let current = copy_sdk_sources(run.path());
+    let current_output = run.path().join("current");
+    generate(&current, &current_output, &node_tools, None).unwrap();
+
+    let legacy = run.path().join("legacy");
+    for directory in ["contracts", "device-library"] {
+        copy_sources(&current.join(directory), &legacy.join(directory));
+    }
+    copy_sources(
+        &current.join("tools/codegen"),
+        &legacy.join("contracts/codegen"),
+    );
+    copy_sources(
+        &current.join("tests/fixtures/design"),
+        &legacy.join("contracts/design-models/fixtures"),
+    );
+    let legacy_output = run.path().join("legacy-output");
+    generate(&legacy, &legacy_output, &node_tools, None).unwrap();
+    for folder in ["data", "fixtures", "generated", "schemas", "types"] {
+        let relative = Path::new("contracts/browser").join(folder);
+        let current_browser = current_output.join(&relative);
+        for entry in fs::read_dir(current_browser).unwrap() {
+            let entry = entry.unwrap();
+            assert_eq!(
+                fs::read(entry.path()).unwrap(),
+                fs::read(legacy_output.join(&relative).join(entry.file_name())).unwrap(),
+                "{:?}",
+                entry.file_name()
+            );
+        }
+    }
+
+    let old_path = current.join("contracts/design-models/fixtures/rigid-leads-parity.json");
+    fs::copy(
+        current.join("tests/fixtures/design/rigid-leads-parity.json"),
+        old_path,
+    )
+    .unwrap();
+    assert_generation_rejected(
+        &current,
+        run.path(),
+        &node_tools,
+        "Multiple source fixtures",
+    );
 }
 
 fn assert_generation_rejected(source: &Path, run: &Path, node_tools: &Path, expected: &str) {

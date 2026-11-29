@@ -5,6 +5,7 @@ use std::{
     path::Path,
 };
 
+#[path = "geometry.rs"]
 mod geometry;
 
 const MM_TO_WORLD: f64 = 0.13 / 2.54;
