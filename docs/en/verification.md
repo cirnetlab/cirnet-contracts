@@ -18,6 +18,9 @@ node tools/resource-layout.mjs --check
 
 ## Qualify the exchange adapter
 
+The [Foundation Baseline](foundation-baseline.md) describes the pinned
+integration workflow, supported profiles and artifact provenance.
+
 Build the default Contracts crate from its repository root. Run the separate
 adapter manifest when testing Format Core projection. The private adapter
 selects Format Core 0.2.0 at
@@ -30,7 +33,7 @@ The standalone consumer expects Project Manager as a sibling checkout. Set
 `CIRNET_INTEGRATED_GRAPH` to a new output path to export its 1.3 graph.
 
 ~~~sh
-cargo test --manifest-path tests/foundation_consumer/Cargo.toml
+cargo test --locked --manifest-path tests/foundation_consumer/Cargo.toml
 node tests/foundation_consumer/check_browser.mjs "$CIRNET_INTEGRATED_GRAPH"
 ~~~
 

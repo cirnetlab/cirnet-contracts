@@ -3,7 +3,7 @@
 
 use cirnet_contracts_native::circuit_graph::*;
 use cirnet_format_project::{
-    Digest, DocumentEntry, Limits, Manifest, Relationship, Resource, ResourceOwner,
+    Digest, DocumentEntry, Limits, Manifest, Relationship, Resource, ResourceGraph, ResourceOwner,
     engineering as native,
 };
 use serde_json::json;
@@ -41,7 +41,7 @@ pub struct ProjectedGraph {
 
 /// Produce a canonical exchange graph from a single validated project selection.
 pub fn project(input: ProjectionInput<'_>) -> Result<ProjectedGraph, GraphError> {
-    let documents = verify(&input)?;
+    let (documents, graph) = verify(&input)?;
     let schematic = documents
         .get(input.schematic)
         .ok_or_else(|| missing(input.schematic))?;
@@ -78,10 +78,6 @@ pub fn project(input: ProjectionInput<'_>) -> Result<ProjectedGraph, GraphError>
         })
         .transpose()?;
     let mut resources = Vec::with_capacity(input.resources.len());
-    let graph = input
-        .manifest
-        .resource_graph(input.limits)
-        .map_err(format_error)?;
     for observation in input.resources {
         let (kind, schema_version) = match graph
             .get(observation.id)
@@ -226,7 +222,9 @@ type Documents<'a> = BTreeMap<
     ),
 >;
 
-fn verify<'a>(input: &ProjectionInput<'a>) -> Result<Documents<'a>, GraphError> {
+fn verify<'a>(
+    input: &ProjectionInput<'a>,
+) -> Result<(Documents<'a>, ResourceGraph<'a>), GraphError> {
     let limits = input.limits;
     if input.resources.len() > limits.max_resources {
         return Err(GraphError::new(
@@ -261,26 +259,31 @@ fn verify<'a>(input: &ProjectionInput<'a>) -> Result<Documents<'a>, GraphError> 
     let mut supplied = HashMap::new();
     let mut remaining = limits.max_total_bytes.min(MAX_GRAPH_BYTES as u64);
     for row in input.resources {
-        if !selected.contains(row.id) || supplied.insert(row.id, row).is_some() {
+        if !selected.contains(row.id) || supplied.contains_key(row.id) {
             return Err(GraphError::new(
                 "/provenance/resources",
                 format!("unexpected or duplicate observation {}", row.id),
             ));
         }
-        if let Some(bytes) = row.document {
+        let checked = if let Some(bytes) = row.document {
             remaining = remaining.checked_sub(bytes.len() as u64).ok_or_else(|| {
                 GraphError::new(
                     "/provenance/resources",
                     "document selection exceeds projection byte budget",
                 )
             })?;
-            if &Digest::of(bytes) != row.revision {
+            let checked = native::CheckedEngineeringBytes::new(bytes);
+            if checked.revision() != row.revision {
                 return Err(GraphError::new(
                     "/provenance/resources",
                     format!("document {} has a different byte revision", row.id),
                 ));
             }
-        }
+            Some(checked)
+        } else {
+            None
+        };
+        supplied.insert(row.id, (row.revision, checked));
     }
     if supplied.len() != selected.len() {
         return Err(GraphError::new(
@@ -310,23 +313,31 @@ fn verify<'a>(input: &ProjectionInput<'a>) -> Result<Documents<'a>, GraphError> 
         if native::EngineeringSchema::for_entry(entry).is_none() {
             continue;
         }
-        let row = supplied[entry.id.as_str()];
-        let bytes = row.document.ok_or_else(|| missing(row.id))?;
-        index.observe(entry, bytes, limits).map_err(format_error)?;
-        documents.insert(
-            row.id,
-            native::EngineeringDocument::decode(entry, bytes, limits).map_err(format_error)?,
-        );
+        let (_, checked) = supplied
+            .get_mut(entry.id.as_str())
+            .expect("selected document");
+        let bytes = checked.take().ok_or_else(|| missing(&entry.id))?;
+        let decoded = index
+            .observe_decoded(entry, bytes, limits)
+            .map_err(format_error)?
+            .ok_or_else(|| {
+                format_error(cirnet_format_project::Error::Unsupported {
+                    domain: "engineering schema",
+                    version: entry.schema_version.clone(),
+                })
+            })?;
+        let id = *selected.get(entry.id.as_str()).expect("selected document");
+        documents.insert(id, decoded);
     }
     index
         .validate(&scope, limits, |resource| {
             supplied
                 .get(resource.id())
-                .map(|row| row.revision.clone())
+                .map(|(revision, _)| (*revision).clone())
                 .ok_or_else(|| cirnet_format_project::Error::Missing(resource.id().into()))
         })
         .map_err(format_error)?;
-    Ok(documents)
+    Ok((documents, graph))
 }
 
 #[derive(Default)]

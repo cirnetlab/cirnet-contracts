@@ -95,7 +95,7 @@ pub struct LegacyPackage<'a> {
     pub package: Package,
 }
 
-/// The right-handed conversion maps Three.js [x,y,z] to native [x,-z,y].
+/// The right-handed conversion maps Three.js `[x,y,z]` to native `[x,-z,y]`.
 #[derive(Clone, Copy, Debug)]
 pub struct LegacyFrame {
     pub millimetres_per_world_unit: f64,

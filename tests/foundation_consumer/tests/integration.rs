@@ -12,7 +12,8 @@ use cirnet_contracts_native::{
 use cirnet_project_manager::{
     ProjectSession,
     format::{
-        CodecRegistry, Digest, ProjectPath,
+        CodecRegistry, Digest, Limits, ProjectPath,
+        package::Compression,
         transaction::{ChangeSet, ResourceWrite, WriteMode},
     },
 };
@@ -20,14 +21,19 @@ use serde_json::json;
 use std::{
     fs,
     io::{Cursor, Write},
+    ops::ControlFlow,
     path::Path,
 };
 
 #[test]
 fn exact_project_to_validated_exchange_and_reverse_plan() {
     let scratch = tempfile::tempdir().unwrap();
-    let manifest_path = scratch.path().join("fixture.cirproj");
+    let working = scratch.path().join("working");
+    fs::create_dir(&working).unwrap();
+    let manifest_path = working.join("fixture.cirproj");
     let mut session = fixture::populate(&manifest_path);
+    let historical = scratch.path().join("historical.cirpkg");
+    let snapshot = session.capture_snapshot(&historical).unwrap();
     let contracts = Path::new(env!("CARGO_MANIFEST_DIR")).join("../..");
     let registry = Registry::load(&contracts).unwrap();
     let (graph, new_schematic, new_assembly, old_schematic_revision, old) = {
@@ -114,6 +120,23 @@ fn exact_project_to_validated_exchange_and_reverse_plan() {
             assert!(run(&wrong).is_err());
         }
         assert!(run(&rows[..rows.len() - 1]).is_err());
+        let mut corrupted = selected.document("schematic").unwrap().bytes.clone();
+        corrupted[0] ^= 1;
+        let mixed: Vec<_> = rows
+            .iter()
+            .map(|row| {
+                if row.id == "schematic" {
+                    ProjectionResource {
+                        document: Some(&corrupted),
+                        ..*row
+                    }
+                } else {
+                    *row
+                }
+            })
+            .collect();
+        assert!(run(&mixed).is_err());
+        assert!(session.read_projection_context(&["assembly"], 1).is_err());
 
         let (target, drawing) = selected
             .engineering_documents()
@@ -271,4 +294,57 @@ fn exact_project_to_validated_exchange_and_reverse_plan() {
     );
     assert_ne!(graph.provenance, next.provenance);
     assert_eq!(next.controls.as_ref().unwrap()[0].value, "0");
+
+    let package = scratch.path().join("current.cirpkg");
+    session
+        .export_package(&package, Compression::Stored)
+        .unwrap();
+    let bytes = fs::read(&package).unwrap();
+    ProjectSession::verify_package(Cursor::new(&bytes), Limits::default()).unwrap();
+    let mut import =
+        ProjectSession::verify_import(Cursor::new(&bytes), scratch.path(), Limits::default())
+            .unwrap();
+    let imported = scratch.path().join("imported");
+    import
+        .publish(&imported, |_| ControlFlow::Continue(()))
+        .unwrap();
+    let opened = ProjectSession::open(imported.join("project.cirproj"), Limits::default()).unwrap();
+    assert_eq!(
+        opened.read_document("schematic").unwrap().bytes,
+        new_schematic
+    );
+    assert_eq!(
+        opened.read_document("assembly").unwrap().bytes,
+        new_assembly
+    );
+    assert_eq!(
+        fs::read(imported.join("model.glb")).unwrap(),
+        fixture::GEOMETRY
+    );
+
+    let restored = snapshot
+        .snapshot
+        .restore(scratch.path().join("restored"), scratch.path())
+        .unwrap();
+    for id in ["schematic", "assembly", "library"] {
+        assert_eq!(
+            restored.session.read_document(id).unwrap().bytes,
+            old.document(id).unwrap().bytes
+        );
+    }
+    assert!(
+        restored
+            .session
+            .read_projection_context(&["assembly"], 32768)
+            .is_ok()
+    );
+    fs::write(historical, b"corrupt").unwrap();
+    assert!(matches!(
+        snapshot
+            .snapshot
+            .restore(scratch.path().join("rejected"), scratch.path()),
+        Err(cirnet_project_manager::Error::Format(
+            cirnet_project_manager::format::Error::Integrity(_)
+        ))
+    ));
 }

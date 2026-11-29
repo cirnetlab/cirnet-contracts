@@ -2,6 +2,9 @@
 
 [English](../en/verification.md) · [Tài liệu](index.md)
 
+[Đường cơ sở Foundation](foundation-baseline.md) mô tả cấu hình tích hợp,
+hồ sơ tương thích và nguồn gốc artifact.
+
 ## Cấp phát phiên
 
 Đặt `CIRNET_ARTIFACTS_DIR` thành đường dẫn tuyệt đối bên ngoài mọi checkout, worktree và thư mục Git tham gia. Công cụ Node tạo một phiên có chủ sở hữu ở đó. Với kiểm chứng nhiều kho, đặt `CIRNET_ARTIFACTS_CONTEXT` để khai báo chủ phiên và các thư mục gốc tham gia. Xem [hướng dẫn công cụ cấp phát](../../packages/artifact-paths/README.md).
@@ -101,3 +104,6 @@ Lưu đầu ra thô trong phiên bên ngoài kho. Rà soát manifest và log ki�
 ## Lưu trữ phát triển cục bộ
 
 Đặt `CIRNET_LOCAL_STORAGE_ROOT` thành thư mục cục bộ hiện hữu ngoài repo để cấp phát theo định danh GitHub chính tắc. Thứ tự chọn thư mục cha là giá trị chỉ định, `CIRNET_ARTIFACTS_DIR`, namespace của repo, rồi thư mục tạm hệ điều hành. Thư mục gốc cấu hình vẫn được kiểm tra khi ghi đè. Phiên thừa kế phải thuộc thư mục cha đã chọn. Worktree dùng chung namespace và có quyền sở hữu phiên riêng.
+
+<!-- source: docs/en/verification.md -->
+<!-- source-sha256: b4168761f7e47a004ed263f5d7d6157c7921ac6a7a4b14b2fa15e4c7eee3e80e -->

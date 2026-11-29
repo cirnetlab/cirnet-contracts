@@ -1,0 +1,74 @@
+name: Unified Foundation integration
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+env:
+  GIT_CONFIG_COUNT: '1'
+  GIT_CONFIG_KEY_0: core.autocrlf
+  GIT_CONFIG_VALUE_0: 'false'
+jobs:
+  foundation:
+    name: Foundation / ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-2022, ubuntu-24.04, macos-15]
+    runs-on: ${{ matrix.os }}
+    defaults:
+      run:
+        shell: pwsh
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          path: control
+      - name: Select immutable inputs
+        id: selection
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $s = Get-Content -Raw control/tests/foundation_consumer/selection.json | ConvertFrom-Json -AsHashtable
+          foreach ($name in @('cirnet-format-project', 'cirnet-project-manager', 'cirnet-contracts')) {
+            $rev = $s.repositories[$name].revision
+            if ($rev -cnotmatch '^[a-f0-9]{40}$') { throw "Invalid revision for $name" }
+            "$name=$rev" >> $env:GITHUB_OUTPUT
+          }
+          if ($s.node -cnotmatch '^\d+\.\d+\.\d+$') { throw 'Expected an exact Node version' }
+          "node=$($s.node)" >> $env:GITHUB_OUTPUT
+      - uses: actions/checkout@v4
+        with:
+          repository: cirnetlab/cirnet-format-project
+          ref: ${{ steps.selection.outputs['cirnet-format-project'] }}
+          persist-credentials: false
+          path: sources/cirnet-format-project
+      - uses: actions/checkout@v4
+        with:
+          repository: cirnetlab/cirnet-project-manager
+          ref: ${{ steps.selection.outputs['cirnet-project-manager'] }}
+          persist-credentials: false
+          path: sources/cirnet-project-manager
+      - uses: actions/checkout@v4
+        with:
+          repository: cirnetlab/cirnet-contracts
+          ref: ${{ steps.selection.outputs['cirnet-contracts'] }}
+          persist-credentials: false
+          path: sources/cirnet-contracts
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ steps.selection.outputs.node }}
+      - uses: actions/setup-python@v5
+        if: runner.os == 'Windows'
+        with:
+          python-version: '3.14.4'
+      - name: Qualify selected foundation
+        env:
+          CIRNET_ARTIFACTS_DIR: ${{ runner.temp }}/cirnet-foundation
+        run: ./control/tools/qualify-foundation.ps1 -Sources ./sources -RunPortableSmoke:$IsLinux
+      - uses: actions/upload-artifact@v4
+        if: always() && env.CIRNET_FOUNDATION_EVIDENCE != ''
+        with:
+          name: foundation-${{ matrix.os }}
+          path: ${{ env.CIRNET_FOUNDATION_EVIDENCE }}
+          if-no-files-found: error
+          retention-days: 7
