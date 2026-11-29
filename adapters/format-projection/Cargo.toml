@@ -1,0 +1,14 @@
+[package]
+name = "cirnet-contracts-format-projection"
+version = "0.3.0-dev.1"
+edition = "2024"
+rust-version = "1.90"
+publish = false
+description = "Portable Format Core adapter for CIRNET circuit exchange"
+license-file = "../../LICENSE"
+
+[dependencies]
+cirnet-contracts-native = { path = "../..", version = "=0.3.0-dev.1" }
+cirnet-format-project = { version = "=0.2.0", git = "https://github.com/cirnetlab/cirnet-format-project.git", rev = "96be1206534e337b2b05f7942aeb2474a3a56cf6", default-features = false }
+serde = { version = "=1.0.228", features = ["derive"] }
+serde_json = { version = "=1.0.145", features = ["arbitrary_precision"] }

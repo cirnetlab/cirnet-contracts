@@ -199,7 +199,7 @@ fn decode_digital_inner(payload: &[u8]) -> Option<Value> {
         }
     }
     let mut samples = Vec::with_capacity(count);
-    for record in body.chunks_exact(DIGITAL_RECORD_BYTES) {
+    for record in body.as_chunks::<DIGITAL_RECORD_BYTES>().0 {
         let channel = u16::from_le_bytes(record[..2].try_into().ok()?) as usize;
         let timestamp = u64::from_le_bytes(record[2..10].try_into().ok()?);
         let signal = signals.get(channel)?;

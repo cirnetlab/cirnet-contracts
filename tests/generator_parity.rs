@@ -112,15 +112,7 @@ fn generates_sdk_projections_from_sources_without_python_or_browser_snapshots() 
     let original = json(&first.join("contracts/fingerprints.json"));
     let published = json(&repo.join("contracts/fingerprints.json"));
     assert_eq!(original["canonical_source_profile"], "native-v1");
-    assert_ne!(
-        original["canonical_source_sha256"],
-        published["canonical_source_sha256"]
-    );
-    assert_eq!(
-        original["public_schema_sha256"],
-        published["public_schema_sha256"]
-    );
-    assert_eq!(original["openapi_sha256"], published["openapi_sha256"]);
+    assert_eq!(original, published);
     let modified = json(&second.join("contracts/fingerprints.json"));
     assert_ne!(
         original["canonical_source_sha256"],

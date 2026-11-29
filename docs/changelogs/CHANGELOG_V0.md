@@ -4,6 +4,12 @@
 
 ## Unreleased
 
+### Added
+
+- Define CircuitGraph 1.3 exchange, graph-level validation and generated SDK types.
+- Migrate CircuitGraph 1.0–1.2 explicitly and retain precise source data and diagnostics.
+- Add optional Format Core projection and a validated schematic import plan.
+
 ### Changed
 
 - Standardize English major-version changelog navigation.

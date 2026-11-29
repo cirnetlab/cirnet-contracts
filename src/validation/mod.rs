@@ -262,6 +262,15 @@ impl Registry {
         }
     }
 
+    pub(crate) fn check_contract(
+        &self,
+        name: &str,
+        profile: &str,
+        value: &Value,
+    ) -> Result<(), ValidationError> {
+        self.validate_at(name, profile, value, "").map(|_| ())
+    }
+
     fn validate_at<'a>(
         &self,
         name: &str,

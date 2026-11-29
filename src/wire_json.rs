@@ -32,6 +32,15 @@ impl<'de> Deserialize<'de> for RawObject<'de> {
 
 /// Preserve JSON object and number types, including integers larger than u64.
 pub fn parse(bytes: &[u8]) -> serde_json::Result<Value> {
+    parse_members(bytes, false)
+}
+
+/// Preserve exact numbers and reject duplicate object members in new exchange inputs.
+pub fn parse_unique(bytes: &[u8]) -> serde_json::Result<Value> {
+    parse_members(bytes, true)
+}
+
+fn parse_members(bytes: &[u8], unique: bool) -> serde_json::Result<Value> {
     let raw: &RawValue = serde_json::from_slice(bytes)?;
     let mut pending = vec![Pending::Read(raw, 0)];
     let mut values = Vec::new();
@@ -73,8 +82,12 @@ pub fn parse(bytes: &[u8]) -> serde_json::Result<Value> {
                 values.push(Value::Array(children));
             }
             Pending::Object(keys) => {
-                let children = values.split_off(values.len() - keys.len());
+                let count = keys.len();
+                let children = values.split_off(values.len() - count);
                 let members: Map<_, _> = keys.into_iter().zip(children).collect();
+                if unique && members.len() != count {
+                    return Err(de::Error::custom("duplicate JSON object member"));
+                }
                 values.push(Value::Object(members));
             }
         }

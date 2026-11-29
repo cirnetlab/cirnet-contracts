@@ -15,6 +15,16 @@ impl Registry {
         let nested =
             |name, field| self.semantics(name, profile, &value[field], &child(path, field));
         match name {
+            "CircuitGraphV13" => {
+                crate::circuit_graph::CircuitGraphV13::from_shape(value).map_err(|error| {
+                    ValidationIssue::new(
+                        "CIRCUIT_GRAPH_INVARIANT",
+                        &format!("{path}{}", error.path),
+                        &error.message,
+                        profile,
+                    )
+                })?;
+            }
             "CircuitGraph"
             | "CircuitGraphV12"
             | "AnySupportedCircuitGraph"
@@ -535,14 +545,14 @@ fn generator_capability(value: &Value, at: Check<'_>) -> Result<(), ValidationIs
             return Err(at.fail("PROFILE_LIMIT_ORDER", lower, "Inconsistent profile limits"));
         }
     }
-    if let Some(waveforms) = value["supported_waveforms"].as_array() {
-        if strings(&value["supported_waveforms"]).len() != waveforms.len() {
-            return Err(at.fail(
-                "DUPLICATE_WAVEFORM",
-                "supported_waveforms",
-                "Duplicate supported waveform",
-            ));
-        }
+    if let Some(waveforms) = value["supported_waveforms"].as_array()
+        && strings(&value["supported_waveforms"]).len() != waveforms.len()
+    {
+        return Err(at.fail(
+            "DUPLICATE_WAVEFORM",
+            "supported_waveforms",
+            "Duplicate supported waveform",
+        ));
     }
     Ok(())
 }

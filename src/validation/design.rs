@@ -203,21 +203,20 @@ impl Registry {
             let empty = Value::Object(serde_json::Map::new());
             let value = module.get("properties").unwrap_or(&empty);
             self.validate_at("LabelPropertiesV1", profile, value, &properties)?;
-            if let Some(association) = value["boardId"].as_str() {
-                if graph
-                    && by_id
-                        .get(association)
-                        .and_then(|board| design.board(board))
-                        .is_none()
-                {
-                    return Err(ValidationIssue::new(
-                        "INVALID_LABEL_BOARD",
-                        &child(&properties, "boardId"),
-                        "A Label board association must reference an existing breadboard.",
-                        profile,
-                    )
-                    .into());
-                }
+            if let Some(association) = value["boardId"].as_str()
+                && graph
+                && by_id
+                    .get(association)
+                    .and_then(|board| design.board(board))
+                    .is_none()
+            {
+                return Err(ValidationIssue::new(
+                    "INVALID_LABEL_BOARD",
+                    &child(&properties, "boardId"),
+                    "A Label board association must reference an existing breadboard.",
+                    profile,
+                )
+                .into());
             }
         }
         if graph && !labels.is_empty() {
@@ -434,21 +433,19 @@ impl Registry {
                     .split_once('.')
                     .ok_or("Unknown endpoint module")?;
                 let module = by_id.get(id).copied().ok_or("Unknown endpoint module")?;
-                if let Some(part) = design.physical_part(module) {
-                    if !list(&part["package"]["pins"])
+                if let Some(part) = design.physical_part(module)
+                    && !list(&part["package"]["pins"])
                         .iter()
                         .any(|pin| pin["id"] == token)
-                    {
-                        return Err("Unknown physical package pin".into());
-                    }
+                {
+                    return Err("Unknown physical package pin".into());
                 }
-                if let Some(contact) = token.strip_prefix("contact:") {
-                    if design
+                if let Some(contact) = token.strip_prefix("contact:")
+                    && design
                         .board(module)
                         .is_none_or(|board| !board.contacts.contains_key(contact))
-                    {
-                        return Err("Unknown breadboard contact".into());
-                    }
+                {
+                    return Err("Unknown breadboard contact".into());
                 }
             }
         }
@@ -480,16 +477,14 @@ impl Registry {
                 "GENERIC_CAPACITOR_ELECTROLYTIC" => Some("ELECTROLYTIC"),
                 _ => None,
             };
-            if let Some(expected) = expected {
-                if properties
+            if let Some(expected) = expected
+                && properties
                     .get("capacitorType")
                     .is_some_and(|value| value != expected)
-                {
-                    return Err(
-                        "Capacitor Type requires an atomic descriptor and pin mapping change"
-                            .into(),
-                    );
-                }
+            {
+                return Err(
+                    "Capacitor Type requires an atomic descriptor and pin mapping change".into(),
+                );
             }
         }
 
@@ -513,15 +508,14 @@ impl Registry {
                     None
                 }
             });
-            if let Some(value) = present {
-                if !value
+            if let Some(value) = present
+                && !value
                     .as_f64()
                     .is_some_and(|value| (low..=high).contains(&value))
-                {
-                    return Err(format!(
-                        "{key} must be a finite SI number between {legacy_bounds}"
-                    ));
-                }
+            {
+                return Err(format!(
+                    "{key} must be a finite SI number between {legacy_bounds}"
+                ));
             }
         }
         Ok(())

@@ -1,4 +1,5 @@
 pub mod capture;
+pub mod circuit_graph;
 pub mod generator;
 pub mod validation;
 pub mod wire_json;

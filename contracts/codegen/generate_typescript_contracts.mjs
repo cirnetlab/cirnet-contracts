@@ -16,6 +16,7 @@ if (!input || !output) throw new Error('Usage: node generate-contracts.mjs BUNDL
 const profiles = JSON.parse(await readFile(input, 'utf8'))
 const schema = profiles.transport
 const names = Object.keys(schema.$defs)
+const circuitGraphSemantics = await readFile(new URL('./check_circuit_graph_v13.mjs',import.meta.url), 'utf8')
 // Synchronous document editing and authentication must not load complete API,
 // assignment, capture and realtime registries. Other workflows prepare a profile.
 const documentNames=['AnySupportedCircuitGraph','CircuitGraph','MemoryImage','LeadSettings','WireVisual','SignalDomainNamespace','LabelPropertiesV1','FlexibleMountV1','FlexibleMountV2']
@@ -33,7 +34,11 @@ const ajv = new Ajv2020({ strict: true, strictRequired: false, strictTypes: fals
 ajv.addSchema(schema)
 const exports = Object.fromEntries(names.map(name => [name, `${schema.$id}#/$defs/${name}`]))
 for (const uri of Object.values(exports)) if (!ajv.getSchema(uri)) throw new Error(`Unresolved export ${uri}`)
-const source = standalone.default ? standalone.default(ajv, exports) : standalone(ajv, exports)
+const shapeExports = Object.fromEntries(Object.entries(exports).map(([name, uri]) =>
+  [name === 'CircuitGraphV13' ? 'CircuitGraphV13Shape' : name, uri]))
+const shapeSource = standalone.default ? standalone.default(ajv, shapeExports) : standalone(ajv, shapeExports)
+if (!shapeSource.includes('export const CircuitGraphV13Shape')) throw new Error('Missing standalone CircuitGraph 1.3 shape')
+const source = shapeSource.replace('export const CircuitGraphV13Shape', 'const CircuitGraphV13Shape') + '\n' + circuitGraphSemantics
 // Bundle Ajv's small static helpers as ESM. No runtime Function/eval or Ajv
 // compiler is shipped to the browser; browser CSP can disallow dynamic code.
 const bundled = await build({ absWorkingDir: toolRoot, stdin: { contents: source, resolveDir: toolRoot, sourcefile: 'validators.mjs' },

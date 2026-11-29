@@ -438,7 +438,11 @@ fn fingerprints(
     let canonical: BTreeSet<_> = entries
         .iter()
         .map(Entry::native_source_path)
-        .chain([MANIFEST, PROFILE_SOURCE])
+        .chain([
+            MANIFEST,
+            PROFILE_SOURCE,
+            "contracts/codegen/check_circuit_graph_v13.mjs",
+        ])
         .collect();
     let mut source = Sha256::new();
     for name in canonical {

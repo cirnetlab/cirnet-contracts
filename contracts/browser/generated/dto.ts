@@ -297,6 +297,42 @@ export type PackageShapeV1 = {
   openingDepthMm?: number
   shoulderRadiusMm?: number
 }
+/**
+ * This interface was referenced by `ContractMap`'s JSON-Schema
+ * via the `definition` "CircuitGraphV13Provenance".
+ */
+export type CircuitGraphV13Provenance =
+  | {
+      kind: 'legacy'
+      source_version: '1.0' | '1.1' | '1.2'
+      source_sha256: string
+    }
+  | {
+      kind: 'native'
+      project_id: string
+      manifest_sha256: string
+      /**
+       * @minItems 1
+       * @maxItems 20000
+       */
+      resources: CircuitGraphV13Resource[]
+      schematic_id: string
+      assembly_id?: string
+    }
+/**
+ * This interface was referenced by `ContractMap`'s JSON-Schema
+ * via the `definition` "CircuitGraphV13Component".
+ */
+export type CircuitGraphV13Component = {
+  type_id?: string
+  library?: CircuitGraphV13Library
+  component_id?: string
+  revision?: string
+  variant?: string
+} & CircuitGraphV13Component1
+export type CircuitGraphV13Component1 = {
+  [k: string]: unknown
+}
 
 export interface ContractMap {
   CircuitGraph: CircuitGraph
@@ -460,6 +496,35 @@ export interface ContractMap {
   LabelPropertiesV1: LabelPropertiesV1
   BoardInsertionV1: BoardInsertionV1
   BreadboardMechanicalProfileV1: BreadboardMechanicalProfileV1
+  CircuitGraphV13: CircuitGraphV13
+  CircuitGraphV13Provenance: CircuitGraphV13Provenance
+  CircuitGraphV13Resource: CircuitGraphV13Resource
+  CircuitGraphV13Library: CircuitGraphV13Library
+  CircuitGraphV13Component: CircuitGraphV13Component
+  CircuitGraphV13Port: CircuitGraphV13Port
+  CircuitGraphV13Placement: CircuitGraphV13Placement
+  CircuitGraphV13Parameter: CircuitGraphV13Parameter
+  CircuitGraphV13Instance: CircuitGraphV13Instance
+  CircuitGraphV13Terminal: CircuitGraphV13Terminal
+  CircuitGraphV13Edge: CircuitGraphV13Edge
+  CircuitGraphV13Net: CircuitGraphV13Net
+  CircuitGraphV13Sheet: CircuitGraphV13Sheet
+  CircuitGraphV13BusMember: CircuitGraphV13BusMember
+  CircuitGraphV13Bus: CircuitGraphV13Bus
+  CircuitGraphV13Point: CircuitGraphV13Point
+  CircuitGraphV13Pin: CircuitGraphV13Pin
+  CircuitGraphV13Memory: CircuitGraphV13Memory
+  CircuitGraphV13Setting: CircuitGraphV13Setting
+  CircuitGraphV13Package: CircuitGraphV13Package
+  CircuitGraphV13PhysicalInstance: CircuitGraphV13PhysicalInstance
+  CircuitGraphV13Contact: CircuitGraphV13Contact
+  CircuitGraphV13Board: CircuitGraphV13Board
+  CircuitGraphV13Binding: CircuitGraphV13Binding
+  CircuitGraphV13Lead: CircuitGraphV13Lead
+  CircuitGraphV13Mount: CircuitGraphV13Mount
+  CircuitGraphV13ContactEndpoint: CircuitGraphV13ContactEndpoint
+  CircuitGraphV13Jumper: CircuitGraphV13Jumper
+  CircuitGraphV13Physical: CircuitGraphV13Physical
 }
 /**
  * This interface was referenced by `ContractMap`'s JSON-Schema
@@ -2447,4 +2512,413 @@ export interface BreadboardMechanicalProfileV1 {
   throatHalfWidthWorld: 0.024
   throatDepthMm: number
   insulationClearanceMm: 0.4
+}
+/**
+ * Revision-bound circuit exchange. Electrical nets express authored connectivity. Optional directed edges retain authored legacy relationships.
+ *
+ * This interface was referenced by `ContractMap`'s JSON-Schema
+ * via the `definition` "CircuitGraphV13".
+ */
+export interface CircuitGraphV13 {
+  schema_version: '1.3'
+  circuit_id: string
+  provenance: CircuitGraphV13Provenance
+  /**
+   * @minItems 0
+   * @maxItems 20000
+   */
+  instances: CircuitGraphV13Instance[]
+  /**
+   * @minItems 0
+   * @maxItems 100000
+   */
+  nets: CircuitGraphV13Net[]
+  /**
+   * @minItems 0
+   * @maxItems 100000
+   */
+  sheets?: CircuitGraphV13Sheet[]
+  /**
+   * @minItems 0
+   * @maxItems 100000
+   */
+  buses?: CircuitGraphV13Bus[]
+  /**
+   * @minItems 0
+   * @maxItems 100000
+   */
+  connection_points?: CircuitGraphV13Point[]
+  /**
+   * @minItems 0
+   * @maxItems 100000
+   */
+  memory?: CircuitGraphV13Memory[]
+  /**
+   * @minItems 0
+   * @maxItems 100000
+   */
+  inputs?: CircuitGraphV13Setting[]
+  /**
+   * @minItems 0
+   * @maxItems 100000
+   */
+  controls?: CircuitGraphV13Setting[]
+  physical?: CircuitGraphV13Physical
+  presentation_json?: string
+  extensions_json?: string
+}
+/**
+ * This interface was referenced by `ContractMap`'s JSON-Schema
+ * via the `definition` "CircuitGraphV13Resource".
+ */
+export interface CircuitGraphV13Resource {
+  id: string
+  kind: string
+  sha256: string
+  schema_version?: string
+}
+/**
+ * This interface was referenced by `ContractMap`'s JSON-Schema
+ * via the `definition` "CircuitGraphV13Instance".
+ */
+export interface CircuitGraphV13Instance {
+  id: string
+  component: CircuitGraphV13Component
+  /**
+   * @minItems 0
+   * @maxItems 10000
+   */
+  ports: CircuitGraphV13Port[]
+  /**
+   * @minItems 0
+   * @maxItems 10000
+   */
+  placements?: CircuitGraphV13Placement[]
+  /**
+   * @minItems 0
+   * @maxItems 10000
+   */
+  parameters?: CircuitGraphV13Parameter[]
+  properties_json?: string
+}
+/**
+ * This interface was referenced by `ContractMap`'s JSON-Schema
+ * via the `definition` "CircuitGraphV13Library".
+ */
+export interface CircuitGraphV13Library {
+  id: string
+  version: string
+  sha256: string
+}
+/**
+ * This interface was referenced by `ContractMap`'s JSON-Schema
+ * via the `definition` "CircuitGraphV13Port".
+ */
+export interface CircuitGraphV13Port {
+  id: string
+  direction?:
+    'input' | 'output' | 'inout' | 'passive' | 'power_in' | 'power_out' | 'open_drain' | 'no_connect' | 'unspecified'
+  domain?: 'digital' | 'analog' | 'power' | 'ground' | 'clock' | 'mixed'
+  width?: number
+}
+/**
+ * This interface was referenced by `ContractMap`'s JSON-Schema
+ * via the `definition` "CircuitGraphV13Placement".
+ */
+export interface CircuitGraphV13Placement {
+  id: string
+  sheet: string
+  symbol: string
+  unit: string
+  /**
+   * @minItems 2
+   * @maxItems 2
+   */
+  position_nm: string[]
+  orientation: '0' | '90' | '180' | '270'
+  mirrored?: boolean
+}
+/**
+ * This interface was referenced by `ContractMap`'s JSON-Schema
+ * via the `definition` "CircuitGraphV13Parameter".
+ */
+export interface CircuitGraphV13Parameter {
+  id: string
+  value: string
+  unit: string
+  tolerance_ppm?: number
+}
+/**
+ * This interface was referenced by `ContractMap`'s JSON-Schema
+ * via the `definition` "CircuitGraphV13Net".
+ */
+export interface CircuitGraphV13Net {
+  id: string
+  /**
+   * @minItems 0
+   * @maxItems 100000
+   */
+  terminals: CircuitGraphV13Terminal[]
+  name?: string
+  domain?: 'digital' | 'analog' | 'power' | 'ground' | 'clock' | 'mixed'
+  /**
+   * @minItems 0
+   * @maxItems 100000
+   */
+  points?: string[]
+  /**
+   * @minItems 0
+   * @maxItems 100000
+   */
+  directed_edges?: CircuitGraphV13Edge[]
+}
+/**
+ * This interface was referenced by `ContractMap`'s JSON-Schema
+ * via the `definition` "CircuitGraphV13Terminal".
+ */
+export interface CircuitGraphV13Terminal {
+  instance: string
+  port: string
+}
+/**
+ * This interface was referenced by `ContractMap`'s JSON-Schema
+ * via the `definition` "CircuitGraphV13Edge".
+ */
+export interface CircuitGraphV13Edge {
+  source: CircuitGraphV13Terminal
+  destination: CircuitGraphV13Terminal
+  metadata_json?: string
+}
+/**
+ * This interface was referenced by `ContractMap`'s JSON-Schema
+ * via the `definition` "CircuitGraphV13Sheet".
+ */
+export interface CircuitGraphV13Sheet {
+  id: string
+  name: string
+  parent?: string
+}
+/**
+ * This interface was referenced by `ContractMap`'s JSON-Schema
+ * via the `definition` "CircuitGraphV13Bus".
+ */
+export interface CircuitGraphV13Bus {
+  id: string
+  /**
+   * @minItems 0
+   * @maxItems 100000
+   */
+  members: CircuitGraphV13BusMember[]
+  name?: string
+}
+/**
+ * This interface was referenced by `ContractMap`'s JSON-Schema
+ * via the `definition` "CircuitGraphV13BusMember".
+ */
+export interface CircuitGraphV13BusMember {
+  index: number
+  net: string
+  name?: string
+}
+/**
+ * This interface was referenced by `ContractMap`'s JSON-Schema
+ * via the `definition` "CircuitGraphV13Point".
+ */
+export interface CircuitGraphV13Point {
+  id: string
+  sheet: string
+  /**
+   * @minItems 2
+   * @maxItems 2
+   */
+  position_nm: string[]
+  kind: 'pin' | 'port' | 'junction' | 'open'
+  terminal?: CircuitGraphV13Terminal
+}
+/**
+ * This interface was referenced by `ContractMap`'s JSON-Schema
+ * via the `definition` "CircuitGraphV13Memory".
+ */
+export interface CircuitGraphV13Memory {
+  instance: string
+  slot: string
+  word_bits: number
+  depth: number
+  /**
+   * @minItems 0
+   * @maxItems 1000000
+   */
+  words?: string[]
+  asset?: CircuitGraphV13Pin
+}
+/**
+ * This interface was referenced by `ContractMap`'s JSON-Schema
+ * via the `definition` "CircuitGraphV13Pin".
+ */
+export interface CircuitGraphV13Pin {
+  id: string
+  sha256: string
+}
+/**
+ * This interface was referenced by `ContractMap`'s JSON-Schema
+ * via the `definition` "CircuitGraphV13Setting".
+ */
+export interface CircuitGraphV13Setting {
+  instance: string
+  id: string
+  value: string
+}
+/**
+ * This interface was referenced by `ContractMap`'s JSON-Schema
+ * via the `definition` "CircuitGraphV13Physical".
+ */
+export interface CircuitGraphV13Physical {
+  /**
+   * @minItems 0
+   * @maxItems 100000
+   */
+  instances: CircuitGraphV13PhysicalInstance[]
+  /**
+   * @minItems 0
+   * @maxItems 100000
+   */
+  boards: CircuitGraphV13Board[]
+  /**
+   * @minItems 0
+   * @maxItems 100000
+   */
+  mounts: CircuitGraphV13Mount[]
+  /**
+   * @minItems 0
+   * @maxItems 100000
+   */
+  jumpers?: CircuitGraphV13Jumper[]
+}
+/**
+ * This interface was referenced by `ContractMap`'s JSON-Schema
+ * via the `definition` "CircuitGraphV13PhysicalInstance".
+ */
+export interface CircuitGraphV13PhysicalInstance {
+  id: string
+  /**
+   * @minItems 3
+   * @maxItems 3
+   */
+  translation_mm: number[]
+  /**
+   * @minItems 4
+   * @maxItems 4
+   */
+  rotation_xyzw: number[]
+  /**
+   * @minItems 3
+   * @maxItems 3
+   */
+  scale: number[]
+  parent?: string
+  schematic_instance?: string
+  model?: CircuitGraphV13Pin
+  package?: CircuitGraphV13Package
+  component?: CircuitGraphV13Component
+}
+/**
+ * This interface was referenced by `ContractMap`'s JSON-Schema
+ * via the `definition` "CircuitGraphV13Package".
+ */
+export interface CircuitGraphV13Package {
+  id: string
+  revision: string
+  profile?: string
+  profile_revision?: string
+  geometry_revision?: string
+  geometry?: CircuitGraphV13Pin
+  profile_geometry?: CircuitGraphV13Pin
+}
+/**
+ * This interface was referenced by `ContractMap`'s JSON-Schema
+ * via the `definition` "CircuitGraphV13Board".
+ */
+export interface CircuitGraphV13Board {
+  instance: string
+  id: string
+  revision: string
+  /**
+   * @minItems 0
+   * @maxItems 100000
+   */
+  contacts: CircuitGraphV13Contact[]
+  library?: CircuitGraphV13Library
+  model?: CircuitGraphV13Pin
+  insertion?: CircuitGraphV13Pin
+}
+/**
+ * This interface was referenced by `ContractMap`'s JSON-Schema
+ * via the `definition` "CircuitGraphV13Contact".
+ */
+export interface CircuitGraphV13Contact {
+  id: string
+  /**
+   * @minItems 3
+   * @maxItems 3
+   */
+  position_mm: number[]
+  node?: string
+}
+/**
+ * This interface was referenced by `ContractMap`'s JSON-Schema
+ * via the `definition` "CircuitGraphV13Mount".
+ */
+export interface CircuitGraphV13Mount {
+  instance: string
+  board: string
+  mode: 'rigid' | 'flexible'
+  /**
+   * @minItems 0
+   * @maxItems 100000
+   */
+  contacts: CircuitGraphV13Binding[]
+  /**
+   * @minItems 0
+   * @maxItems 100000
+   */
+  leads?: CircuitGraphV13Lead[]
+  routing_template?: string
+}
+/**
+ * This interface was referenced by `ContractMap`'s JSON-Schema
+ * via the `definition` "CircuitGraphV13Binding".
+ */
+export interface CircuitGraphV13Binding {
+  terminal: string
+  contact: string
+}
+/**
+ * This interface was referenced by `ContractMap`'s JSON-Schema
+ * via the `definition` "CircuitGraphV13Lead".
+ */
+export interface CircuitGraphV13Lead {
+  terminal: string
+  /**
+   * @minItems 0
+   * @maxItems 10000
+   */
+  points_mm: number[][]
+}
+/**
+ * This interface was referenced by `ContractMap`'s JSON-Schema
+ * via the `definition` "CircuitGraphV13Jumper".
+ */
+export interface CircuitGraphV13Jumper {
+  id: string
+  start: CircuitGraphV13ContactEndpoint
+  end: CircuitGraphV13ContactEndpoint
+  properties_json?: string
+}
+/**
+ * This interface was referenced by `ContractMap`'s JSON-Schema
+ * via the `definition` "CircuitGraphV13ContactEndpoint".
+ */
+export interface CircuitGraphV13ContactEndpoint {
+  board: string
+  contact: string
 }

@@ -10,6 +10,29 @@ Set `CIRNET_ARTIFACTS_DIR` to an absolute directory outside all participating ch
 
 Run `cargo fmt --all --check`, `cargo test --locked` and the SDK regression suite from the [native build guide](native.md). The Windows workflow verifies the native package, the crate, the RPC descriptor and the generated npm package. From the checkout root, it packs the development allocator with `npm pack ./tools/artifact-paths --ignore-scripts --pack-destination <sdk-output>`. The system candidate additionally builds against the exact Remote export and records the Contracts source, manifest and crate digests.
 
+## Qualify the exchange adapter
+
+Build the default Contracts crate from its repository root. Run the separate
+adapter manifest when testing Format Core projection. The private adapter
+selects Format Core 0.2.0 at
+`96be1206534e337b2b05f7942aeb2474a3a56cf6` with default features disabled.
+Its lockfile records the selected revision. If the exact Git object is
+missing offline, use scratch copies of the participating sources and select
+the verified local Format checkout in both the adapter and Project Manager.
+
+The standalone consumer expects Project Manager as a sibling checkout. Set
+`CIRNET_INTEGRATED_GRAPH` to a new output path to export its 1.3 graph.
+
+~~~sh
+cargo test --manifest-path tests/foundation_consumer/Cargo.toml
+node tests/foundation_consumer/check_browser.mjs "$CIRNET_INTEGRATED_GRAPH"
+~~~
+
+The native workflow checks the signed 64-bit coordinate strings, 64-bit
+memory words, mixed revisions and authored placement. The browser check
+uses the generated structural validator and mutates the same graph. See
+[the exchange profile](api/circuit-graph.md#circuitgraph-13-exchange).
+
 ## Verify compatibility against frozen reference outcomes
 
 From the Contracts checkout, use Windows PowerShell 7, CPython 3.14.4 x64 and the pinned Rust toolchain. Allocate and export a fresh `CIRNET_ARTIFACTS_SESSION`, then run the same parity check as the Windows workflow.

@@ -1,0 +1,12 @@
+[package]
+name = "cirnet-foundation-qualification"
+version = "0.0.0"
+edition = "2024"
+publish = false
+
+[dev-dependencies]
+cirnet-project-manager = { path = "../../../cirnet-project-manager" }
+cirnet-contracts-native = { path = "../.." }
+serde_json = "=1.0.145"
+tempfile = "=3.27.0"
+cirnet-contracts-format-projection = { path = "../../adapters/format-projection" }

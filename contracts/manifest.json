@@ -3822,6 +3822,557 @@
         "contracts/browser/generated/validators.js"
       ],
       "compatibility_policy": "Additive opt-in annotation or mechanical profile; historical graph/package identities and topology remain unchanged."
+    },
+    {
+      "id": "CircuitGraphV13",
+      "kind": "schema",
+      "path": "contracts/circuit-schema/circuit-v1.3.schema.json",
+      "uri": "https://cirnet.local/contracts/circuit/1.3/schema.json",
+      "pointer": "",
+      "version": "1.3",
+      "visibility": "public",
+      "producer": "canonical JSON Schema",
+      "consumers": [
+        "exchange"
+      ],
+      "validator_profile": "structural",
+      "generated_artifacts": [
+        "contracts/browser/generated/dto.ts",
+        "contracts/browser/generated/validators.js"
+      ],
+      "compatibility_policy": "Additive exchange profile; preserve frozen API and execution contracts."
+    },
+    {
+      "id": "CircuitGraphV13Provenance",
+      "kind": "schema",
+      "path": "contracts/circuit-schema/circuit-v1.3.schema.json",
+      "uri": "https://cirnet.local/contracts/circuit/1.3/schema.json",
+      "pointer": "/$defs/CircuitGraphV13Provenance",
+      "version": "1.3",
+      "visibility": "public",
+      "producer": "canonical JSON Schema",
+      "consumers": [
+        "exchange"
+      ],
+      "validator_profile": "structural",
+      "generated_artifacts": [
+        "contracts/browser/generated/dto.ts",
+        "contracts/browser/generated/validators.js"
+      ],
+      "compatibility_policy": "Additive exchange profile; preserve frozen API and execution contracts."
+    },
+    {
+      "id": "CircuitGraphV13Resource",
+      "kind": "schema",
+      "path": "contracts/circuit-schema/circuit-v1.3.schema.json",
+      "uri": "https://cirnet.local/contracts/circuit/1.3/schema.json",
+      "pointer": "/$defs/CircuitGraphV13Resource",
+      "version": "1.3",
+      "visibility": "public",
+      "producer": "canonical JSON Schema",
+      "consumers": [
+        "exchange"
+      ],
+      "validator_profile": "structural",
+      "generated_artifacts": [
+        "contracts/browser/generated/dto.ts",
+        "contracts/browser/generated/validators.js"
+      ],
+      "compatibility_policy": "Additive exchange profile; preserve frozen API and execution contracts."
+    },
+    {
+      "id": "CircuitGraphV13Library",
+      "kind": "schema",
+      "path": "contracts/circuit-schema/circuit-v1.3.schema.json",
+      "uri": "https://cirnet.local/contracts/circuit/1.3/schema.json",
+      "pointer": "/$defs/CircuitGraphV13Library",
+      "version": "1.3",
+      "visibility": "public",
+      "producer": "canonical JSON Schema",
+      "consumers": [
+        "exchange"
+      ],
+      "validator_profile": "structural",
+      "generated_artifacts": [
+        "contracts/browser/generated/dto.ts",
+        "contracts/browser/generated/validators.js"
+      ],
+      "compatibility_policy": "Additive exchange profile; preserve frozen API and execution contracts."
+    },
+    {
+      "id": "CircuitGraphV13Component",
+      "kind": "schema",
+      "path": "contracts/circuit-schema/circuit-v1.3.schema.json",
+      "uri": "https://cirnet.local/contracts/circuit/1.3/schema.json",
+      "pointer": "/$defs/CircuitGraphV13Component",
+      "version": "1.3",
+      "visibility": "public",
+      "producer": "canonical JSON Schema",
+      "consumers": [
+        "exchange"
+      ],
+      "validator_profile": "structural",
+      "generated_artifacts": [
+        "contracts/browser/generated/dto.ts",
+        "contracts/browser/generated/validators.js"
+      ],
+      "compatibility_policy": "Additive exchange profile; preserve frozen API and execution contracts."
+    },
+    {
+      "id": "CircuitGraphV13Port",
+      "kind": "schema",
+      "path": "contracts/circuit-schema/circuit-v1.3.schema.json",
+      "uri": "https://cirnet.local/contracts/circuit/1.3/schema.json",
+      "pointer": "/$defs/CircuitGraphV13Port",
+      "version": "1.3",
+      "visibility": "public",
+      "producer": "canonical JSON Schema",
+      "consumers": [
+        "exchange"
+      ],
+      "validator_profile": "structural",
+      "generated_artifacts": [
+        "contracts/browser/generated/dto.ts",
+        "contracts/browser/generated/validators.js"
+      ],
+      "compatibility_policy": "Additive exchange profile; preserve frozen API and execution contracts."
+    },
+    {
+      "id": "CircuitGraphV13Placement",
+      "kind": "schema",
+      "path": "contracts/circuit-schema/circuit-v1.3.schema.json",
+      "uri": "https://cirnet.local/contracts/circuit/1.3/schema.json",
+      "pointer": "/$defs/CircuitGraphV13Placement",
+      "version": "1.3",
+      "visibility": "public",
+      "producer": "canonical JSON Schema",
+      "consumers": [
+        "exchange"
+      ],
+      "validator_profile": "structural",
+      "generated_artifacts": [
+        "contracts/browser/generated/dto.ts",
+        "contracts/browser/generated/validators.js"
+      ],
+      "compatibility_policy": "Additive exchange profile; preserve frozen API and execution contracts."
+    },
+    {
+      "id": "CircuitGraphV13Parameter",
+      "kind": "schema",
+      "path": "contracts/circuit-schema/circuit-v1.3.schema.json",
+      "uri": "https://cirnet.local/contracts/circuit/1.3/schema.json",
+      "pointer": "/$defs/CircuitGraphV13Parameter",
+      "version": "1.3",
+      "visibility": "public",
+      "producer": "canonical JSON Schema",
+      "consumers": [
+        "exchange"
+      ],
+      "validator_profile": "structural",
+      "generated_artifacts": [
+        "contracts/browser/generated/dto.ts",
+        "contracts/browser/generated/validators.js"
+      ],
+      "compatibility_policy": "Additive exchange profile; preserve frozen API and execution contracts."
+    },
+    {
+      "id": "CircuitGraphV13Instance",
+      "kind": "schema",
+      "path": "contracts/circuit-schema/circuit-v1.3.schema.json",
+      "uri": "https://cirnet.local/contracts/circuit/1.3/schema.json",
+      "pointer": "/$defs/CircuitGraphV13Instance",
+      "version": "1.3",
+      "visibility": "public",
+      "producer": "canonical JSON Schema",
+      "consumers": [
+        "exchange"
+      ],
+      "validator_profile": "structural",
+      "generated_artifacts": [
+        "contracts/browser/generated/dto.ts",
+        "contracts/browser/generated/validators.js"
+      ],
+      "compatibility_policy": "Additive exchange profile; preserve frozen API and execution contracts."
+    },
+    {
+      "id": "CircuitGraphV13Terminal",
+      "kind": "schema",
+      "path": "contracts/circuit-schema/circuit-v1.3.schema.json",
+      "uri": "https://cirnet.local/contracts/circuit/1.3/schema.json",
+      "pointer": "/$defs/CircuitGraphV13Terminal",
+      "version": "1.3",
+      "visibility": "public",
+      "producer": "canonical JSON Schema",
+      "consumers": [
+        "exchange"
+      ],
+      "validator_profile": "structural",
+      "generated_artifacts": [
+        "contracts/browser/generated/dto.ts",
+        "contracts/browser/generated/validators.js"
+      ],
+      "compatibility_policy": "Additive exchange profile; preserve frozen API and execution contracts."
+    },
+    {
+      "id": "CircuitGraphV13Edge",
+      "kind": "schema",
+      "path": "contracts/circuit-schema/circuit-v1.3.schema.json",
+      "uri": "https://cirnet.local/contracts/circuit/1.3/schema.json",
+      "pointer": "/$defs/CircuitGraphV13Edge",
+      "version": "1.3",
+      "visibility": "public",
+      "producer": "canonical JSON Schema",
+      "consumers": [
+        "exchange"
+      ],
+      "validator_profile": "structural",
+      "generated_artifacts": [
+        "contracts/browser/generated/dto.ts",
+        "contracts/browser/generated/validators.js"
+      ],
+      "compatibility_policy": "Additive exchange profile; preserve frozen API and execution contracts."
+    },
+    {
+      "id": "CircuitGraphV13Net",
+      "kind": "schema",
+      "path": "contracts/circuit-schema/circuit-v1.3.schema.json",
+      "uri": "https://cirnet.local/contracts/circuit/1.3/schema.json",
+      "pointer": "/$defs/CircuitGraphV13Net",
+      "version": "1.3",
+      "visibility": "public",
+      "producer": "canonical JSON Schema",
+      "consumers": [
+        "exchange"
+      ],
+      "validator_profile": "structural",
+      "generated_artifacts": [
+        "contracts/browser/generated/dto.ts",
+        "contracts/browser/generated/validators.js"
+      ],
+      "compatibility_policy": "Additive exchange profile; preserve frozen API and execution contracts."
+    },
+    {
+      "id": "CircuitGraphV13Sheet",
+      "kind": "schema",
+      "path": "contracts/circuit-schema/circuit-v1.3.schema.json",
+      "uri": "https://cirnet.local/contracts/circuit/1.3/schema.json",
+      "pointer": "/$defs/CircuitGraphV13Sheet",
+      "version": "1.3",
+      "visibility": "public",
+      "producer": "canonical JSON Schema",
+      "consumers": [
+        "exchange"
+      ],
+      "validator_profile": "structural",
+      "generated_artifacts": [
+        "contracts/browser/generated/dto.ts",
+        "contracts/browser/generated/validators.js"
+      ],
+      "compatibility_policy": "Additive exchange profile; preserve frozen API and execution contracts."
+    },
+    {
+      "id": "CircuitGraphV13BusMember",
+      "kind": "schema",
+      "path": "contracts/circuit-schema/circuit-v1.3.schema.json",
+      "uri": "https://cirnet.local/contracts/circuit/1.3/schema.json",
+      "pointer": "/$defs/CircuitGraphV13BusMember",
+      "version": "1.3",
+      "visibility": "public",
+      "producer": "canonical JSON Schema",
+      "consumers": [
+        "exchange"
+      ],
+      "validator_profile": "structural",
+      "generated_artifacts": [
+        "contracts/browser/generated/dto.ts",
+        "contracts/browser/generated/validators.js"
+      ],
+      "compatibility_policy": "Additive exchange profile; preserve frozen API and execution contracts."
+    },
+    {
+      "id": "CircuitGraphV13Bus",
+      "kind": "schema",
+      "path": "contracts/circuit-schema/circuit-v1.3.schema.json",
+      "uri": "https://cirnet.local/contracts/circuit/1.3/schema.json",
+      "pointer": "/$defs/CircuitGraphV13Bus",
+      "version": "1.3",
+      "visibility": "public",
+      "producer": "canonical JSON Schema",
+      "consumers": [
+        "exchange"
+      ],
+      "validator_profile": "structural",
+      "generated_artifacts": [
+        "contracts/browser/generated/dto.ts",
+        "contracts/browser/generated/validators.js"
+      ],
+      "compatibility_policy": "Additive exchange profile; preserve frozen API and execution contracts."
+    },
+    {
+      "id": "CircuitGraphV13Point",
+      "kind": "schema",
+      "path": "contracts/circuit-schema/circuit-v1.3.schema.json",
+      "uri": "https://cirnet.local/contracts/circuit/1.3/schema.json",
+      "pointer": "/$defs/CircuitGraphV13Point",
+      "version": "1.3",
+      "visibility": "public",
+      "producer": "canonical JSON Schema",
+      "consumers": [
+        "exchange"
+      ],
+      "validator_profile": "structural",
+      "generated_artifacts": [
+        "contracts/browser/generated/dto.ts",
+        "contracts/browser/generated/validators.js"
+      ],
+      "compatibility_policy": "Additive exchange profile; preserve frozen API and execution contracts."
+    },
+    {
+      "id": "CircuitGraphV13Pin",
+      "kind": "schema",
+      "path": "contracts/circuit-schema/circuit-v1.3.schema.json",
+      "uri": "https://cirnet.local/contracts/circuit/1.3/schema.json",
+      "pointer": "/$defs/CircuitGraphV13Pin",
+      "version": "1.3",
+      "visibility": "public",
+      "producer": "canonical JSON Schema",
+      "consumers": [
+        "exchange"
+      ],
+      "validator_profile": "structural",
+      "generated_artifacts": [
+        "contracts/browser/generated/dto.ts",
+        "contracts/browser/generated/validators.js"
+      ],
+      "compatibility_policy": "Additive exchange profile; preserve frozen API and execution contracts."
+    },
+    {
+      "id": "CircuitGraphV13Memory",
+      "kind": "schema",
+      "path": "contracts/circuit-schema/circuit-v1.3.schema.json",
+      "uri": "https://cirnet.local/contracts/circuit/1.3/schema.json",
+      "pointer": "/$defs/CircuitGraphV13Memory",
+      "version": "1.3",
+      "visibility": "public",
+      "producer": "canonical JSON Schema",
+      "consumers": [
+        "exchange"
+      ],
+      "validator_profile": "structural",
+      "generated_artifacts": [
+        "contracts/browser/generated/dto.ts",
+        "contracts/browser/generated/validators.js"
+      ],
+      "compatibility_policy": "Additive exchange profile; preserve frozen API and execution contracts."
+    },
+    {
+      "id": "CircuitGraphV13Setting",
+      "kind": "schema",
+      "path": "contracts/circuit-schema/circuit-v1.3.schema.json",
+      "uri": "https://cirnet.local/contracts/circuit/1.3/schema.json",
+      "pointer": "/$defs/CircuitGraphV13Setting",
+      "version": "1.3",
+      "visibility": "public",
+      "producer": "canonical JSON Schema",
+      "consumers": [
+        "exchange"
+      ],
+      "validator_profile": "structural",
+      "generated_artifacts": [
+        "contracts/browser/generated/dto.ts",
+        "contracts/browser/generated/validators.js"
+      ],
+      "compatibility_policy": "Additive exchange profile; preserve frozen API and execution contracts."
+    },
+    {
+      "id": "CircuitGraphV13Package",
+      "kind": "schema",
+      "path": "contracts/circuit-schema/circuit-v1.3.schema.json",
+      "uri": "https://cirnet.local/contracts/circuit/1.3/schema.json",
+      "pointer": "/$defs/CircuitGraphV13Package",
+      "version": "1.3",
+      "visibility": "public",
+      "producer": "canonical JSON Schema",
+      "consumers": [
+        "exchange"
+      ],
+      "validator_profile": "structural",
+      "generated_artifacts": [
+        "contracts/browser/generated/dto.ts",
+        "contracts/browser/generated/validators.js"
+      ],
+      "compatibility_policy": "Additive exchange profile; preserve frozen API and execution contracts."
+    },
+    {
+      "id": "CircuitGraphV13PhysicalInstance",
+      "kind": "schema",
+      "path": "contracts/circuit-schema/circuit-v1.3.schema.json",
+      "uri": "https://cirnet.local/contracts/circuit/1.3/schema.json",
+      "pointer": "/$defs/CircuitGraphV13PhysicalInstance",
+      "version": "1.3",
+      "visibility": "public",
+      "producer": "canonical JSON Schema",
+      "consumers": [
+        "exchange"
+      ],
+      "validator_profile": "structural",
+      "generated_artifacts": [
+        "contracts/browser/generated/dto.ts",
+        "contracts/browser/generated/validators.js"
+      ],
+      "compatibility_policy": "Additive exchange profile; preserve frozen API and execution contracts."
+    },
+    {
+      "id": "CircuitGraphV13Contact",
+      "kind": "schema",
+      "path": "contracts/circuit-schema/circuit-v1.3.schema.json",
+      "uri": "https://cirnet.local/contracts/circuit/1.3/schema.json",
+      "pointer": "/$defs/CircuitGraphV13Contact",
+      "version": "1.3",
+      "visibility": "public",
+      "producer": "canonical JSON Schema",
+      "consumers": [
+        "exchange"
+      ],
+      "validator_profile": "structural",
+      "generated_artifacts": [
+        "contracts/browser/generated/dto.ts",
+        "contracts/browser/generated/validators.js"
+      ],
+      "compatibility_policy": "Additive exchange profile; preserve frozen API and execution contracts."
+    },
+    {
+      "id": "CircuitGraphV13Board",
+      "kind": "schema",
+      "path": "contracts/circuit-schema/circuit-v1.3.schema.json",
+      "uri": "https://cirnet.local/contracts/circuit/1.3/schema.json",
+      "pointer": "/$defs/CircuitGraphV13Board",
+      "version": "1.3",
+      "visibility": "public",
+      "producer": "canonical JSON Schema",
+      "consumers": [
+        "exchange"
+      ],
+      "validator_profile": "structural",
+      "generated_artifacts": [
+        "contracts/browser/generated/dto.ts",
+        "contracts/browser/generated/validators.js"
+      ],
+      "compatibility_policy": "Additive exchange profile; preserve frozen API and execution contracts."
+    },
+    {
+      "id": "CircuitGraphV13Binding",
+      "kind": "schema",
+      "path": "contracts/circuit-schema/circuit-v1.3.schema.json",
+      "uri": "https://cirnet.local/contracts/circuit/1.3/schema.json",
+      "pointer": "/$defs/CircuitGraphV13Binding",
+      "version": "1.3",
+      "visibility": "public",
+      "producer": "canonical JSON Schema",
+      "consumers": [
+        "exchange"
+      ],
+      "validator_profile": "structural",
+      "generated_artifacts": [
+        "contracts/browser/generated/dto.ts",
+        "contracts/browser/generated/validators.js"
+      ],
+      "compatibility_policy": "Additive exchange profile; preserve frozen API and execution contracts."
+    },
+    {
+      "id": "CircuitGraphV13Lead",
+      "kind": "schema",
+      "path": "contracts/circuit-schema/circuit-v1.3.schema.json",
+      "uri": "https://cirnet.local/contracts/circuit/1.3/schema.json",
+      "pointer": "/$defs/CircuitGraphV13Lead",
+      "version": "1.3",
+      "visibility": "public",
+      "producer": "canonical JSON Schema",
+      "consumers": [
+        "exchange"
+      ],
+      "validator_profile": "structural",
+      "generated_artifacts": [
+        "contracts/browser/generated/dto.ts",
+        "contracts/browser/generated/validators.js"
+      ],
+      "compatibility_policy": "Additive exchange profile; preserve frozen API and execution contracts."
+    },
+    {
+      "id": "CircuitGraphV13Mount",
+      "kind": "schema",
+      "path": "contracts/circuit-schema/circuit-v1.3.schema.json",
+      "uri": "https://cirnet.local/contracts/circuit/1.3/schema.json",
+      "pointer": "/$defs/CircuitGraphV13Mount",
+      "version": "1.3",
+      "visibility": "public",
+      "producer": "canonical JSON Schema",
+      "consumers": [
+        "exchange"
+      ],
+      "validator_profile": "structural",
+      "generated_artifacts": [
+        "contracts/browser/generated/dto.ts",
+        "contracts/browser/generated/validators.js"
+      ],
+      "compatibility_policy": "Additive exchange profile; preserve frozen API and execution contracts."
+    },
+    {
+      "id": "CircuitGraphV13ContactEndpoint",
+      "kind": "schema",
+      "path": "contracts/circuit-schema/circuit-v1.3.schema.json",
+      "uri": "https://cirnet.local/contracts/circuit/1.3/schema.json",
+      "pointer": "/$defs/CircuitGraphV13ContactEndpoint",
+      "version": "1.3",
+      "visibility": "public",
+      "producer": "canonical JSON Schema",
+      "consumers": [
+        "exchange"
+      ],
+      "validator_profile": "structural",
+      "generated_artifacts": [
+        "contracts/browser/generated/dto.ts",
+        "contracts/browser/generated/validators.js"
+      ],
+      "compatibility_policy": "Additive exchange profile; preserve frozen API and execution contracts."
+    },
+    {
+      "id": "CircuitGraphV13Jumper",
+      "kind": "schema",
+      "path": "contracts/circuit-schema/circuit-v1.3.schema.json",
+      "uri": "https://cirnet.local/contracts/circuit/1.3/schema.json",
+      "pointer": "/$defs/CircuitGraphV13Jumper",
+      "version": "1.3",
+      "visibility": "public",
+      "producer": "canonical JSON Schema",
+      "consumers": [
+        "exchange"
+      ],
+      "validator_profile": "structural",
+      "generated_artifacts": [
+        "contracts/browser/generated/dto.ts",
+        "contracts/browser/generated/validators.js"
+      ],
+      "compatibility_policy": "Additive exchange profile; preserve frozen API and execution contracts."
+    },
+    {
+      "id": "CircuitGraphV13Physical",
+      "kind": "schema",
+      "path": "contracts/circuit-schema/circuit-v1.3.schema.json",
+      "uri": "https://cirnet.local/contracts/circuit/1.3/schema.json",
+      "pointer": "/$defs/CircuitGraphV13Physical",
+      "version": "1.3",
+      "visibility": "public",
+      "producer": "canonical JSON Schema",
+      "consumers": [
+        "exchange"
+      ],
+      "validator_profile": "structural",
+      "generated_artifacts": [
+        "contracts/browser/generated/dto.ts",
+        "contracts/browser/generated/validators.js"
+      ],
+      "compatibility_policy": "Additive exchange profile; preserve frozen API and execution contracts."
     }
   ]
 }

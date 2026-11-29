@@ -26,10 +26,10 @@ impl Profile {
                     intersect_values(target, overlay);
                 }
             }
-        } else if result.get("$ref").is_none() {
-            if let Some(overlay) = self.definitions.get(name) {
-                intersect_values(&mut result, overlay);
-            }
+        } else if result.get("$ref").is_none()
+            && let Some(overlay) = self.definitions.get(name)
+        {
+            intersect_values(&mut result, overlay);
         }
         result
     }

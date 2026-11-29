@@ -873,10 +873,10 @@ fn fixed_segments(
 }
 
 fn lead_budget(package: &Value, length: f64) -> DesignResult<()> {
-    if let Some(insertion) = package.get("boardInsertion") {
-        if length > number(&insertion["maxExternalLeadMm"]) + 1e-6 {
-            return Err("The declared metal lead is too short for this board insertion".into());
-        }
+    if let Some(insertion) = package.get("boardInsertion")
+        && length > number(&insertion["maxExternalLeadMm"]) + 1e-6
+    {
+        return Err("The declared metal lead is too short for this board insertion".into());
     }
     Ok(())
 }

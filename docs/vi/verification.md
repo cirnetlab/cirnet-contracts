@@ -10,6 +10,27 @@
 
 Chạy `cargo fmt --all --check`, `cargo test --locked` và bộ kiểm thử hồi quy SDK theo [hướng dẫn build native](native.md). Workflow Windows kiểm chứng gói native, crate, descriptor RPC và gói npm được sinh. Từ thư mục gốc của checkout, workflow đóng gói công cụ cấp phát dành cho phát triển bằng `npm pack ./tools/artifact-paths --ignore-scripts --pack-destination <sdk-output>`. Ứng viên hệ thống còn dùng đúng bản Remote xuất và ghi mã băm mã nguồn, manifest và crate Contracts.
 
+## Kiểm chứng adapter trao đổi
+
+Build crate Contracts mặc định từ thư mục gốc. Dùng manifest adapter riêng
+khi kiểm tra ánh xạ Format Core. Adapter nội bộ chọn Format Core 0.2.0 ở
+`96be1206534e337b2b05f7942aeb2474a3a56cf6` với feature mặc định tắt.
+Lockfile của adapter ghi revision đã chọn. Khi cache Git không có object
+chính xác, dùng bản sao tạm của mã nguồn và chọn checkout Format cục bộ
+đã xác minh ở cả adapter và Project Manager.
+
+Consumer độc lập dùng checkout Project Manager ở thư mục bên cạnh. Đặt
+`CIRNET_INTEGRATED_GRAPH` thành đường dẫn mới để xuất đồ thị 1.3.
+
+~~~sh
+cargo test --manifest-path tests/foundation_consumer/Cargo.toml
+node tests/foundation_consumer/check_browser.mjs "$CIRNET_INTEGRATED_GRAPH"
+~~~
+
+Luồng native đối chiếu chuỗi tọa độ có dấu 64 bit, từ bộ nhớ 64 bit, revision
+bị trộn và bố trí đã ghi. Kiểm tra trình duyệt dùng trình xác thực cấu trúc
+sinh tự động trên cùng đồ thị. Xem [profile trao đổi](api/circuit-graph.md#trao-đổi-circuitgraph-13).
+
 ## Kiểm chứng tính tương thích với kết quả tham chiếu đã chốt
 
 Từ checkout Contracts, dùng Windows PowerShell 7, CPython 3.14.4 x64 và bộ công cụ Rust đã chốt. Cấp phát và xuất một `CIRNET_ARTIFACTS_SESSION` mới, sau đó chạy cùng phép đối chiếu với workflow Windows.
