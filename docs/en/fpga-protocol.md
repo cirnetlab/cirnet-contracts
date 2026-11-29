@@ -4,7 +4,7 @@ English · [Tiếng Việt](../vi/fpga-protocol.md)
 
 [Documentation index](index.md)
 
-The [logical control schema](../../contracts/fpga-protocol/control.schema.json) defines a transport-independent `1.0-scaffold` envelope with `protocol_version`, `sequence` and `operation`. The Mini PC Hardware Service owns `FpgaTransport`. Browser and API reach the hardware boundary through the service. See the pinned [Lab-First architecture](https://github.com/cirnetlab/cirnet-remote/blob/0d038c7aed15798696223558b4e58f5ffe926aa9/docs/ARCHITECTURE.md).
+The [logical control schema](../../contracts/hardware/fpga/control.schema.json) defines a transport-independent `1.0-scaffold` envelope with `protocol_version`, `sequence` and `operation`. The Mini PC Hardware Service owns `FpgaTransport`. Browser and API reach the hardware boundary through the service. See the pinned [Lab-First architecture](https://github.com/cirnetlab/cirnet-remote/blob/0d038c7aed15798696223558b4e58f5ffe926aa9/docs/ARCHITECTURE.md).
 
 | Operation | RTL test ID | Required state or effect |
 | --- | ---: | --- |
@@ -31,7 +31,7 @@ The conceptual `1.0-reserved` register domains cover identification and capabili
 
 ## Version selection
 
-The [capability example](../../contracts/physical-lab/examples/v1-target-capabilities.json) uses `2.0-scaffold` for a design target with `available: false` and firmware `UNAVAILABLE`. The executable control schema accepts `1.0-scaffold` and rejects the example's version. Keep the example and the logical schema as separate evidence.
+The [capability example](../../tests/fixtures/design/examples/v1-target-capabilities.json) uses `2.0-scaffold` for a design target with `available: false` and firmware `UNAVAILABLE`. The executable control schema accepts `1.0-scaffold` and rejects the example's version. Keep the example and the logical schema as separate evidence.
 
 CircuitGraph 1.0/1.1 and additive 1.2, Assignment 1.0 and additive 2.0, Physical Lab 1.0 and local Hardware RPC 2.0 have independent versions. The logical envelope, register domains, binary framing, firmware and hardware profile are separate domains as well. Absent physical drivers still report FPGA protocol `UNAVAILABLE` in StationCapabilities. Implemented, measured and compatible hardware is required before advertising physical capabilities.
 

@@ -5,10 +5,8 @@ use serde_json::{Value, json};
 use sha2::{Digest, Sha256};
 
 fn cases() -> Vec<Value> {
-    let corpus: Value = serde_json::from_str(include_str!(
-        "../contracts/fixtures/capture/conformance.json"
-    ))
-    .unwrap();
+    let corpus: Value =
+        serde_json::from_str(include_str!("fixtures/capture/conformance.json")).unwrap();
     corpus["cases"].as_array().unwrap().clone()
 }
 

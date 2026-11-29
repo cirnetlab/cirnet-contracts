@@ -11,10 +11,10 @@ remain under [design model resources](../../contracts/design-models/fixtures/).
 
 ## Contracts 0.1.2 parity
 
-`contracts-0.1.2-parity.json` records validated values, the first diagnostic
+`legacy/contracts-0.1.2-parity.json` records validated values, the first diagnostic
 and its tested fields, NCAP decoded values and errors, and sampled frame times.
 The inputs for the shared cases remain in `contracts/fixtures/`. The Hardware
-RPC fixture `contracts-0.1.2-rpc-v2.textproto` records the canonical
+RPC fixture `legacy/contracts-0.1.2-rpc-v2.textproto` records the canonical
 `FileDescriptorProto` with the implicit JSON field names made explicit.
 
 The fixtures were extracted from the installed source-reference wheel built
@@ -29,13 +29,13 @@ The reference fixtures retain the source project's [GPL-3.0 license](../../LICEN
 
 | Fixture | SHA-256 of the LF source |
 | --- | --- |
-| `contracts-0.1.2-parity.json` | `868b629bb7d2f7cd1e053e162a903adfa537975efb72afd51b54b5d2179e1c45` |
-| `contracts-0.1.2-rpc-v2.textproto` | `61b30b201f33488552a541eb2b4b473a779abddcbcc8d3cfc3a97a9103821d7f` |
+| `legacy/contracts-0.1.2-parity.json` | `868b629bb7d2f7cd1e053e162a903adfa537975efb72afd51b54b5d2179e1c45` |
+| `legacy/contracts-0.1.2-rpc-v2.textproto` | `61b30b201f33488552a541eb2b4b473a779abddcbcc8d3cfc3a97a9103821d7f` |
 
 ## Historical browser projection evidence
 
-`browser-projection-baseline.json` retains the original Remote source revision and
-SHA256 values. `browser-projection-legacy.zip` stores those exact normalized-LF
+`legacy/browser-projection-baseline.json` retains the original Remote source revision and
+SHA256 values. `legacy/browser-projection-legacy.zip` stores those exact normalized-LF
 projection bytes for offline verification after the CIRNET name migration. Its
 OpenAPI product-info version is restored to the original 0.2.0 exactly as the
 prior provenance check required. The archive is historical evidence, never input

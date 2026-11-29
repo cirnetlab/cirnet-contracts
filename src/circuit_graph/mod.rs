@@ -12,7 +12,7 @@ use serde_json::Value;
 use std::{fmt, sync::OnceLock};
 
 pub const CIRCUIT_GRAPH_V13_SCHEMA: &str =
-    include_str!("../../contracts/circuit-schema/circuit-v1.3.schema.json");
+    include_str!("../../contracts/circuit/circuit-v1.3.schema.json");
 pub const MAX_GRAPH_BYTES: usize = 16 * 1024 * 1024;
 
 /// A shape, reference, or bounded input violation in a canonical graph.

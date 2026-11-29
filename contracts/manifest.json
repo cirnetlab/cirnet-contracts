@@ -4,7 +4,7 @@
     {
       "id": "CircuitGraph",
       "kind": "schema",
-      "path": "contracts/circuit-schema/circuit.schema.json",
+      "path": "contracts/circuit/legacy/circuit.schema.json",
       "uri": "https://cirnet.local/contracts/circuit/1.x/circuit.schema.json",
       "pointer": "",
       "version": "1.0|1.1",
@@ -26,7 +26,7 @@
     {
       "id": "CircuitModule",
       "kind": "schema",
-      "path": "contracts/circuit-schema/module.schema.json",
+      "path": "contracts/circuit/legacy/module.schema.json",
       "uri": "https://cirnet.local/contracts/circuit/1.x/module.schema.json",
       "pointer": "",
       "version": "1.0|1.1",
@@ -48,7 +48,7 @@
     {
       "id": "Point3",
       "kind": "schema",
-      "path": "contracts/circuit-schema/module.schema.json",
+      "path": "contracts/circuit/legacy/module.schema.json",
       "uri": "https://cirnet.local/contracts/circuit/1.x/module.schema.json",
       "pointer": "/$defs/point",
       "version": "1.0",
@@ -70,7 +70,7 @@
     {
       "id": "PinContactBinding",
       "kind": "schema",
-      "path": "contracts/circuit-schema/module.schema.json",
+      "path": "contracts/circuit/legacy/module.schema.json",
       "uri": "https://cirnet.local/contracts/circuit/1.x/module.schema.json",
       "pointer": "/$defs/pinContact",
       "version": "1.0",
@@ -92,7 +92,7 @@
     {
       "id": "MountBinding",
       "kind": "schema",
-      "path": "contracts/circuit-schema/module.schema.json",
+      "path": "contracts/circuit/legacy/module.schema.json",
       "uri": "https://cirnet.local/contracts/circuit/1.x/module.schema.json",
       "pointer": "/$defs/mount",
       "version": "1.0",
@@ -114,7 +114,7 @@
     {
       "id": "CircuitConnection",
       "kind": "schema",
-      "path": "contracts/circuit-schema/connection.schema.json",
+      "path": "contracts/circuit/legacy/connection.schema.json",
       "uri": "https://cirnet.local/contracts/circuit/1.x/connection.schema.json",
       "pointer": "",
       "version": "1.0|1.1",
@@ -136,7 +136,7 @@
     {
       "id": "MemoryImage",
       "kind": "schema",
-      "path": "contracts/memory/memory-image.schema.json",
+      "path": "contracts/circuit/memory-image.schema.json",
       "uri": "https://cirnet.local/contracts/memory/1.0/memory-image.schema.json",
       "pointer": "",
       "version": "1.0",
@@ -158,7 +158,7 @@
     {
       "id": "LabEndpoint",
       "kind": "schema",
-      "path": "contracts/physical-lab/lab.schema.json",
+      "path": "contracts/lab/lab.schema.json",
       "uri": "https://cirnet.local/contracts/physical-lab/1.0/lab.schema.json",
       "pointer": "/$defs/LabEndpoint",
       "version": "1.0",
@@ -180,7 +180,7 @@
     {
       "id": "AssignmentDefinition",
       "kind": "schema",
-      "path": "contracts/physical-lab/lab.schema.json",
+      "path": "contracts/lab/lab.schema.json",
       "uri": "https://cirnet.local/contracts/physical-lab/1.0/lab.schema.json",
       "pointer": "/$defs/AssignmentDefinition",
       "version": "1.0",
@@ -202,7 +202,7 @@
     {
       "id": "DetectedNode",
       "kind": "schema",
-      "path": "contracts/physical-lab/lab.schema.json",
+      "path": "contracts/lab/lab.schema.json",
       "uri": "https://cirnet.local/contracts/physical-lab/1.0/lab.schema.json",
       "pointer": "/$defs/DetectedNode",
       "version": "1.0",
@@ -224,7 +224,7 @@
     {
       "id": "DetectedConnection",
       "kind": "schema",
-      "path": "contracts/physical-lab/lab.schema.json",
+      "path": "contracts/lab/lab.schema.json",
       "uri": "https://cirnet.local/contracts/physical-lab/1.0/lab.schema.json",
       "pointer": "/$defs/DetectedConnection",
       "version": "1.0",
@@ -246,7 +246,7 @@
     {
       "id": "ObservedPhysicalComponent",
       "kind": "schema",
-      "path": "contracts/physical-lab/lab.schema.json",
+      "path": "contracts/lab/lab.schema.json",
       "uri": "https://cirnet.local/contracts/physical-lab/1.0/lab.schema.json",
       "pointer": "/$defs/ObservedPhysicalComponent",
       "version": "1.0",
@@ -268,7 +268,7 @@
     {
       "id": "OpaquePhysicalComponent",
       "kind": "schema",
-      "path": "contracts/physical-lab/lab.schema.json",
+      "path": "contracts/lab/lab.schema.json",
       "uri": "https://cirnet.local/contracts/physical-lab/1.0/lab.schema.json",
       "pointer": "/$defs/OpaquePhysicalComponent",
       "version": "1.0",
@@ -290,7 +290,7 @@
     {
       "id": "DetectedTopologyGraph",
       "kind": "schema",
-      "path": "contracts/physical-lab/lab.schema.json",
+      "path": "contracts/lab/lab.schema.json",
       "uri": "https://cirnet.local/contracts/physical-lab/1.0/lab.schema.json",
       "pointer": "/$defs/DetectedTopologyGraph",
       "version": "1.0",
@@ -312,7 +312,7 @@
     {
       "id": "ExecutionDecision",
       "kind": "schema",
-      "path": "contracts/physical-lab/lab.schema.json",
+      "path": "contracts/lab/lab.schema.json",
       "uri": "https://cirnet.local/contracts/physical-lab/1.0/lab.schema.json",
       "pointer": "/$defs/ExecutionDecision",
       "version": "1.0",
@@ -334,7 +334,7 @@
     {
       "id": "StationCapabilities",
       "kind": "schema",
-      "path": "contracts/physical-lab/lab.schema.json",
+      "path": "contracts/lab/lab.schema.json",
       "uri": "https://cirnet.local/contracts/physical-lab/1.0/lab.schema.json",
       "pointer": "/$defs/StationCapabilities",
       "version": "1.0",
@@ -353,7 +353,7 @@
     {
       "id": "ClockConfiguration",
       "kind": "schema",
-      "path": "contracts/physical-lab/lab.schema.json",
+      "path": "contracts/lab/lab.schema.json",
       "uri": "https://cirnet.local/contracts/physical-lab/1.0/lab.schema.json",
       "pointer": "/$defs/ClockConfiguration",
       "version": "1.0",
@@ -375,7 +375,7 @@
     {
       "id": "GeneratorConfiguration",
       "kind": "schema",
-      "path": "contracts/physical-lab/lab.schema.json",
+      "path": "contracts/lab/lab.schema.json",
       "uri": "https://cirnet.local/contracts/physical-lab/1.0/lab.schema.json",
       "pointer": "/$defs/GeneratorConfiguration",
       "version": "1.0",
@@ -397,7 +397,7 @@
     {
       "id": "CaptureConfiguration",
       "kind": "schema",
-      "path": "contracts/physical-lab/lab.schema.json",
+      "path": "contracts/lab/lab.schema.json",
       "uri": "https://cirnet.local/contracts/physical-lab/1.0/lab.schema.json",
       "pointer": "/$defs/CaptureConfiguration",
       "version": "1.0",
@@ -419,7 +419,7 @@
     {
       "id": "InstrumentationExecutionPlan",
       "kind": "schema",
-      "path": "contracts/physical-lab/lab.schema.json",
+      "path": "contracts/lab/lab.schema.json",
       "uri": "https://cirnet.local/contracts/physical-lab/1.0/lab.schema.json",
       "pointer": "/$defs/InstrumentationExecutionPlan",
       "version": "1.0",
@@ -437,7 +437,7 @@
     {
       "id": "SafetyVerificationResult",
       "kind": "schema",
-      "path": "contracts/physical-lab/lab.schema.json",
+      "path": "contracts/lab/lab.schema.json",
       "uri": "https://cirnet.local/contracts/physical-lab/1.0/lab.schema.json",
       "pointer": "/$defs/SafetyVerificationResult",
       "version": "1.0",
@@ -459,7 +459,7 @@
     {
       "id": "TopologyVerificationResult",
       "kind": "schema",
-      "path": "contracts/physical-lab/lab.schema.json",
+      "path": "contracts/lab/lab.schema.json",
       "uri": "https://cirnet.local/contracts/physical-lab/1.0/lab.schema.json",
       "pointer": "/$defs/TopologyVerificationResult",
       "version": "1.0",
@@ -481,7 +481,7 @@
     {
       "id": "FunctionalVerificationResult",
       "kind": "schema",
-      "path": "contracts/physical-lab/lab.schema.json",
+      "path": "contracts/lab/lab.schema.json",
       "uri": "https://cirnet.local/contracts/physical-lab/1.0/lab.schema.json",
       "pointer": "/$defs/FunctionalVerificationResult",
       "version": "1.0",
@@ -503,7 +503,7 @@
     {
       "id": "DigitalObservation",
       "kind": "schema",
-      "path": "contracts/physical-lab/lab.schema.json",
+      "path": "contracts/lab/lab.schema.json",
       "uri": "https://cirnet.local/contracts/physical-lab/1.0/lab.schema.json",
       "pointer": "/$defs/DigitalObservation",
       "version": "1.0",
@@ -525,7 +525,7 @@
     {
       "id": "CaptureResult",
       "kind": "schema",
-      "path": "contracts/physical-lab/lab.schema.json",
+      "path": "contracts/lab/lab.schema.json",
       "uri": "https://cirnet.local/contracts/physical-lab/1.0/lab.schema.json",
       "pointer": "/$defs/CaptureResult",
       "version": "1.0",
@@ -547,7 +547,7 @@
     {
       "id": "ExperimentRecord",
       "kind": "schema",
-      "path": "contracts/physical-lab/lab.schema.json",
+      "path": "contracts/lab/lab.schema.json",
       "uri": "https://cirnet.local/contracts/physical-lab/1.0/lab.schema.json",
       "pointer": "/$defs/ExperimentRecord",
       "version": "1.0",
@@ -569,7 +569,7 @@
     {
       "id": "QueueState",
       "kind": "schema",
-      "path": "contracts/physical-lab/lab.schema.json",
+      "path": "contracts/lab/lab.schema.json",
       "uri": "https://cirnet.local/contracts/physical-lab/1.0/lab.schema.json",
       "pointer": "/$defs/QueueState",
       "version": "1.0",
@@ -591,7 +591,7 @@
     {
       "id": "ObservedPinBinding",
       "kind": "schema",
-      "path": "contracts/physical-lab/lab.schema.json",
+      "path": "contracts/lab/lab.schema.json",
       "uri": "https://cirnet.local/contracts/physical-lab/1.0/lab.schema.json",
       "pointer": "/$defs/ObservedPinBinding",
       "version": "1.0",
@@ -613,7 +613,7 @@
     {
       "id": "ComponentMatch",
       "kind": "schema",
-      "path": "contracts/physical-lab/lab.schema.json",
+      "path": "contracts/lab/lab.schema.json",
       "uri": "https://cirnet.local/contracts/physical-lab/1.0/lab.schema.json",
       "pointer": "/$defs/ComponentMatch",
       "version": "1.0",
@@ -635,7 +635,7 @@
     {
       "id": "ResolvedEndpointBinding",
       "kind": "schema",
-      "path": "contracts/physical-lab/lab.schema.json",
+      "path": "contracts/lab/lab.schema.json",
       "uri": "https://cirnet.local/contracts/physical-lab/1.0/lab.schema.json",
       "pointer": "/$defs/ResolvedEndpointBinding",
       "version": "1.0",
@@ -657,7 +657,7 @@
     {
       "id": "TopologyResolutionResult",
       "kind": "schema",
-      "path": "contracts/physical-lab/lab.schema.json",
+      "path": "contracts/lab/lab.schema.json",
       "uri": "https://cirnet.local/contracts/physical-lab/1.0/lab.schema.json",
       "pointer": "/$defs/TopologyResolutionResult",
       "version": "1.0",
@@ -679,7 +679,7 @@
     {
       "id": "ComponentDiagnostic",
       "kind": "schema",
-      "path": "contracts/physical-lab/lab.schema.json",
+      "path": "contracts/lab/lab.schema.json",
       "uri": "https://cirnet.local/contracts/physical-lab/1.0/lab.schema.json",
       "pointer": "/$defs/ComponentDiagnostic",
       "version": "1.0",
@@ -701,7 +701,7 @@
     {
       "id": "NetDiagnostic",
       "kind": "schema",
-      "path": "contracts/physical-lab/lab.schema.json",
+      "path": "contracts/lab/lab.schema.json",
       "uri": "https://cirnet.local/contracts/physical-lab/1.0/lab.schema.json",
       "pointer": "/$defs/NetDiagnostic",
       "version": "1.0",
@@ -723,7 +723,7 @@
     {
       "id": "PinMappingDiagnostic",
       "kind": "schema",
-      "path": "contracts/physical-lab/lab.schema.json",
+      "path": "contracts/lab/lab.schema.json",
       "uri": "https://cirnet.local/contracts/physical-lab/1.0/lab.schema.json",
       "pointer": "/$defs/PinMappingDiagnostic",
       "version": "1.0",
@@ -745,7 +745,7 @@
     {
       "id": "SafetyEvidence",
       "kind": "schema",
-      "path": "contracts/physical-lab/lab.schema.json",
+      "path": "contracts/lab/lab.schema.json",
       "uri": "https://cirnet.local/contracts/physical-lab/1.0/lab.schema.json",
       "pointer": "/$defs/SafetyEvidence",
       "version": "1.0",
@@ -767,7 +767,7 @@
     {
       "id": "SignalMismatch",
       "kind": "schema",
-      "path": "contracts/physical-lab/lab.schema.json",
+      "path": "contracts/lab/lab.schema.json",
       "uri": "https://cirnet.local/contracts/physical-lab/1.0/lab.schema.json",
       "pointer": "/$defs/SignalMismatch",
       "version": "1.0",
@@ -789,7 +789,7 @@
     {
       "id": "ObservedTruthTableCase",
       "kind": "schema",
-      "path": "contracts/physical-lab/lab.schema.json",
+      "path": "contracts/lab/lab.schema.json",
       "uri": "https://cirnet.local/contracts/physical-lab/1.0/lab.schema.json",
       "pointer": "/$defs/ObservedTruthTableCase",
       "version": "1.0",
@@ -811,7 +811,7 @@
     {
       "id": "TimingComparison",
       "kind": "schema",
-      "path": "contracts/physical-lab/lab.schema.json",
+      "path": "contracts/lab/lab.schema.json",
       "uri": "https://cirnet.local/contracts/physical-lab/1.0/lab.schema.json",
       "pointer": "/$defs/TimingComparison",
       "version": "1.0",
@@ -833,7 +833,7 @@
     {
       "id": "WaveformComparison",
       "kind": "schema",
-      "path": "contracts/physical-lab/lab.schema.json",
+      "path": "contracts/lab/lab.schema.json",
       "uri": "https://cirnet.local/contracts/physical-lab/1.0/lab.schema.json",
       "pointer": "/$defs/WaveformComparison",
       "version": "1.0",
@@ -855,7 +855,7 @@
     {
       "id": "CaptureMetadata",
       "kind": "schema",
-      "path": "contracts/physical-lab/lab.schema.json",
+      "path": "contracts/lab/lab.schema.json",
       "uri": "https://cirnet.local/contracts/physical-lab/1.0/lab.schema.json",
       "pointer": "/$defs/CaptureMetadata",
       "version": "1.0",
@@ -877,7 +877,7 @@
     {
       "id": "InstrumentCapability",
       "kind": "schema",
-      "path": "contracts/physical-lab/lab.schema.json",
+      "path": "contracts/lab/lab.schema.json",
       "uri": "https://cirnet.local/contracts/physical-lab/1.0/lab.schema.json",
       "pointer": "/$defs/InstrumentCapability",
       "version": "1.0",
@@ -899,7 +899,7 @@
     {
       "id": "GeneratorCapability",
       "kind": "schema",
-      "path": "contracts/physical-lab/lab.schema.json",
+      "path": "contracts/lab/lab.schema.json",
       "uri": "https://cirnet.local/contracts/physical-lab/1.0/lab.schema.json",
       "pointer": "/$defs/GeneratorCapability",
       "version": "1.0",
@@ -921,7 +921,7 @@
     {
       "id": "InstrumentCapabilities",
       "kind": "schema",
-      "path": "contracts/physical-lab/lab.schema.json",
+      "path": "contracts/lab/lab.schema.json",
       "uri": "https://cirnet.local/contracts/physical-lab/1.0/lab.schema.json",
       "pointer": "/$defs/InstrumentCapabilities",
       "version": "1.0",
@@ -943,7 +943,7 @@
     {
       "id": "AssessmentResult",
       "kind": "schema",
-      "path": "contracts/physical-lab/lab.schema.json",
+      "path": "contracts/lab/lab.schema.json",
       "uri": "https://cirnet.local/contracts/physical-lab/1.0/lab.schema.json",
       "pointer": "/$defs/AssessmentResult",
       "version": "1.0",
@@ -965,7 +965,7 @@
     {
       "id": "AssignmentAlias",
       "kind": "schema",
-      "path": "contracts/assignment/assignment.schema.json",
+      "path": "contracts/lab/assignment.schema.json",
       "uri": "https://cirnet.local/contracts/assignment/1.0/assignment.schema.json",
       "pointer": "",
       "version": "1.0",
@@ -983,7 +983,7 @@
     {
       "id": "FpgaControlScaffold",
       "kind": "schema",
-      "path": "contracts/fpga-protocol/control.schema.json",
+      "path": "contracts/hardware/fpga/control.schema.json",
       "uri": "https://cirnet.local/contracts/fpga-protocol/control.schema.json",
       "pointer": "",
       "version": "1.0-scaffold",
@@ -1089,7 +1089,7 @@
     {
       "id": "TestVector",
       "kind": "schema",
-      "path": "contracts/public/common.schema.json",
+      "path": "contracts/api/common.schema.json",
       "uri": "https://cirnet.local/contracts/public/common/1.0/schema.json",
       "pointer": "/$defs/TestVector",
       "version": "1.0",
@@ -1111,7 +1111,7 @@
     {
       "id": "HardwareRpcV2",
       "kind": "protobuf",
-      "path": "contracts/hardware/v2/rpc_v2.proto",
+      "path": "contracts/hardware/rpc/v2/rpc_v2.proto",
       "uri": "https://cirnet.local/contracts/HardwareRpcV2",
       "pointer": "",
       "version": "2.0",
@@ -1147,7 +1147,7 @@
     {
       "id": "Breadboards",
       "kind": "data",
-      "path": "contracts/design-models/breadboards.json",
+      "path": "contracts/catalog/mechanics/breadboards.json",
       "uri": "https://cirnet.local/contracts/Breadboards",
       "pointer": "",
       "version": "1.0",
@@ -1207,7 +1207,7 @@
     {
       "id": "HealthResponse",
       "kind": "schema",
-      "path": "contracts/public/api.schema.json",
+      "path": "contracts/api/api.schema.json",
       "uri": "https://cirnet.local/contracts/public/api/1.0/schema.json",
       "pointer": "/$defs/HealthResponse",
       "version": "1.0",
@@ -1229,7 +1229,7 @@
     {
       "id": "CircuitValidationResult",
       "kind": "schema",
-      "path": "contracts/public/api.schema.json",
+      "path": "contracts/api/api.schema.json",
       "uri": "https://cirnet.local/contracts/public/api/1.0/schema.json",
       "pointer": "/$defs/CircuitValidationResult",
       "version": "1.0",
@@ -1251,7 +1251,7 @@
     {
       "id": "PhysicalDeviceState",
       "kind": "schema",
-      "path": "contracts/public/api.schema.json",
+      "path": "contracts/api/api.schema.json",
       "uri": "https://cirnet.local/contracts/public/api/1.0/schema.json",
       "pointer": "/$defs/PhysicalDeviceState",
       "version": "1.0",
@@ -1273,7 +1273,7 @@
     {
       "id": "PhysicalPreviewResult",
       "kind": "schema",
-      "path": "contracts/public/api.schema.json",
+      "path": "contracts/api/api.schema.json",
       "uri": "https://cirnet.local/contracts/public/api/1.0/schema.json",
       "pointer": "/$defs/PhysicalPreviewResult",
       "version": "1.0",
@@ -1295,7 +1295,7 @@
     {
       "id": "PublicStationCapabilities",
       "kind": "schema",
-      "path": "contracts/public/api.schema.json",
+      "path": "contracts/api/api.schema.json",
       "uri": "https://cirnet.local/contracts/public/api/1.0/schema.json",
       "pointer": "/$defs/PublicStationCapabilities",
       "version": "1.0",
@@ -1317,7 +1317,7 @@
     {
       "id": "StationDescriptor",
       "kind": "schema",
-      "path": "contracts/public/api.schema.json",
+      "path": "contracts/api/api.schema.json",
       "uri": "https://cirnet.local/contracts/public/api/1.0/schema.json",
       "pointer": "/$defs/StationDescriptor",
       "version": "1.0",
@@ -1339,7 +1339,7 @@
     {
       "id": "ExperimentCreate",
       "kind": "schema",
-      "path": "contracts/public/api.schema.json",
+      "path": "contracts/api/api.schema.json",
       "uri": "https://cirnet.local/contracts/public/api/1.0/schema.json",
       "pointer": "/$defs/ExperimentCreate",
       "version": "1.0",
@@ -1361,7 +1361,7 @@
     {
       "id": "TriggerConfiguration",
       "kind": "schema",
-      "path": "contracts/public/api.schema.json",
+      "path": "contracts/api/api.schema.json",
       "uri": "https://cirnet.local/contracts/public/api/1.0/schema.json",
       "pointer": "/$defs/TriggerConfiguration",
       "version": "1.0",
@@ -1383,7 +1383,7 @@
     {
       "id": "InstrumentConfigureRequest",
       "kind": "schema",
-      "path": "contracts/public/api.schema.json",
+      "path": "contracts/api/api.schema.json",
       "uri": "https://cirnet.local/contracts/public/api/1.0/schema.json",
       "pointer": "/$defs/InstrumentConfigureRequest",
       "version": "1.0",
@@ -1405,7 +1405,7 @@
     {
       "id": "InstrumentOperationResult",
       "kind": "schema",
-      "path": "contracts/public/api.schema.json",
+      "path": "contracts/api/api.schema.json",
       "uri": "https://cirnet.local/contracts/public/api/1.0/schema.json",
       "pointer": "/$defs/InstrumentOperationResult",
       "version": "1.0",
@@ -1427,7 +1427,7 @@
     {
       "id": "FieldIssue",
       "kind": "schema",
-      "path": "contracts/public/api.schema.json",
+      "path": "contracts/api/api.schema.json",
       "uri": "https://cirnet.local/contracts/public/api/1.0/schema.json",
       "pointer": "/$defs/FieldIssue",
       "version": "1.0",
@@ -1449,7 +1449,7 @@
     {
       "id": "ErrorEnvelope",
       "kind": "schema",
-      "path": "contracts/public/api.schema.json",
+      "path": "contracts/api/api.schema.json",
       "uri": "https://cirnet.local/contracts/public/api/1.0/schema.json",
       "pointer": "/$defs/ErrorEnvelope",
       "version": "1.0",
@@ -1471,7 +1471,7 @@
     {
       "id": "OperationRecord",
       "kind": "schema",
-      "path": "contracts/public/api.schema.json",
+      "path": "contracts/api/api.schema.json",
       "uri": "https://cirnet.local/contracts/public/api/1.0/schema.json",
       "pointer": "/$defs/OperationRecord",
       "version": "1.0",
@@ -1493,7 +1493,7 @@
     {
       "id": "HelloEvent",
       "kind": "schema",
-      "path": "contracts/public/realtime.schema.json",
+      "path": "contracts/api/realtime.schema.json",
       "uri": "https://cirnet.local/contracts/public/realtime/1.0/schema.json",
       "pointer": "/$defs/HelloEvent",
       "version": "1.0",
@@ -1513,7 +1513,7 @@
     {
       "id": "EchoEvent",
       "kind": "schema",
-      "path": "contracts/public/realtime.schema.json",
+      "path": "contracts/api/realtime.schema.json",
       "uri": "https://cirnet.local/contracts/public/realtime/1.0/schema.json",
       "pointer": "/$defs/EchoEvent",
       "version": "1.0",
@@ -1533,7 +1533,7 @@
     {
       "id": "StationUpdatedEvent",
       "kind": "schema",
-      "path": "contracts/public/realtime.schema.json",
+      "path": "contracts/api/realtime.schema.json",
       "uri": "https://cirnet.local/contracts/public/realtime/1.0/schema.json",
       "pointer": "/$defs/StationUpdatedEvent",
       "version": "1.0",
@@ -1553,7 +1553,7 @@
     {
       "id": "ExperimentUpdatedEvent",
       "kind": "schema",
-      "path": "contracts/public/realtime.schema.json",
+      "path": "contracts/api/realtime.schema.json",
       "uri": "https://cirnet.local/contracts/public/realtime/1.0/schema.json",
       "pointer": "/$defs/ExperimentUpdatedEvent",
       "version": "1.0",
@@ -1573,7 +1573,7 @@
     {
       "id": "ResyncEvent",
       "kind": "schema",
-      "path": "contracts/public/realtime.schema.json",
+      "path": "contracts/api/realtime.schema.json",
       "uri": "https://cirnet.local/contracts/public/realtime/1.0/schema.json",
       "pointer": "/$defs/ResyncEvent",
       "version": "1.0",
@@ -1593,7 +1593,7 @@
     {
       "id": "ProtocolErrorEvent",
       "kind": "schema",
-      "path": "contracts/public/realtime.schema.json",
+      "path": "contracts/api/realtime.schema.json",
       "uri": "https://cirnet.local/contracts/public/realtime/1.0/schema.json",
       "pointer": "/$defs/ProtocolErrorEvent",
       "version": "1.0",
@@ -1613,7 +1613,7 @@
     {
       "id": "ClientHelloMessage",
       "kind": "schema",
-      "path": "contracts/public/realtime.schema.json",
+      "path": "contracts/api/realtime.schema.json",
       "uri": "https://cirnet.local/contracts/public/realtime/1.0/schema.json",
       "pointer": "/$defs/ClientHelloMessage",
       "version": "1.0",
@@ -1633,7 +1633,7 @@
     {
       "id": "ServerEvent",
       "kind": "schema",
-      "path": "contracts/public/realtime.schema.json",
+      "path": "contracts/api/realtime.schema.json",
       "uri": "https://cirnet.local/contracts/public/realtime/1.0/schema.json",
       "pointer": "/$defs/ServerEvent",
       "version": "1.0",
@@ -1653,7 +1653,7 @@
     {
       "id": "LegacyServerEvent",
       "kind": "schema",
-      "path": "contracts/public/realtime.schema.json",
+      "path": "contracts/api/realtime.schema.json",
       "uri": "https://cirnet.local/contracts/public/realtime/1.0/schema.json",
       "pointer": "/$defs/LegacyServerEvent",
       "version": "1.0",
@@ -1673,7 +1673,7 @@
     {
       "id": "PrincipalView",
       "kind": "schema",
-      "path": "contracts/public/auth.schema.json",
+      "path": "contracts/api/auth.schema.json",
       "uri": "https://cirnet.local/contracts/public/auth/1.0/schema.json",
       "pointer": "/$defs/PrincipalView",
       "version": "1.0",
@@ -1695,7 +1695,7 @@
     {
       "id": "SessionView",
       "kind": "schema",
-      "path": "contracts/public/auth.schema.json",
+      "path": "contracts/api/auth.schema.json",
       "uri": "https://cirnet.local/contracts/public/auth/1.0/schema.json",
       "pointer": "/$defs/SessionView",
       "version": "1.0",
@@ -1717,7 +1717,7 @@
     {
       "id": "LoginRequest",
       "kind": "schema",
-      "path": "contracts/public/auth.schema.json",
+      "path": "contracts/api/auth.schema.json",
       "uri": "https://cirnet.local/contracts/public/auth/1.0/schema.json",
       "pointer": "/$defs/LoginRequest",
       "version": "1.0",
@@ -1739,7 +1739,7 @@
     {
       "id": "LogoutRequest",
       "kind": "schema",
-      "path": "contracts/public/auth.schema.json",
+      "path": "contracts/api/auth.schema.json",
       "uri": "https://cirnet.local/contracts/public/auth/1.0/schema.json",
       "pointer": "/$defs/LogoutRequest",
       "version": "1.0",
@@ -1761,7 +1761,7 @@
     {
       "id": "GuestClaimRequest",
       "kind": "schema",
-      "path": "contracts/public/auth.schema.json",
+      "path": "contracts/api/auth.schema.json",
       "uri": "https://cirnet.local/contracts/public/auth/1.0/schema.json",
       "pointer": "/$defs/GuestClaimRequest",
       "version": "1.0",
@@ -1783,7 +1783,7 @@
     {
       "id": "UserView",
       "kind": "schema",
-      "path": "contracts/public/auth.schema.json",
+      "path": "contracts/api/auth.schema.json",
       "uri": "https://cirnet.local/contracts/public/auth/1.0/schema.json",
       "pointer": "/$defs/UserView",
       "version": "1.0",
@@ -1805,7 +1805,7 @@
     {
       "id": "UserCreate",
       "kind": "schema",
-      "path": "contracts/public/auth.schema.json",
+      "path": "contracts/api/auth.schema.json",
       "uri": "https://cirnet.local/contracts/public/auth/1.0/schema.json",
       "pointer": "/$defs/UserCreate",
       "version": "1.0",
@@ -1827,7 +1827,7 @@
     {
       "id": "UserUpdate",
       "kind": "schema",
-      "path": "contracts/public/auth.schema.json",
+      "path": "contracts/api/auth.schema.json",
       "uri": "https://cirnet.local/contracts/public/auth/1.0/schema.json",
       "pointer": "/$defs/UserUpdate",
       "version": "1.0",
@@ -1849,7 +1849,7 @@
     {
       "id": "AssignmentPublication",
       "kind": "schema",
-      "path": "contracts/public/auth.schema.json",
+      "path": "contracts/api/auth.schema.json",
       "uri": "https://cirnet.local/contracts/public/auth/1.0/schema.json",
       "pointer": "/$defs/AssignmentPublication",
       "version": "1.0",
@@ -1871,7 +1871,7 @@
     {
       "id": "InstructorAssignmentDocument",
       "kind": "schema",
-      "path": "contracts/public/auth.schema.json",
+      "path": "contracts/api/auth.schema.json",
       "uri": "https://cirnet.local/contracts/public/auth/1.0/schema.json",
       "pointer": "/$defs/InstructorAssignmentDocument",
       "version": "1.0",
@@ -1893,7 +1893,7 @@
     {
       "id": "StudentAssignmentView",
       "kind": "schema",
-      "path": "contracts/public/auth.schema.json",
+      "path": "contracts/api/auth.schema.json",
       "uri": "https://cirnet.local/contracts/public/auth/1.0/schema.json",
       "pointer": "/$defs/StudentAssignmentView",
       "version": "1.0",
@@ -1915,7 +1915,7 @@
     {
       "id": "AssignmentView",
       "kind": "schema",
-      "path": "contracts/public/auth.schema.json",
+      "path": "contracts/api/auth.schema.json",
       "uri": "https://cirnet.local/contracts/public/auth/1.0/schema.json",
       "pointer": "/$defs/AssignmentView",
       "version": "1.0",
@@ -1937,7 +1937,7 @@
     {
       "id": "Project",
       "kind": "schema",
-      "path": "contracts/public/projects.schema.json",
+      "path": "contracts/api/projects.schema.json",
       "uri": "https://cirnet.local/contracts/public/projects/1.0/schema.json",
       "pointer": "/$defs/Project",
       "version": "1.0",
@@ -1959,7 +1959,7 @@
     {
       "id": "ProjectPage",
       "kind": "schema",
-      "path": "contracts/public/projects.schema.json",
+      "path": "contracts/api/projects.schema.json",
       "uri": "https://cirnet.local/contracts/public/projects/1.0/schema.json",
       "pointer": "/$defs/ProjectPage",
       "version": "1.0",
@@ -1981,7 +1981,7 @@
     {
       "id": "ProjectCreate",
       "kind": "schema",
-      "path": "contracts/public/projects.schema.json",
+      "path": "contracts/api/projects.schema.json",
       "uri": "https://cirnet.local/contracts/public/projects/1.0/schema.json",
       "pointer": "/$defs/ProjectCreate",
       "version": "1.0",
@@ -2003,7 +2003,7 @@
     {
       "id": "ProjectUpdate",
       "kind": "schema",
-      "path": "contracts/public/projects.schema.json",
+      "path": "contracts/api/projects.schema.json",
       "uri": "https://cirnet.local/contracts/public/projects/1.0/schema.json",
       "pointer": "/$defs/ProjectUpdate",
       "version": "1.0",
@@ -2025,7 +2025,7 @@
     {
       "id": "ProjectDelete",
       "kind": "schema",
-      "path": "contracts/public/projects.schema.json",
+      "path": "contracts/api/projects.schema.json",
       "uri": "https://cirnet.local/contracts/public/projects/1.0/schema.json",
       "pointer": "/$defs/ProjectDelete",
       "version": "1.0",
@@ -2047,7 +2047,7 @@
     {
       "id": "ProjectDeletion",
       "kind": "schema",
-      "path": "contracts/public/projects.schema.json",
+      "path": "contracts/api/projects.schema.json",
       "uri": "https://cirnet.local/contracts/public/projects/1.0/schema.json",
       "pointer": "/$defs/ProjectDeletion",
       "version": "1.0",
@@ -2069,7 +2069,7 @@
     {
       "id": "CircuitSummary",
       "kind": "schema",
-      "path": "contracts/public/projects.schema.json",
+      "path": "contracts/api/projects.schema.json",
       "uri": "https://cirnet.local/contracts/public/projects/1.0/schema.json",
       "pointer": "/$defs/CircuitSummary",
       "version": "1.0",
@@ -2091,7 +2091,7 @@
     {
       "id": "CircuitDocument",
       "kind": "schema",
-      "path": "contracts/public/projects.schema.json",
+      "path": "contracts/api/projects.schema.json",
       "uri": "https://cirnet.local/contracts/public/projects/1.0/schema.json",
       "pointer": "/$defs/CircuitDocument",
       "version": "1.0",
@@ -2113,7 +2113,7 @@
     {
       "id": "CircuitPage",
       "kind": "schema",
-      "path": "contracts/public/projects.schema.json",
+      "path": "contracts/api/projects.schema.json",
       "uri": "https://cirnet.local/contracts/public/projects/1.0/schema.json",
       "pointer": "/$defs/CircuitPage",
       "version": "1.0",
@@ -2135,7 +2135,7 @@
     {
       "id": "CircuitCreate",
       "kind": "schema",
-      "path": "contracts/public/projects.schema.json",
+      "path": "contracts/api/projects.schema.json",
       "uri": "https://cirnet.local/contracts/public/projects/1.0/schema.json",
       "pointer": "/$defs/CircuitCreate",
       "version": "1.0",
@@ -2157,7 +2157,7 @@
     {
       "id": "CircuitSave",
       "kind": "schema",
-      "path": "contracts/public/projects.schema.json",
+      "path": "contracts/api/projects.schema.json",
       "uri": "https://cirnet.local/contracts/public/projects/1.0/schema.json",
       "pointer": "/$defs/CircuitSave",
       "version": "1.0",
@@ -2179,7 +2179,7 @@
     {
       "id": "CircuitDelete",
       "kind": "schema",
-      "path": "contracts/public/projects.schema.json",
+      "path": "contracts/api/projects.schema.json",
       "uri": "https://cirnet.local/contracts/public/projects/1.0/schema.json",
       "pointer": "/$defs/CircuitDelete",
       "version": "1.0",
@@ -2201,7 +2201,7 @@
     {
       "id": "CircuitDeletion",
       "kind": "schema",
-      "path": "contracts/public/projects.schema.json",
+      "path": "contracts/api/projects.schema.json",
       "uri": "https://cirnet.local/contracts/public/projects/1.0/schema.json",
       "pointer": "/$defs/CircuitDeletion",
       "version": "1.0",
@@ -2223,7 +2223,7 @@
     {
       "id": "ExperimentDocumentReference",
       "kind": "schema",
-      "path": "contracts/public/projects.schema.json",
+      "path": "contracts/api/projects.schema.json",
       "uri": "https://cirnet.local/contracts/public/projects/1.0/schema.json",
       "pointer": "/$defs/ExperimentDocumentReference",
       "version": "1.0",
@@ -2245,7 +2245,7 @@
     {
       "id": "AssignmentAuthoringSummary",
       "kind": "schema",
-      "path": "contracts/public/assignments.schema.json",
+      "path": "contracts/api/assignments.schema.json",
       "uri": "https://cirnet.local/contracts/public/assignments/1.0/schema.json",
       "pointer": "/$defs/AssignmentAuthoringSummary",
       "version": "1.0",
@@ -2267,7 +2267,7 @@
     {
       "id": "AssignmentAuthoringDocument",
       "kind": "schema",
-      "path": "contracts/public/assignments.schema.json",
+      "path": "contracts/api/assignments.schema.json",
       "uri": "https://cirnet.local/contracts/public/assignments/1.0/schema.json",
       "pointer": "/$defs/AssignmentAuthoringDocument",
       "version": "1.0",
@@ -2289,7 +2289,7 @@
     {
       "id": "AssignmentAuthoringPage",
       "kind": "schema",
-      "path": "contracts/public/assignments.schema.json",
+      "path": "contracts/api/assignments.schema.json",
       "uri": "https://cirnet.local/contracts/public/assignments/1.0/schema.json",
       "pointer": "/$defs/AssignmentAuthoringPage",
       "version": "1.0",
@@ -2311,7 +2311,7 @@
     {
       "id": "AssignmentAuthoringCreate",
       "kind": "schema",
-      "path": "contracts/public/assignments.schema.json",
+      "path": "contracts/api/assignments.schema.json",
       "uri": "https://cirnet.local/contracts/public/assignments/1.0/schema.json",
       "pointer": "/$defs/AssignmentAuthoringCreate",
       "version": "1.0",
@@ -2333,7 +2333,7 @@
     {
       "id": "AssignmentAuthoringSave",
       "kind": "schema",
-      "path": "contracts/public/assignments.schema.json",
+      "path": "contracts/api/assignments.schema.json",
       "uri": "https://cirnet.local/contracts/public/assignments/1.0/schema.json",
       "pointer": "/$defs/AssignmentAuthoringSave",
       "version": "1.0",
@@ -2355,7 +2355,7 @@
     {
       "id": "AssignmentAuthoringPublication",
       "kind": "schema",
-      "path": "contracts/public/assignments.schema.json",
+      "path": "contracts/api/assignments.schema.json",
       "uri": "https://cirnet.local/contracts/public/assignments/1.0/schema.json",
       "pointer": "/$defs/AssignmentAuthoringPublication",
       "version": "1.0",
@@ -2377,7 +2377,7 @@
     {
       "id": "ExperimentHistoryPage",
       "kind": "schema",
-      "path": "contracts/public/history.schema.json",
+      "path": "contracts/api/history.schema.json",
       "uri": "https://cirnet.local/contracts/public/history/1.0/schema.json",
       "pointer": "/$defs/ExperimentHistoryPage",
       "version": "1.0",
@@ -2399,7 +2399,7 @@
     {
       "id": "ExperimentActiveSnapshot",
       "kind": "schema",
-      "path": "contracts/public/history.schema.json",
+      "path": "contracts/api/history.schema.json",
       "uri": "https://cirnet.local/contracts/public/history/1.0/schema.json",
       "pointer": "/$defs/ExperimentActiveSnapshot",
       "version": "1.0",
@@ -2421,7 +2421,7 @@
     {
       "id": "InstrumentControlAccess",
       "kind": "schema",
-      "path": "contracts/public/instrument-control.schema.json",
+      "path": "contracts/api/instrument-control.schema.json",
       "uri": "https://cirnet.local/contracts/public/instrument-control/1.0/schema.json",
       "pointer": "/$defs/InstrumentControlAccess",
       "version": "1.0",
@@ -2443,7 +2443,7 @@
     {
       "id": "InstrumentGeneratorCommand",
       "kind": "schema",
-      "path": "contracts/public/instrument-control.schema.json",
+      "path": "contracts/api/instrument-control.schema.json",
       "uri": "https://cirnet.local/contracts/public/instrument-control/1.0/schema.json",
       "pointer": "/$defs/InstrumentGeneratorCommand",
       "version": "1.0",
@@ -2465,7 +2465,7 @@
     {
       "id": "InstrumentCommandRecord",
       "kind": "schema",
-      "path": "contracts/public/instrument-control.schema.json",
+      "path": "contracts/api/instrument-control.schema.json",
       "uri": "https://cirnet.local/contracts/public/instrument-control/1.0/schema.json",
       "pointer": "/$defs/InstrumentCommandRecord",
       "version": "1.0",
@@ -2487,7 +2487,7 @@
     {
       "id": "SignalDomain",
       "kind": "schema",
-      "path": "contracts/design-models/signal-domains.schema.json",
+      "path": "contracts/design/signal-domains.schema.json",
       "uri": "https://cirnet.local/contracts/design/signal-domains/1.0/schema.json",
       "pointer": "/$defs/SignalDomain",
       "version": "1.0",
@@ -2511,7 +2511,7 @@
     {
       "id": "SignalPortDefinition",
       "kind": "schema",
-      "path": "contracts/design-models/signal-domains.schema.json",
+      "path": "contracts/design/signal-domains.schema.json",
       "uri": "https://cirnet.local/contracts/design/signal-domains/1.0/schema.json",
       "pointer": "/$defs/SignalPortDefinition",
       "version": "1.0",
@@ -2535,7 +2535,7 @@
     {
       "id": "SignalDomainNamespace",
       "kind": "schema",
-      "path": "contracts/design-models/signal-domains.schema.json",
+      "path": "contracts/design/signal-domains.schema.json",
       "uri": "https://cirnet.local/contracts/design/signal-domains/1.0/schema.json",
       "pointer": "/$defs/SignalDomainNamespace",
       "version": "1.0",
@@ -2559,7 +2559,7 @@
     {
       "id": "SimulationClassification",
       "kind": "schema",
-      "path": "contracts/design-models/signal-domains.schema.json",
+      "path": "contracts/design/signal-domains.schema.json",
       "uri": "https://cirnet.local/contracts/design/signal-domains/1.0/schema.json",
       "pointer": "/$defs/SimulationClassification",
       "version": "1.0",
@@ -2583,7 +2583,7 @@
     {
       "id": "SimulationRequest",
       "kind": "schema",
-      "path": "contracts/design-models/signal-domains.schema.json",
+      "path": "contracts/design/signal-domains.schema.json",
       "uri": "https://cirnet.local/contracts/design/signal-domains/1.0/schema.json",
       "pointer": "/$defs/SimulationRequest",
       "version": "1.0",
@@ -2607,7 +2607,7 @@
     {
       "id": "SimulationCapture",
       "kind": "schema",
-      "path": "contracts/design-models/signal-domains.schema.json",
+      "path": "contracts/design/signal-domains.schema.json",
       "uri": "https://cirnet.local/contracts/design/signal-domains/1.0/schema.json",
       "pointer": "/$defs/SimulationCapture",
       "version": "1.0",
@@ -2631,7 +2631,7 @@
     {
       "id": "SimulationResult",
       "kind": "schema",
-      "path": "contracts/design-models/signal-domains.schema.json",
+      "path": "contracts/design/signal-domains.schema.json",
       "uri": "https://cirnet.local/contracts/design/signal-domains/1.0/schema.json",
       "pointer": "/$defs/SimulationResult",
       "version": "1.0",
@@ -2655,7 +2655,7 @@
     {
       "id": "SimulationErrorResult",
       "kind": "schema",
-      "path": "contracts/design-models/signal-domains.schema.json",
+      "path": "contracts/design/signal-domains.schema.json",
       "uri": "https://cirnet.local/contracts/design/signal-domains/1.0/schema.json",
       "pointer": "/$defs/SimulationErrorResult",
       "version": "1.0",
@@ -2927,7 +2927,7 @@
     {
       "id": "BodyPose3D",
       "kind": "schema",
-      "path": "contracts/design-models/flexible-mount.schema.json",
+      "path": "contracts/design/flexible-mount.schema.json",
       "uri": "https://cirnet.local/contracts/design/flexible-mount/1.0/schema.json",
       "pointer": "/$defs/BodyPose3D",
       "version": "1.0",
@@ -2949,7 +2949,7 @@
     {
       "id": "FlexibleLeadIntent",
       "kind": "schema",
-      "path": "contracts/design-models/flexible-mount.schema.json",
+      "path": "contracts/design/flexible-mount.schema.json",
       "uri": "https://cirnet.local/contracts/design/flexible-mount/1.0/schema.json",
       "pointer": "/$defs/FlexibleLeadIntent",
       "version": "1.0",
@@ -2971,7 +2971,7 @@
     {
       "id": "FlexibleMountV1",
       "kind": "schema",
-      "path": "contracts/design-models/flexible-mount.schema.json",
+      "path": "contracts/design/flexible-mount.schema.json",
       "uri": "https://cirnet.local/contracts/design/flexible-mount/1.0/schema.json",
       "pointer": "/$defs/FlexibleMountV1",
       "version": "1.0",
@@ -2993,7 +2993,7 @@
     {
       "id": "MechanicalAuthoringProfileV1",
       "kind": "schema",
-      "path": "contracts/design-models/flexible-mount.schema.json",
+      "path": "contracts/design/flexible-mount.schema.json",
       "uri": "https://cirnet.local/contracts/design/flexible-mount/1.0/schema.json",
       "pointer": "/$defs/MechanicalAuthoringProfileV1",
       "version": "1.0",
@@ -3015,7 +3015,7 @@
     {
       "id": "ComponentDesignPropertiesV1",
       "kind": "schema",
-      "path": "contracts/design-models/flexible-mount.schema.json",
+      "path": "contracts/design/flexible-mount.schema.json",
       "uri": "https://cirnet.local/contracts/design/flexible-mount/1.0/schema.json",
       "pointer": "/$defs/ComponentDesignPropertiesV1",
       "version": "1.0",
@@ -3037,7 +3037,7 @@
     {
       "id": "FlexibleMechanicsCatalog",
       "kind": "schema",
-      "path": "contracts/design-models/flexible-mount.schema.json",
+      "path": "contracts/design/flexible-mount.schema.json",
       "uri": "https://cirnet.local/contracts/design/flexible-mount/1.0/schema.json",
       "pointer": "/$defs/FlexibleMechanicsCatalog",
       "version": "1.0",
@@ -3059,7 +3059,7 @@
     {
       "id": "CircuitGraphV12",
       "kind": "schema",
-      "path": "contracts/circuit-schema/circuit-v1.2.schema.json",
+      "path": "contracts/circuit/legacy/circuit-v1.2.schema.json",
       "uri": "https://cirnet.local/contracts/circuit/1.2/schema.json",
       "pointer": "",
       "version": "1.2",
@@ -3081,7 +3081,7 @@
     {
       "id": "CircuitModuleV12",
       "kind": "schema",
-      "path": "contracts/circuit-schema/circuit-v1.2.schema.json",
+      "path": "contracts/circuit/legacy/circuit-v1.2.schema.json",
       "uri": "https://cirnet.local/contracts/circuit/1.2/schema.json",
       "pointer": "/$defs/CircuitModuleV12",
       "version": "1.2",
@@ -3103,7 +3103,7 @@
     {
       "id": "AnySupportedCircuitGraph",
       "kind": "schema",
-      "path": "contracts/circuit-schema/circuit-v1.2.schema.json",
+      "path": "contracts/circuit/legacy/circuit-v1.2.schema.json",
       "uri": "https://cirnet.local/contracts/circuit/1.2/schema.json",
       "pointer": "/$defs/AnySupportedCircuitGraph",
       "version": "1.2",
@@ -3125,7 +3125,7 @@
     {
       "id": "FlexibleMechanicsData",
       "kind": "data",
-      "path": "contracts/design-models/flexible-mechanics.json",
+      "path": "contracts/catalog/mechanics/flexible-mechanics.json",
       "uri": "https://cirnet.local/contracts/design/flexible-mechanics/1.0/catalog.json",
       "pointer": "",
       "version": "1.0",
@@ -3144,7 +3144,7 @@
     {
       "id": "CircuitSummaryV2",
       "kind": "schema",
-      "path": "contracts/public/placement.schema.json",
+      "path": "contracts/api/placement.schema.json",
       "uri": "https://cirnet.local/contracts/public/placement/2.0/schema.json",
       "pointer": "/$defs/CircuitSummaryV2",
       "version": "2.0",
@@ -3165,7 +3165,7 @@
     {
       "id": "CircuitDocumentV2",
       "kind": "schema",
-      "path": "contracts/public/placement.schema.json",
+      "path": "contracts/api/placement.schema.json",
       "uri": "https://cirnet.local/contracts/public/placement/2.0/schema.json",
       "pointer": "/$defs/CircuitDocumentV2",
       "version": "2.0",
@@ -3186,7 +3186,7 @@
     {
       "id": "CircuitPageV2",
       "kind": "schema",
-      "path": "contracts/public/placement.schema.json",
+      "path": "contracts/api/placement.schema.json",
       "uri": "https://cirnet.local/contracts/public/placement/2.0/schema.json",
       "pointer": "/$defs/CircuitPageV2",
       "version": "2.0",
@@ -3207,7 +3207,7 @@
     {
       "id": "CircuitCreateV2",
       "kind": "schema",
-      "path": "contracts/public/placement.schema.json",
+      "path": "contracts/api/placement.schema.json",
       "uri": "https://cirnet.local/contracts/public/placement/2.0/schema.json",
       "pointer": "/$defs/CircuitCreateV2",
       "version": "2.0",
@@ -3228,7 +3228,7 @@
     {
       "id": "CircuitSaveV2",
       "kind": "schema",
-      "path": "contracts/public/placement.schema.json",
+      "path": "contracts/api/placement.schema.json",
       "uri": "https://cirnet.local/contracts/public/placement/2.0/schema.json",
       "pointer": "/$defs/CircuitSaveV2",
       "version": "2.0",
@@ -3249,7 +3249,7 @@
     {
       "id": "ExperimentDocumentReferenceV2",
       "kind": "schema",
-      "path": "contracts/public/placement.schema.json",
+      "path": "contracts/api/placement.schema.json",
       "uri": "https://cirnet.local/contracts/public/placement/2.0/schema.json",
       "pointer": "/$defs/ExperimentDocumentReferenceV2",
       "version": "2.0",
@@ -3270,7 +3270,7 @@
     {
       "id": "ExperimentCreateV2",
       "kind": "schema",
-      "path": "contracts/public/placement.schema.json",
+      "path": "contracts/api/placement.schema.json",
       "uri": "https://cirnet.local/contracts/public/placement/2.0/schema.json",
       "pointer": "/$defs/ExperimentCreateV2",
       "version": "2.0",
@@ -3291,7 +3291,7 @@
     {
       "id": "SimulationRequestV2",
       "kind": "schema",
-      "path": "contracts/public/placement.schema.json",
+      "path": "contracts/api/placement.schema.json",
       "uri": "https://cirnet.local/contracts/public/placement/2.0/schema.json",
       "pointer": "/$defs/SimulationRequestV2",
       "version": "2.0",
@@ -3312,7 +3312,7 @@
     {
       "id": "MechanicalBodyExitV1",
       "kind": "schema",
-      "path": "contracts/design-models/flexible-mount.schema.json",
+      "path": "contracts/design/flexible-mount.schema.json",
       "uri": "https://cirnet.local/contracts/design/flexible-mount/1.0/schema.json",
       "pointer": "/$defs/MechanicalBodyExitV1",
       "version": "1.0",
@@ -3351,7 +3351,7 @@
     {
       "id": "AssignmentDefinitionV2",
       "kind": "schema",
-      "path": "contracts/public/assignments-v2.schema.json",
+      "path": "contracts/api/assignments-v2.schema.json",
       "uri": "https://cirnet.local/contracts/public/assignments/2.0/schema.json",
       "pointer": "/$defs/AssignmentDefinitionV2",
       "version": "2.0",
@@ -3373,7 +3373,7 @@
     {
       "id": "AnySupportedAssignmentDefinition",
       "kind": "schema",
-      "path": "contracts/public/assignments-v2.schema.json",
+      "path": "contracts/api/assignments-v2.schema.json",
       "uri": "https://cirnet.local/contracts/public/assignments/2.0/schema.json",
       "pointer": "/$defs/AnySupportedAssignmentDefinition",
       "version": "2.0",
@@ -3395,7 +3395,7 @@
     {
       "id": "AssignmentAuthoringSummaryV2",
       "kind": "schema",
-      "path": "contracts/public/assignments-v2.schema.json",
+      "path": "contracts/api/assignments-v2.schema.json",
       "uri": "https://cirnet.local/contracts/public/assignments/2.0/schema.json",
       "pointer": "/$defs/AssignmentAuthoringSummaryV2",
       "version": "2.0",
@@ -3417,7 +3417,7 @@
     {
       "id": "AssignmentAuthoringDocumentV2",
       "kind": "schema",
-      "path": "contracts/public/assignments-v2.schema.json",
+      "path": "contracts/api/assignments-v2.schema.json",
       "uri": "https://cirnet.local/contracts/public/assignments/2.0/schema.json",
       "pointer": "/$defs/AssignmentAuthoringDocumentV2",
       "version": "2.0",
@@ -3439,7 +3439,7 @@
     {
       "id": "AssignmentAuthoringPageV2",
       "kind": "schema",
-      "path": "contracts/public/assignments-v2.schema.json",
+      "path": "contracts/api/assignments-v2.schema.json",
       "uri": "https://cirnet.local/contracts/public/assignments/2.0/schema.json",
       "pointer": "/$defs/AssignmentAuthoringPageV2",
       "version": "2.0",
@@ -3461,7 +3461,7 @@
     {
       "id": "AssignmentAuthoringCreateV2",
       "kind": "schema",
-      "path": "contracts/public/assignments-v2.schema.json",
+      "path": "contracts/api/assignments-v2.schema.json",
       "uri": "https://cirnet.local/contracts/public/assignments/2.0/schema.json",
       "pointer": "/$defs/AssignmentAuthoringCreateV2",
       "version": "2.0",
@@ -3483,7 +3483,7 @@
     {
       "id": "AssignmentAuthoringSaveV2",
       "kind": "schema",
-      "path": "contracts/public/assignments-v2.schema.json",
+      "path": "contracts/api/assignments-v2.schema.json",
       "uri": "https://cirnet.local/contracts/public/assignments/2.0/schema.json",
       "pointer": "/$defs/AssignmentAuthoringSaveV2",
       "version": "2.0",
@@ -3505,7 +3505,7 @@
     {
       "id": "AssignmentAuthoringPublicationV2",
       "kind": "schema",
-      "path": "contracts/public/assignments-v2.schema.json",
+      "path": "contracts/api/assignments-v2.schema.json",
       "uri": "https://cirnet.local/contracts/public/assignments/2.0/schema.json",
       "pointer": "/$defs/AssignmentAuthoringPublicationV2",
       "version": "2.0",
@@ -3527,7 +3527,7 @@
     {
       "id": "InstructorAssignmentDocumentV2",
       "kind": "schema",
-      "path": "contracts/public/assignments-v2.schema.json",
+      "path": "contracts/api/assignments-v2.schema.json",
       "uri": "https://cirnet.local/contracts/public/assignments/2.0/schema.json",
       "pointer": "/$defs/InstructorAssignmentDocumentV2",
       "version": "2.0",
@@ -3549,7 +3549,7 @@
     {
       "id": "StudentAssignmentViewV2",
       "kind": "schema",
-      "path": "contracts/public/assignments-v2.schema.json",
+      "path": "contracts/api/assignments-v2.schema.json",
       "uri": "https://cirnet.local/contracts/public/assignments/2.0/schema.json",
       "pointer": "/$defs/StudentAssignmentViewV2",
       "version": "2.0",
@@ -3571,7 +3571,7 @@
     {
       "id": "AssignmentViewV2",
       "kind": "schema",
-      "path": "contracts/public/assignments-v2.schema.json",
+      "path": "contracts/api/assignments-v2.schema.json",
       "uri": "https://cirnet.local/contracts/public/assignments/2.0/schema.json",
       "pointer": "/$defs/AssignmentViewV2",
       "version": "2.0",
@@ -3610,7 +3610,7 @@
     {
       "id": "AutomaticRoutingIntentV1",
       "kind": "schema",
-      "path": "contracts/design-models/flexible-mount-v1.1.schema.json",
+      "path": "contracts/design/flexible-mount-v1.1.schema.json",
       "uri": "https://cirnet.local/contracts/design/flexible-mount/1.1/schema.json",
       "pointer": "/$defs/AutomaticRoutingIntentV1",
       "version": "1.1",
@@ -3632,7 +3632,7 @@
     {
       "id": "FlexibleMountV2",
       "kind": "schema",
-      "path": "contracts/design-models/flexible-mount-v1.1.schema.json",
+      "path": "contracts/design/flexible-mount-v1.1.schema.json",
       "uri": "https://cirnet.local/contracts/design/flexible-mount/1.1/schema.json",
       "pointer": "/$defs/FlexibleMountV2",
       "version": "1.1",
@@ -3672,7 +3672,7 @@
     {
       "id": "PhysicalDescriptorV1",
       "kind": "schema",
-      "path": "contracts/design-models/flexible-mount-v1.1.schema.json",
+      "path": "contracts/design/flexible-mount-v1.1.schema.json",
       "uri": "https://cirnet.local/contracts/design/flexible-mount/1.1/schema.json",
       "pointer": "/$defs/PhysicalDescriptorV1",
       "version": "1.1",
@@ -3694,7 +3694,7 @@
     {
       "id": "PackageLeadSectionV1",
       "kind": "schema",
-      "path": "contracts/design-models/package-shape.schema.json",
+      "path": "contracts/design/package-shape.schema.json",
       "uri": "https://cirnet.local/contracts/design/package-shape/1.0/schema.json",
       "pointer": "/$defs/PackageLeadSectionV1",
       "version": "1.0",
@@ -3716,7 +3716,7 @@
     {
       "id": "PackageLeadExitV1",
       "kind": "schema",
-      "path": "contracts/design-models/package-shape.schema.json",
+      "path": "contracts/design/package-shape.schema.json",
       "uri": "https://cirnet.local/contracts/design/package-shape/1.0/schema.json",
       "pointer": "/$defs/PackageLeadExitV1",
       "version": "1.0",
@@ -3738,7 +3738,7 @@
     {
       "id": "PackageShapeV1",
       "kind": "schema",
-      "path": "contracts/design-models/package-shape.schema.json",
+      "path": "contracts/design/package-shape.schema.json",
       "uri": "https://cirnet.local/contracts/design/package-shape/1.0/schema.json",
       "pointer": "/$defs/PackageShapeV1",
       "version": "1.0",
@@ -3760,7 +3760,7 @@
     {
       "id": "LabelPropertiesV1",
       "kind": "schema",
-      "path": "contracts/design-models/label-properties.schema.json",
+      "path": "contracts/design/label-properties.schema.json",
       "uri": "https://cirnet.local/contracts/design/label-properties/1.0/schema.json",
       "pointer": "",
       "version": "1.0",
@@ -3782,7 +3782,7 @@
     {
       "id": "BoardInsertionV1",
       "kind": "schema",
-      "path": "contracts/design-models/board-insertion.schema.json",
+      "path": "contracts/design/board-insertion.schema.json",
       "uri": "https://cirnet.local/contracts/design/board-insertion/1.0/schema.json",
       "pointer": "",
       "version": "1.0",
@@ -3804,7 +3804,7 @@
     {
       "id": "BreadboardMechanicalProfileV1",
       "kind": "schema",
-      "path": "contracts/design-models/breadboard-mechanics.schema.json",
+      "path": "contracts/design/breadboard-mechanics.schema.json",
       "uri": "https://cirnet.local/contracts/design/breadboard-mechanics/1.0/schema.json",
       "pointer": "",
       "version": "1.0",
@@ -3826,7 +3826,7 @@
     {
       "id": "CircuitGraphV13",
       "kind": "schema",
-      "path": "contracts/circuit-schema/circuit-v1.3.schema.json",
+      "path": "contracts/circuit/circuit-v1.3.schema.json",
       "uri": "https://cirnet.local/contracts/circuit/1.3/schema.json",
       "pointer": "",
       "version": "1.3",
@@ -3845,7 +3845,7 @@
     {
       "id": "CircuitGraphV13Provenance",
       "kind": "schema",
-      "path": "contracts/circuit-schema/circuit-v1.3.schema.json",
+      "path": "contracts/circuit/circuit-v1.3.schema.json",
       "uri": "https://cirnet.local/contracts/circuit/1.3/schema.json",
       "pointer": "/$defs/CircuitGraphV13Provenance",
       "version": "1.3",
@@ -3864,7 +3864,7 @@
     {
       "id": "CircuitGraphV13Resource",
       "kind": "schema",
-      "path": "contracts/circuit-schema/circuit-v1.3.schema.json",
+      "path": "contracts/circuit/circuit-v1.3.schema.json",
       "uri": "https://cirnet.local/contracts/circuit/1.3/schema.json",
       "pointer": "/$defs/CircuitGraphV13Resource",
       "version": "1.3",
@@ -3883,7 +3883,7 @@
     {
       "id": "CircuitGraphV13Library",
       "kind": "schema",
-      "path": "contracts/circuit-schema/circuit-v1.3.schema.json",
+      "path": "contracts/circuit/circuit-v1.3.schema.json",
       "uri": "https://cirnet.local/contracts/circuit/1.3/schema.json",
       "pointer": "/$defs/CircuitGraphV13Library",
       "version": "1.3",
@@ -3902,7 +3902,7 @@
     {
       "id": "CircuitGraphV13Component",
       "kind": "schema",
-      "path": "contracts/circuit-schema/circuit-v1.3.schema.json",
+      "path": "contracts/circuit/circuit-v1.3.schema.json",
       "uri": "https://cirnet.local/contracts/circuit/1.3/schema.json",
       "pointer": "/$defs/CircuitGraphV13Component",
       "version": "1.3",
@@ -3921,7 +3921,7 @@
     {
       "id": "CircuitGraphV13Port",
       "kind": "schema",
-      "path": "contracts/circuit-schema/circuit-v1.3.schema.json",
+      "path": "contracts/circuit/circuit-v1.3.schema.json",
       "uri": "https://cirnet.local/contracts/circuit/1.3/schema.json",
       "pointer": "/$defs/CircuitGraphV13Port",
       "version": "1.3",
@@ -3940,7 +3940,7 @@
     {
       "id": "CircuitGraphV13Placement",
       "kind": "schema",
-      "path": "contracts/circuit-schema/circuit-v1.3.schema.json",
+      "path": "contracts/circuit/circuit-v1.3.schema.json",
       "uri": "https://cirnet.local/contracts/circuit/1.3/schema.json",
       "pointer": "/$defs/CircuitGraphV13Placement",
       "version": "1.3",
@@ -3959,7 +3959,7 @@
     {
       "id": "CircuitGraphV13Parameter",
       "kind": "schema",
-      "path": "contracts/circuit-schema/circuit-v1.3.schema.json",
+      "path": "contracts/circuit/circuit-v1.3.schema.json",
       "uri": "https://cirnet.local/contracts/circuit/1.3/schema.json",
       "pointer": "/$defs/CircuitGraphV13Parameter",
       "version": "1.3",
@@ -3978,7 +3978,7 @@
     {
       "id": "CircuitGraphV13Instance",
       "kind": "schema",
-      "path": "contracts/circuit-schema/circuit-v1.3.schema.json",
+      "path": "contracts/circuit/circuit-v1.3.schema.json",
       "uri": "https://cirnet.local/contracts/circuit/1.3/schema.json",
       "pointer": "/$defs/CircuitGraphV13Instance",
       "version": "1.3",
@@ -3997,7 +3997,7 @@
     {
       "id": "CircuitGraphV13Terminal",
       "kind": "schema",
-      "path": "contracts/circuit-schema/circuit-v1.3.schema.json",
+      "path": "contracts/circuit/circuit-v1.3.schema.json",
       "uri": "https://cirnet.local/contracts/circuit/1.3/schema.json",
       "pointer": "/$defs/CircuitGraphV13Terminal",
       "version": "1.3",
@@ -4016,7 +4016,7 @@
     {
       "id": "CircuitGraphV13Edge",
       "kind": "schema",
-      "path": "contracts/circuit-schema/circuit-v1.3.schema.json",
+      "path": "contracts/circuit/circuit-v1.3.schema.json",
       "uri": "https://cirnet.local/contracts/circuit/1.3/schema.json",
       "pointer": "/$defs/CircuitGraphV13Edge",
       "version": "1.3",
@@ -4035,7 +4035,7 @@
     {
       "id": "CircuitGraphV13Net",
       "kind": "schema",
-      "path": "contracts/circuit-schema/circuit-v1.3.schema.json",
+      "path": "contracts/circuit/circuit-v1.3.schema.json",
       "uri": "https://cirnet.local/contracts/circuit/1.3/schema.json",
       "pointer": "/$defs/CircuitGraphV13Net",
       "version": "1.3",
@@ -4054,7 +4054,7 @@
     {
       "id": "CircuitGraphV13Sheet",
       "kind": "schema",
-      "path": "contracts/circuit-schema/circuit-v1.3.schema.json",
+      "path": "contracts/circuit/circuit-v1.3.schema.json",
       "uri": "https://cirnet.local/contracts/circuit/1.3/schema.json",
       "pointer": "/$defs/CircuitGraphV13Sheet",
       "version": "1.3",
@@ -4073,7 +4073,7 @@
     {
       "id": "CircuitGraphV13BusMember",
       "kind": "schema",
-      "path": "contracts/circuit-schema/circuit-v1.3.schema.json",
+      "path": "contracts/circuit/circuit-v1.3.schema.json",
       "uri": "https://cirnet.local/contracts/circuit/1.3/schema.json",
       "pointer": "/$defs/CircuitGraphV13BusMember",
       "version": "1.3",
@@ -4092,7 +4092,7 @@
     {
       "id": "CircuitGraphV13Bus",
       "kind": "schema",
-      "path": "contracts/circuit-schema/circuit-v1.3.schema.json",
+      "path": "contracts/circuit/circuit-v1.3.schema.json",
       "uri": "https://cirnet.local/contracts/circuit/1.3/schema.json",
       "pointer": "/$defs/CircuitGraphV13Bus",
       "version": "1.3",
@@ -4111,7 +4111,7 @@
     {
       "id": "CircuitGraphV13Point",
       "kind": "schema",
-      "path": "contracts/circuit-schema/circuit-v1.3.schema.json",
+      "path": "contracts/circuit/circuit-v1.3.schema.json",
       "uri": "https://cirnet.local/contracts/circuit/1.3/schema.json",
       "pointer": "/$defs/CircuitGraphV13Point",
       "version": "1.3",
@@ -4130,7 +4130,7 @@
     {
       "id": "CircuitGraphV13Pin",
       "kind": "schema",
-      "path": "contracts/circuit-schema/circuit-v1.3.schema.json",
+      "path": "contracts/circuit/circuit-v1.3.schema.json",
       "uri": "https://cirnet.local/contracts/circuit/1.3/schema.json",
       "pointer": "/$defs/CircuitGraphV13Pin",
       "version": "1.3",
@@ -4149,7 +4149,7 @@
     {
       "id": "CircuitGraphV13Memory",
       "kind": "schema",
-      "path": "contracts/circuit-schema/circuit-v1.3.schema.json",
+      "path": "contracts/circuit/circuit-v1.3.schema.json",
       "uri": "https://cirnet.local/contracts/circuit/1.3/schema.json",
       "pointer": "/$defs/CircuitGraphV13Memory",
       "version": "1.3",
@@ -4168,7 +4168,7 @@
     {
       "id": "CircuitGraphV13Setting",
       "kind": "schema",
-      "path": "contracts/circuit-schema/circuit-v1.3.schema.json",
+      "path": "contracts/circuit/circuit-v1.3.schema.json",
       "uri": "https://cirnet.local/contracts/circuit/1.3/schema.json",
       "pointer": "/$defs/CircuitGraphV13Setting",
       "version": "1.3",
@@ -4187,7 +4187,7 @@
     {
       "id": "CircuitGraphV13Package",
       "kind": "schema",
-      "path": "contracts/circuit-schema/circuit-v1.3.schema.json",
+      "path": "contracts/circuit/circuit-v1.3.schema.json",
       "uri": "https://cirnet.local/contracts/circuit/1.3/schema.json",
       "pointer": "/$defs/CircuitGraphV13Package",
       "version": "1.3",
@@ -4206,7 +4206,7 @@
     {
       "id": "CircuitGraphV13PhysicalInstance",
       "kind": "schema",
-      "path": "contracts/circuit-schema/circuit-v1.3.schema.json",
+      "path": "contracts/circuit/circuit-v1.3.schema.json",
       "uri": "https://cirnet.local/contracts/circuit/1.3/schema.json",
       "pointer": "/$defs/CircuitGraphV13PhysicalInstance",
       "version": "1.3",
@@ -4225,7 +4225,7 @@
     {
       "id": "CircuitGraphV13Contact",
       "kind": "schema",
-      "path": "contracts/circuit-schema/circuit-v1.3.schema.json",
+      "path": "contracts/circuit/circuit-v1.3.schema.json",
       "uri": "https://cirnet.local/contracts/circuit/1.3/schema.json",
       "pointer": "/$defs/CircuitGraphV13Contact",
       "version": "1.3",
@@ -4244,7 +4244,7 @@
     {
       "id": "CircuitGraphV13Board",
       "kind": "schema",
-      "path": "contracts/circuit-schema/circuit-v1.3.schema.json",
+      "path": "contracts/circuit/circuit-v1.3.schema.json",
       "uri": "https://cirnet.local/contracts/circuit/1.3/schema.json",
       "pointer": "/$defs/CircuitGraphV13Board",
       "version": "1.3",
@@ -4263,7 +4263,7 @@
     {
       "id": "CircuitGraphV13Binding",
       "kind": "schema",
-      "path": "contracts/circuit-schema/circuit-v1.3.schema.json",
+      "path": "contracts/circuit/circuit-v1.3.schema.json",
       "uri": "https://cirnet.local/contracts/circuit/1.3/schema.json",
       "pointer": "/$defs/CircuitGraphV13Binding",
       "version": "1.3",
@@ -4282,7 +4282,7 @@
     {
       "id": "CircuitGraphV13Lead",
       "kind": "schema",
-      "path": "contracts/circuit-schema/circuit-v1.3.schema.json",
+      "path": "contracts/circuit/circuit-v1.3.schema.json",
       "uri": "https://cirnet.local/contracts/circuit/1.3/schema.json",
       "pointer": "/$defs/CircuitGraphV13Lead",
       "version": "1.3",
@@ -4301,7 +4301,7 @@
     {
       "id": "CircuitGraphV13Mount",
       "kind": "schema",
-      "path": "contracts/circuit-schema/circuit-v1.3.schema.json",
+      "path": "contracts/circuit/circuit-v1.3.schema.json",
       "uri": "https://cirnet.local/contracts/circuit/1.3/schema.json",
       "pointer": "/$defs/CircuitGraphV13Mount",
       "version": "1.3",
@@ -4320,7 +4320,7 @@
     {
       "id": "CircuitGraphV13ContactEndpoint",
       "kind": "schema",
-      "path": "contracts/circuit-schema/circuit-v1.3.schema.json",
+      "path": "contracts/circuit/circuit-v1.3.schema.json",
       "uri": "https://cirnet.local/contracts/circuit/1.3/schema.json",
       "pointer": "/$defs/CircuitGraphV13ContactEndpoint",
       "version": "1.3",
@@ -4339,7 +4339,7 @@
     {
       "id": "CircuitGraphV13Jumper",
       "kind": "schema",
-      "path": "contracts/circuit-schema/circuit-v1.3.schema.json",
+      "path": "contracts/circuit/circuit-v1.3.schema.json",
       "uri": "https://cirnet.local/contracts/circuit/1.3/schema.json",
       "pointer": "/$defs/CircuitGraphV13Jumper",
       "version": "1.3",
@@ -4358,7 +4358,7 @@
     {
       "id": "CircuitGraphV13Physical",
       "kind": "schema",
-      "path": "contracts/circuit-schema/circuit-v1.3.schema.json",
+      "path": "contracts/circuit/circuit-v1.3.schema.json",
       "uri": "https://cirnet.local/contracts/circuit/1.3/schema.json",
       "pointer": "/$defs/CircuitGraphV13Physical",
       "version": "1.3",

@@ -5,14 +5,14 @@ param(
 
 $ErrorActionPreference = 'Stop'
 $PSNativeCommandUseErrorActionPreference = $true
-$repository = (Resolve-Path -LiteralPath (Join-Path $PSScriptRoot '../..')).Path
+$repository = (Resolve-Path -LiteralPath (Join-Path $PSScriptRoot '..')).Path
 if (!$env:CIRNET_ARTIFACTS_SESSION) {
     throw 'Allocate and export a fresh CIRNET_ARTIFACTS_SESSION before running parity.'
 }
 
 Push-Location $repository
 try {
-    $output = node tools/artifact-paths/artifact-paths.mjs native-parity
+    $output = node packages/artifact-paths/artifact-paths.mjs native-parity
     $scratch = New-Item -ItemType Directory (Join-Path $output 'tmp')
     $env:TMP = $env:TEMP = $env:TMPDIR = $scratch.FullName
     python -m venv (Join-Path $output 'venv')
@@ -34,8 +34,8 @@ try {
     $env:CIRNET_CONTRACTS_NATIVE_BINDING = $binding
 
     [ordered]@{
-        fixtureSha256 = (Get-FileHash -Algorithm SHA256 -LiteralPath 'tests/fixtures/contracts-0.1.2-parity.json').Hash.ToLowerInvariant()
-        descriptorSha256 = (Get-FileHash -Algorithm SHA256 -LiteralPath 'tests/fixtures/contracts-0.1.2-rpc-v2.textproto').Hash.ToLowerInvariant()
+        fixtureSha256 = (Get-FileHash -Algorithm SHA256 -LiteralPath 'tests/fixtures/legacy/contracts-0.1.2-parity.json').Hash.ToLowerInvariant()
+        descriptorSha256 = (Get-FileHash -Algorithm SHA256 -LiteralPath 'tests/fixtures/legacy/contracts-0.1.2-rpc-v2.textproto').Hash.ToLowerInvariant()
         bindingSha256 = (Get-FileHash -Algorithm SHA256 -LiteralPath $binding).Hash.ToLowerInvariant()
     } | ConvertTo-Json | Set-Content -LiteralPath (Join-Path $output 'inputs.json') -Encoding utf8
 

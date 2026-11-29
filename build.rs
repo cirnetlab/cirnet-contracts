@@ -44,7 +44,7 @@ fn main() -> Result<(), Box<dyn Error>> {
     let output = PathBuf::from(std::env::var_os("OUT_DIR").ok_or("Cargo did not set OUT_DIR")?);
     let protoc = protoc()?;
     let canonical = descriptor(
-        Path::new("contracts/hardware/v2"),
+        Path::new("contracts/hardware/rpc/v2"),
         &output.join("hardware-v2.pb"),
         &protoc,
     )?;

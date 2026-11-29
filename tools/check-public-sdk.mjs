@@ -6,8 +6,9 @@ import {execFileSync} from 'node:child_process'
 import {basename,dirname,isAbsolute,resolve} from 'node:path'
 import {fileURLToPath,pathToFileURL} from 'node:url'
 import {parseArgs} from 'node:util'
-import {sourceIdentity} from '../packaging/source-identity.mjs'
-const root=resolve(dirname(fileURLToPath(import.meta.url)),'../..')
+import {sourceIdentity} from './source-identity.mjs'
+import {readResourceAliases,runtimeResource} from './resource-layout.mjs'
+const root=resolve(dirname(fileURLToPath(import.meta.url)),'..')
 const {values}=parseArgs({options:{output:{type:'string'},source:{type:'string'},'node-tools':{type:'string'},baseline:{type:'string'},
   'native-bundle':{type:'string'},'native-bundle-sha256':{type:'string'},'native-crate':{type:'string'},'remote-openapi':{type:'string'}}})
 if(!values.output)throw Error('An owned external --output is required')
@@ -53,12 +54,13 @@ if(native){
   }
   tar('-xzf','-','-C',run)
   sdkRoot=resolve(run,crateName)
+  const aliases=await readResourceAliases(sdkRoot)
   for(const file of receipt.files){
     if(!file.path.startsWith('resources/'))continue
     const path=file.path.slice('resources/'.length)
     if(!/^(contracts|device-library)\/(?:[a-zA-Z0-9_.-]+\/)*[a-zA-Z0-9_.-]+\.(json|proto)$/.test(path)||
        path.split('/').some(part=>part==='.'||part==='..'))throw Error('Unexpected Contracts resource path: '+path)
-    const bytes=await readFile(resolve(sdkRoot,path))
+    const bytes=await runtimeResource(sdkRoot,path,aliases)
     if(bytes.length!==file.size||digest(bytes)!==file.sha256)throw Error('Contracts crate disagrees with the runtime resource receipt: '+path)
   }
   const handoff=await readFile(openapi)

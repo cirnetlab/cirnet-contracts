@@ -4,6 +4,6 @@ The [CIRNETLAB organization policy](https://github.com/cirnetlab/.github/blob/ma
 
 ## Component scope and release checks
 
-Preserve the separate GPLv3 texts in packages/public-sdk and tools/artifact-paths; review generated SDKs, schemas, catalog assets and dependencies before any change. The root LICENSE was restored from the original identical historical GPLv3 blob to satisfy Cargo packaging.
+Preserve the separate GPLv3 texts in packages/public-sdk and packages/artifact-paths; review generated SDKs, schemas, catalog assets and dependencies before any change. The root LICENSE was restored from the original identical historical GPLv3 blob to satisfy Cargo packaging.
 
 Do not distribute a proprietary combination until actual file-level rights, dependency obligations and package metadata are reconciled. Existing metadata is unchanged in this documentation-only update. No third-party license is overridden. CERN-OHL-W-2.0 and CC-BY-4.0 require explicit component designation where applicable.

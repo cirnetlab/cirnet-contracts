@@ -4,7 +4,7 @@
 
 [Mục lục tài liệu](index.md)
 
-[Schema ảnh bộ nhớ](../../contracts/memory/memory-image.schema.json) định nghĩa ảnh byte ban đầu cục bộ của trình biên tập. Mô-đun MEMORY tổng quát lưu ảnh trong `properties.memory`.
+[Schema ảnh bộ nhớ](../../contracts/circuit/memory-image.schema.json) định nghĩa ảnh byte ban đầu cục bộ của trình biên tập. Mô-đun MEMORY tổng quát lưu ảnh trong `properties.memory`.
 
 ~~~json
 {"version":"1.0","word_bits":8,"depth":4,"data":[0,1,65,255]}

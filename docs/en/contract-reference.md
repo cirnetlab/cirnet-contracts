@@ -16,11 +16,11 @@ The [Ecosystem Architecture](https://github.com/cirnetlab/cirnet-rules/blob/mast
 
 | Topic | Current boundary and reference |
 | --- | --- |
-| CircuitGraph | CircuitGraph 1.3 is the canonical exchange. Existing consumers still use 1.0–1.2. Visual geometry carries no electrical connectivity. See [CircuitGraph](api/circuit-graph.md) and [flexible placement](../../contracts/design-models/flexible-placement.md). |
+| CircuitGraph | CircuitGraph 1.3 is the canonical exchange. Existing consumers still use 1.0–1.2. Visual geometry carries no electrical connectivity. See [CircuitGraph](api/circuit-graph.md) and [flexible placement](../../contracts/design/flexible-placement.md). |
 | Assignment and physical lab | Assignment 1.0 remains available alongside AssignmentDefinitionV2 2.0. Physical Lab 1.0 has its own version. See [assignment](assignment.md) and [Physical Lab](api/physical-lab.md). |
 | Public API and real-time | Remote owns operation registration. The frozen FastAPI handoff preserves the Python API. The native candidate exports its supported operations for its own SDK build. See [release and OpenAPI identities](api/compatibility.md#release-and-openapi-identities). |
 | Capture | [NCAP formats](api/ncap.md) describe v1 digital event and v2 sampled formats. Validate layout and limits independently of application version. |
-| Editor and memory | See [editor descriptors and properties](../../contracts/design-models/README.md), [catalog authoring](catalog.md) and [memory images](memory.md). |
+| Editor and memory | See [editor descriptors and properties](../../contracts/design/README.md), [catalog authoring](catalog.md) and [memory images](memory.md). |
 | Hardware RPC | [RPC 2.0](hardware-rpc.md) uses `cirnet.hardware.v2`. The published Python profile supports the legacy service name. The native profile uses the canonical service. |
 | FPGA envelope | The [control and protocol guide](fpga-protocol.md) describes logical `1.0-scaffold` and conceptual `1.0-reserved`. Physical framing and firmware require hardware evidence. |
 | Compatibility | [Frozen anchors](api/compatibility.md) cover supported public wire, schema and NCAP shapes. Add separately versioned contracts for breaking changes. |
@@ -36,21 +36,26 @@ The `cirnet-contracts-native` crate resolves both schema URI hosts offline from 
 | Path | Responsibility |
 | --- | --- |
 | `src/` and `build.rs` | Rust contract models, validation, NCAP codecs, generator, CLI and Hardware RPC compilation. `src/python_tests.rs` exposes the test-only PyO3 bridge. |
-| [`contracts/`](../../contracts/README.md) | Schema and protocol resources at their registered paths. `circuit-schema/` groups canonical exchange and supported older graph schemas. `design/` owns visual wire shapes. `design-models/` owns the related mounting, geometry and signal schemas plus authored topology and mechanics. |
-| [`device-library/`](../../device-library/README.md) | Editable device definitions. Rust projects physical part and signal-port catalogs into the runtime paths in `contracts/design-models/`. |
+| [`contracts/`](../../contracts/README.md) | Schema and protocol resources at their registered paths. `circuit/` groups canonical exchange and supported older graph schemas. `design/` owns visual, mounting, geometry and signal schemas. `catalog/mechanics/` owns authored topology and mechanics. |
+| [`contracts/catalog/`](../../contracts/catalog/README.md) | Editable device definitions. Rust projects physical part and signal-port catalogs into the runtime paths in `contracts/design-models/`. |
 | `contracts/browser/` and [`packages/public-sdk/`](../../packages/public-sdk/README.md) | Checked-in browser projections support local bootstrap and parity. The npm package builds the same consumer layout from a generated projection. `artifacts.json` records historical copies. |
-| `adapters/format-projection/` | Optional bridge from portable Format Core to canonical exchange. Contracts Core builds and packages independently. |
-| `tools/codegen/`, `tools/packaging/`, `tools/verification/` | Node emitter and graph checks, native packaging and source identity, and native and SDK verification. `scripts/` keeps the established downstream entrypoints. [Build commands](native.md) |
-| [`tools/artifact-paths/`](../../tools/artifact-paths/README.md) | Independently packaged allocator and Python bridge for external outputs. |
+| `packages/format-projection/` | Optional bridge from portable Format Core to canonical exchange. Contracts Core builds and packages independently. |
+| `tools/codegen/` and `tools/` | Node emitter and graph checks, native packaging and source identity, and native and SDK verification. `scripts/` keeps the established downstream entrypoints. [Build commands](native.md) |
+| [`packages/artifact-paths/`](../../packages/artifact-paths/README.md) | Independently packaged allocator and Python bridge for external outputs. |
 | [`tests/fixtures/`](../../tests/fixtures/README.md) and `contracts/fixtures/` | Current conformance inputs and frozen parity oracles. `tests/fixtures/design/` feeds the selected design parity cases into the existing SDK fixture layout. `contracts/design-models/fixtures/` retains the inputs referenced at their existing resource paths. |
-| [`contracts/compatibility/`](../../contracts/compatibility/README.md) and [`contracts/catalog-source/`](../../contracts/catalog-source/README.md) | Historical wire and catalog evidence. The catalog mirror is retained in the native resource inventory for compatibility. Current generation reads `device-library/`. |
+| [`contracts/compatibility/`](../../contracts/compatibility/README.md) and [`contracts/catalog-source/`](../../contracts/catalog-source/README.md) | Historical wire and catalog evidence. The catalog mirror is retained in the native resource inventory for compatibility. Current generation reads `contracts/catalog/`. |
 
-The native bundle exposes resource paths. Keep registered schema paths, the
-design runtime catalogs, and the CircuitGraph example used by Interface.
-Native generation projects current sources into an external tree using the
-selected OpenAPI handoff. The checked-in fingerprints describe that projection.
-Relocating a hashed input changes the canonical source fingerprint. Public
-schema and OpenAPI fingerprints describe their generated content.
+The root crate provides Contracts Core. The Format Projection adapter and both
+npm packages have their own manifests under `packages/`. Core requires neither
+Format Core nor Project Manager.
+
+The resource alias map records the legacy checkout and distribution paths.
+Edit the source paths in `contracts/manifest.json` and run
+`node tools/resource-layout.mjs --sync` after updating an aliased source.
+The verifier checks byte equality. Cargo includes the aliases required by
+archive consumers. The Windows resource bundle keeps its established path
+inventory and receives a projected manifest with matching paths. The SDK
+keeps its generated layout and its independent schema and OpenAPI fingerprints.
 [Release and OpenAPI identities](api/compatibility.md#release-and-openapi-identities)
 
 ## Contract lifecycle
@@ -66,12 +71,12 @@ schema and OpenAPI fingerprints describe their generated content.
 
 ## Relocated implementation
 
-| Previous path | Current path |
+| Previous path | Current source |
 | --- | --- |
-| `src/circuit_graph/{legacy,semantics}.rs` | `src/circuit_graph/{migration,validation}.rs` |
-| `src/generator.rs`, `src/generator/catalog/lint.rs` | `src/generator/mod.rs`, `src/generator/catalog_lint.rs` |
-| `src/validation/design/geometry.rs`, `src/capture.rs` | `src/validation/geometry.rs`, `src/capture/mod.rs` |
-| `contracts/codegen/*.mjs` | `tools/codegen/*.mjs` |
-| `scripts/{package-native,source-identity}.mjs` | `tools/packaging/{package-native,source-identity}.mjs` |
-| `scripts/check-native-package.mjs`, `scripts/check_public_sdk.mjs`, `scripts/test-native-parity.ps1` | `tools/verification/check-native-package.mjs`, `tools/verification/check-public-sdk.mjs`, `tools/verification/test-native-parity.ps1` |
-| `contracts/design-models/fixtures/{rigid-leads,sealed-package}-parity.json` | `tests/fixtures/design/{rigid-leads,sealed-package}-parity.json` |
+| `contracts/circuit-schema/` and `contracts/memory/` | `contracts/circuit/` and `contracts/circuit/legacy/` |
+| `contracts/design-models/` and `device-library/` | `contracts/design/` and `contracts/catalog/` |
+| `contracts/physical-lab/`, `contracts/assignment/` and `contracts/public/` | `contracts/lab/` and `contracts/api/` |
+| `contracts/hardware/v2/`, hardware v1 protos and FPGA control schema | `contracts/hardware/rpc/{v2,legacy}/` and `contracts/hardware/fpga/` |
+| `adapters/format-projection/` and `tools/artifact-paths/` | `packages/format-projection/` and `packages/artifact-paths/` |
+| `tools/packaging/` and `tools/verification/` | `tools/` |
+| Circuit, capture and historical parity inputs | `tests/fixtures/{circuit,capture,legacy}/` |

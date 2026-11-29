@@ -12,7 +12,7 @@ from google.protobuf.text_format import Parse
 
 
 ROOT = Path(__file__).resolve().parents[1]
-FIXTURES = ROOT / "tests/fixtures"
+FIXTURES = ROOT / "tests/fixtures/legacy"
 REFERENCE = json.loads((FIXTURES / "contracts-0.1.2-parity.json").read_text(encoding="utf-8"))
 
 
@@ -86,7 +86,7 @@ def test_rounding_outside_safe_integer_limit_matches_reference(registry):
 
 
 @pytest.mark.parametrize(
-    "case", reference_cases("contracts/fixtures/capture/conformance.json", "capture"),
+    "case", reference_cases("tests/fixtures/capture/conformance.json", "capture"),
     ids=lambda case: case["id"],
 )
 def test_ncap_matches_reference(native, case):

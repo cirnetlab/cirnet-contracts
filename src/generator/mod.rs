@@ -24,6 +24,7 @@ const PROFILE_SOURCE: &str = "contracts/profiles.json";
 const CODEGEN: &str = "tools/codegen";
 const LEGACY_CODEGEN: &str = "contracts/codegen";
 const DESIGN_PARITY: &str = "tests/fixtures/design";
+const RESOURCE_ALIASES: &str = "tools/resource-aliases.json";
 const PROJECTED_CATALOGS: [&str; 2] = [
     "contracts/design-models/physical-parts.v1.json",
     "contracts/design-models/signal-port-catalog.json",
@@ -146,6 +147,14 @@ fn require_absent(output: &Path) -> Result<()> {
 struct Source(PathBuf);
 
 impl Source {
+    fn catalog_root(&self) -> Result<&'static str> {
+        Ok(if self.has_path("contracts/catalog")? {
+            "contracts/catalog"
+        } else {
+            "device-library"
+        })
+    }
+
     fn has_path(&self, relative: &str) -> io::Result<bool> {
         match fs::symlink_metadata(self.0.join(relative)) {
             Ok(_) => Ok(true),
@@ -221,6 +230,23 @@ fn check_manifest(source: &Source, entries: &[Entry]) -> Result<()> {
         }
         if entry.kind == "schema" {
             schemas.insert(Path::new(&entry.path));
+        }
+    }
+
+    let aliases: BTreeMap<String, String> = if source.has_path(RESOURCE_ALIASES)? {
+        serde_json::from_slice(&source.read(RESOURCE_ALIASES)?)?
+    } else {
+        BTreeMap::new()
+    };
+    for (alias, master) in &aliases {
+        if schemas.contains(Path::new(master)) {
+            let published = source.read(alias)?;
+            if normalize_lf(published) != normalize_lf(source.read(master)?) {
+                return Err(
+                    format!("Generated schema alias differs from {master}: {alias}").into(),
+                );
+            }
+            schemas.insert(Path::new(alias));
         }
     }
 
@@ -366,7 +392,11 @@ fn project_schema_metadata(
         alias_source.into_bytes(),
     );
 
-    let lab_path = "contracts/physical-lab/lab.schema.json";
+    let lab_path = if source.has_path("contracts/lab/lab.schema.json")? {
+        "contracts/lab/lab.schema.json"
+    } else {
+        "contracts/physical-lab/lab.schema.json"
+    };
     let mut lab = source.json(lab_path)?;
     let lab_names: Vec<_> = entries
         .iter()
@@ -410,7 +440,14 @@ fn project_fixtures(
     for (folder, prefix) in [
         ("contracts/fixtures", ""),
         ("contracts/design-models/fixtures", ""),
-        ("contracts/fixtures/capture", "capture-"),
+        (
+            if source.has_path("tests/fixtures/capture")? {
+                "tests/fixtures/capture"
+            } else {
+                "contracts/fixtures/capture"
+            },
+            "capture-",
+        ),
         (DESIGN_PARITY, ""),
     ] {
         if folder == DESIGN_PARITY && !source.has_path(folder)? {
@@ -473,11 +510,15 @@ fn fingerprints(
         };
         hash_source(&mut source, name, value);
     }
-    let catalog_root = canonical_source.path("device-library")?;
+    let catalog_prefix = canonical_source.catalog_root()?;
+    let catalog_root = canonical_source.path(catalog_prefix)?;
     for path in json_files(canonical_source, &catalog_root, true)? {
         let relative = path.strip_prefix(&catalog_root)?;
+        if relative.starts_with("mechanics") {
+            continue;
+        }
         let name = format!(
-            "device-library/{}",
+            "{catalog_prefix}/{}",
             relative.to_string_lossy().replace('\\', "/")
         );
         hash_source(

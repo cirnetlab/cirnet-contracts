@@ -3,14 +3,15 @@ import { createHash } from 'node:crypto'
 import { copyFile, lstat, mkdir, mkdtemp, readFile, rename, writeFile } from 'node:fs/promises'
 import { dirname, isAbsolute, join, relative, resolve, sep } from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { getArtifactDirectory, validateArtifactDirectory } from '../artifact-paths/artifact-paths.mjs'
+import { getArtifactDirectory, validateArtifactDirectory } from '../packages/artifact-paths/artifact-paths.mjs'
 import { sourceIdentity } from './source-identity.mjs'
+import { checkResourceAliases, readResourceAliases, runtimeResource } from './resource-layout.mjs'
 
-const root = fileURLToPath(new URL('../../', import.meta.url))
+const root = fileURLToPath(new URL('../', import.meta.url))
 const target = 'x86_64-pc-windows-msvc'
 const binary = 'cirnet-contracts.exe'
 if (process.argv.length !== 3 || !process.env.CIRNET_ARTIFACTS_SESSION) {
-  throw Error('Usage: set CIRNET_ARTIFACTS_SESSION, then run node tools/packaging/package-native.mjs <fresh-output-directory>')
+  throw Error('Usage: set CIRNET_ARTIFACTS_SESSION, then run node tools/package-native.mjs <fresh-output-directory>')
 }
 if (process.platform !== 'win32' || process.arch !== 'x64') throw Error('Use an x64 Windows MSVC build host')
 
@@ -32,6 +33,9 @@ const cargo = process.env.CIRNET_CARGO ?? 'cargo'
 const rustc = process.env.RUSTC ?? 'rustc'
 const metadata = { cwd: root, encoding: 'utf8', windowsHide: true }
 const source = await sourceIdentity(root)
+const aliases = await readResourceAliases(root)
+await checkResourceAliases(root, aliases)
+const relocated = new Set(aliases.values())
 const pinned = (await readFile(join(root, 'rust-toolchain.toml'), 'utf8')).match(/^channel\s*=\s*"([^"]+)"/m)?.[1]
 const cargoManifest = await readFile(join(root, 'Cargo.toml'), 'utf8')
 const version = cargoManifest.match(/^version\s*=\s*"([^"]+)"/m)?.[1]
@@ -90,24 +94,29 @@ const descriptor = execFileSync(nativeBinary, ['descriptor'], { cwd: root, windo
 
 const stage = await mkdtemp(join(dirname(output), '.contracts-native-'))
 const files = []
-async function include(source, path) {
+async function include(source, path, projected) {
   const info = await lstat(source)
   if (!info.isFile() || info.isSymbolicLink()) throw Error('Expected a regular build input: ' + source)
   const destination = join(stage, path)
   await mkdir(dirname(destination), { recursive: true })
-  await copyFile(source, destination)
+  if (projected) await writeFile(destination, projected, { flag: 'wx' })
+  else await copyFile(source, destination)
   const bytes = await readFile(destination)
   files.push({ path, size: bytes.length, sha256: digest(bytes) })
 }
 
 const resources = source.files.filter(({ path }) => {
   return /^(contracts|device-library)\//.test(path) && /\.(?:json|proto)$/.test(path) &&
+    !relocated.has(path) &&
     !path.split('/').some(part => ['fixtures', 'examples', 'browser'].includes(part)) &&
     path !== 'contracts/compatibility/2026-10-16/hardware/v2/rpc_v2.proto'
 })
 await include(join(root, 'LICENSE'), 'LICENSE')
 await include(nativeBinary, 'bin/' + binary)
-for (const { path } of resources) await include(join(root, path), 'resources/' + path)
+for (const { path } of resources) {
+  const projected = path === 'contracts/manifest.json' ? await runtimeResource(root, path, aliases) : undefined
+  await include(join(root, path), 'resources/' + path, projected)
+}
 files.sort((a, b) => a.path < b.path ? -1 : a.path > b.path ? 1 : 0)
 if ((await sourceIdentity(root)).sourceSha256 !== source.sourceSha256) {
   throw Error('Contracts source changed during the build')

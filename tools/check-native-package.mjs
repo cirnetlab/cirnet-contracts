@@ -8,7 +8,7 @@ const manifestName = 'contracts-native-manifest.json'
 const binaryName = 'bin/cirnet-contracts.exe'
 const root = resolve(process.argv[2] ?? '')
 const crate = process.argv[3]
-if (process.argv.length < 3 || process.argv.length > 4) throw Error('Usage: node tools/verification/check-native-package.mjs <bundle> [crate]')
+if (process.argv.length < 3 || process.argv.length > 4) throw Error('Usage: node tools/check-native-package.mjs <bundle> [crate]')
 
 async function inventory(directory, prefix = '') {
   const files = []
@@ -68,7 +68,7 @@ const invalid = spawnSync(binary, validate, { ...options, input: '{"status":fals
 assert.equal(invalid.status, 2, invalid.stderr)
 assert.equal(typeof JSON.parse(invalid.stderr), 'object')
 
-const graph = await readFile(new URL('../../contracts/circuit-schema/examples/physical-hc08-led.json', import.meta.url), 'utf8')
+const graph = await readFile(new URL('../tests/fixtures/circuit/physical-hc08-led.json', import.meta.url), 'utf8')
 const validatedGraph = execFileSync(binary, ['validate', join(root, 'resources'), 'CircuitGraph', 'transport'], { ...options, input: graph })
 assert.equal(JSON.parse(validatedGraph).circuit_id, JSON.parse(graph).circuit_id)
 

@@ -12,6 +12,10 @@
 
 ### Changed
 
+- Organize schemas and the editable catalog by domain while generating compatible resource paths.
+- Group the Format adapter, SDK and artifact allocator under packages and simplify tool entrypoints.
+- Group circuit, capture and frozen parity fixtures by verification purpose.
+
 - Group CircuitGraph, capture, design validation and generation modules by responsibility.
 - Move generator, packaging and verification implementations into their owning tool directories and retain existing consumer entrypoints.
 - Centralize fixed-lead and sealed-package parity sources under tests and preserve their SDK fixture paths.

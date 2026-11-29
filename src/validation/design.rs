@@ -29,10 +29,17 @@ struct Board {
 impl Catalogs {
     pub(super) fn load(root: &Path) -> Result<Self, RegistryError> {
         let signal: Value = read_json(root, "contracts/design-models/signal-port-catalog.json")?;
-        let boards: Value = read_json(root, "contracts/design-models/breadboards.json")?;
+        let mechanics_root = if root.join("contracts/catalog").is_dir() {
+            "contracts/catalog/mechanics"
+        } else {
+            "contracts/design-models"
+        };
+        let boards: Value = read_json(root, &format!("{mechanics_root}/breadboards.json"))?;
         let parts: Value = read_json(root, "contracts/design-models/physical-parts.v1.json")?;
-        let flexible: Value = read_json(root, "contracts/design-models/flexible-mechanics.json")?;
-        let board_mechanics = read_json(root, "contracts/design-models/breadboard-mechanics.json")?;
+        let flexible: Value =
+            read_json(root, &format!("{mechanics_root}/flexible-mechanics.json"))?;
+        let board_mechanics =
+            read_json(root, &format!("{mechanics_root}/breadboard-mechanics.json"))?;
         let ports = catalog_entries(&signal, "components")?
             .iter()
             .map(|component| {

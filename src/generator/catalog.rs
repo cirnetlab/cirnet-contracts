@@ -50,10 +50,16 @@ pub(super) fn project(
     registry: &Registry,
     artifacts: &mut Artifacts,
 ) -> Result<()> {
-    let mut editor = source.json("device-library/editor/components.json")?;
-    let parts_bytes = normalize_lf(source.read("device-library/parts/physical-parts.json")?);
+    let catalog = source.catalog_root()?;
+    let mechanics_root = if catalog == "contracts/catalog" {
+        "contracts/catalog/mechanics"
+    } else {
+        "contracts/design-models"
+    };
+    let mut editor = source.json(format!("{catalog}/editor/components.json"))?;
+    let parts_bytes = normalize_lf(source.read(format!("{catalog}/parts/physical-parts.json"))?);
     let parts: Value = serde_json::from_slice(&parts_bytes)?;
-    let mechanics = source.json("contracts/design-models/flexible-mechanics.json")?;
+    let mechanics = source.json(format!("{mechanics_root}/flexible-mechanics.json"))?;
     lint::validate(registry, &parts, &mechanics)?;
 
     let mut models = BTreeMap::new();
@@ -121,7 +127,7 @@ pub(super) fn project(
         editor_parts[collection] = Value::Array(parts);
     }
 
-    let board_mechanics = source.json("contracts/design-models/breadboard-mechanics.json")?;
+    let board_mechanics = source.json(format!("{mechanics_root}/breadboard-mechanics.json"))?;
     registry.validate(
         "BreadboardMechanicalProfileV1",
         "structural",
@@ -143,7 +149,7 @@ pub(super) fn project(
             false,
         )?;
     }
-    let boards_bytes = normalize_lf(source.read("contracts/design-models/breadboards.json")?);
+    let boards_bytes = normalize_lf(source.read(format!("{mechanics_root}/breadboards.json"))?);
     let boards: Value = serde_json::from_slice(&boards_bytes)?;
     validate_topologies(&boards)?;
     artifacts.insert(

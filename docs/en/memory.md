@@ -4,7 +4,7 @@ English · [Tiếng Việt](../vi/memory.md)
 
 [Documentation index](index.md)
 
-The [memory image schema](../../contracts/memory/memory-image.schema.json) defines an editor-local initial byte image. A generic MEMORY module stores it in `properties.memory`.
+The [memory image schema](../../contracts/circuit/memory-image.schema.json) defines an editor-local initial byte image. A generic MEMORY module stores it in `properties.memory`.
 
 ~~~json
 {"version":"1.0","word_bits":8,"depth":4,"data":[0,1,65,255]}

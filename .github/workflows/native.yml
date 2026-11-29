@@ -35,7 +35,7 @@ jobs:
           $pin = [regex]::Match((Get-Content -Raw rust-toolchain.toml), '(?m)^channel\s*=\s*"([^"]+)"').Groups[1].Value
           if (!$pin) { throw 'Missing Rust toolchain pin' }
           rustup toolchain install $pin --profile minimal --component rustfmt --component clippy
-          $session = node tools/artifact-paths/artifact-paths.mjs
+          $session = node packages/artifact-paths/artifact-paths.mjs
           if (!$session) { throw 'Missing external artifact session' }
           "CIRNET_ARTIFACTS_SESSION=$session" >> $env:GITHUB_ENV
           "CARGO_TARGET_DIR=$session/cargo-target" >> $env:GITHUB_ENV
@@ -45,12 +45,13 @@ jobs:
           "npm_config_cache=$session/npm-cache" >> $env:GITHUB_ENV
           "CIRNET_SDK_NODE_TOOLS=$session/node-tools" >> $env:GITHUB_ENV
           "CIRNET_SDK_TEST_OUTPUT=$session/sdk-tests" >> $env:GITHUB_ENV
-          $allocator = [uri]::new((Resolve-Path tools/artifact-paths/artifact-paths.mjs).Path).AbsoluteUri
+          $allocator = [uri]::new((Resolve-Path packages/artifact-paths/artifact-paths.mjs).Path).AbsoluteUri
           "CIRNET_ARTIFACT_PATHS_MODULE=$allocator" >> $env:GITHUB_ENV
       - name: Verify Rust and regenerate SDK fixtures
         run: |
           $ErrorActionPreference = 'Stop'
           $PSNativeCommandUseErrorActionPreference = $true
+          node tools/resource-layout.mjs --check
           cargo fmt --all --check
           cargo clippy --locked --all-targets
           cargo test --locked
@@ -64,11 +65,11 @@ jobs:
           $PSNativeCommandUseErrorActionPreference = $true
           $env:ALLOCATOR_TEST_SOURCE = $env:GITHUB_WORKSPACE
           $env:ALLOCATOR_TEST_SCRATCH = Join-Path $env:CIRNET_ARTIFACTS_SESSION 'allocator-tests'
-          $env:PYTHONPATH = Join-Path $env:GITHUB_WORKSPACE 'tools/artifact-paths'
-          node --test tools/artifact-paths/test/artifact-paths.test.mjs
-          python -B -m unittest discover -s tools/artifact-paths/test -p test_python_bridge.py
+          $env:PYTHONPATH = Join-Path $env:GITHUB_WORKSPACE 'packages/artifact-paths'
+          node --test packages/artifact-paths/test/artifact-paths.test.mjs
+          python -B -m unittest discover -s packages/artifact-paths/test -p test_python_bridge.py
       - name: Verify the native binding against frozen Contracts outcomes
-        run: ./tools/verification/test-native-parity.ps1
+        run: ./tools/test-native-parity.ps1
       - name: Build and verify the native bundle, crate and SDK
         run: |
           $ErrorActionPreference = 'Stop'
@@ -76,12 +77,12 @@ jobs:
           $bundle = Join-Path $env:CIRNET_ARTIFACTS_SESSION 'contracts-native'
           $projection = Join-Path $env:CIRNET_ARTIFACTS_SESSION 'sdk-projection'
           $sdk = Join-Path $env:CIRNET_ARTIFACTS_SESSION 'sdk-pack'
-          node tools/packaging/package-native.mjs $bundle
+          node tools/package-native.mjs $bundle
           $receipt = Get-Content -Raw (Join-Path $bundle 'contracts-native-manifest.json') | ConvertFrom-Json
-          node tools/verification/check-native-package.mjs $bundle (Join-Path $env:CARGO_TARGET_DIR ('package/' + $receipt.crate.filename))
+          node tools/check-native-package.mjs $bundle (Join-Path $env:CARGO_TARGET_DIR ('package/' + $receipt.crate.filename))
           & (Join-Path $bundle 'bin/cirnet-contracts.exe') generate-sdk $env:GITHUB_WORKSPACE $projection $env:CIRNET_SDK_NODE_TOOLS
-          node tools/verification/check-public-sdk.mjs --source (Join-Path $projection 'contracts/browser') --node-tools $env:CIRNET_SDK_NODE_TOOLS --output $sdk
-          npm.cmd pack ./tools/artifact-paths --ignore-scripts --pack-destination $sdk
+          node tools/check-public-sdk.mjs --source (Join-Path $projection 'contracts/browser') --node-tools $env:CIRNET_SDK_NODE_TOOLS --output $sdk
+          npm.cmd pack ./packages/artifact-paths --ignore-scripts --pack-destination $sdk
       - uses: actions/upload-artifact@v4
         if: github.event_name == 'workflow_dispatch' && inputs.retain_candidate
         with:
@@ -94,4 +95,4 @@ jobs:
           retention-days: 7
       - name: Clean the owned session
         if: always() && env.CIRNET_ARTIFACTS_SESSION != ''
-        run: node tools/artifact-paths/artifact-paths.mjs --cleanup $env:CIRNET_ARTIFACTS_SESSION
+        run: node packages/artifact-paths/artifact-paths.mjs --cleanup $env:CIRNET_ARTIFACTS_SESSION

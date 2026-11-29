@@ -4,11 +4,17 @@
 
 ## Cấp phát phiên
 
-Đặt `CIRNET_ARTIFACTS_DIR` thành đường dẫn tuyệt đối bên ngoài mọi checkout, worktree và thư mục Git tham gia. Công cụ Node tạo một phiên có chủ sở hữu ở đó. Với kiểm chứng nhiều kho, đặt `CIRNET_ARTIFACTS_CONTEXT` để khai báo chủ phiên và các thư mục gốc tham gia. Xem [hướng dẫn công cụ cấp phát](../../tools/artifact-paths/README.md).
+Đặt `CIRNET_ARTIFACTS_DIR` thành đường dẫn tuyệt đối bên ngoài mọi checkout, worktree và thư mục Git tham gia. Công cụ Node tạo một phiên có chủ sở hữu ở đó. Với kiểm chứng nhiều kho, đặt `CIRNET_ARTIFACTS_CONTEXT` để khai báo chủ phiên và các thư mục gốc tham gia. Xem [hướng dẫn công cụ cấp phát](../../packages/artifact-paths/README.md).
 
 ## Chạy kiểm tra
 
-Chạy `cargo fmt --all --check`, `cargo test --locked` và bộ kiểm thử hồi quy SDK theo [hướng dẫn build native](native.md). Workflow Windows kiểm chứng gói native, crate, descriptor RPC và gói npm được sinh. Từ thư mục gốc của checkout, workflow đóng gói công cụ cấp phát dành cho phát triển bằng `npm pack ./tools/artifact-paths --ignore-scripts --pack-destination <sdk-output>`. Ứng viên hệ thống còn dùng đúng bản Remote xuất và ghi mã băm mã nguồn, manifest và crate Contracts.
+Chạy `cargo fmt --all --check`, `cargo test --locked` và bộ kiểm thử hồi quy SDK theo [hướng dẫn build native](native.md). Workflow Windows kiểm chứng gói native, crate, descriptor RPC và gói npm được sinh. Từ thư mục gốc của checkout, workflow đóng gói công cụ cấp phát dành cho phát triển bằng `npm pack ./packages/artifact-paths --ignore-scripts --pack-destination <sdk-output>`. Ứng viên hệ thống còn dùng đúng bản Remote xuất và ghi mã băm mã nguồn, manifest và crate Contracts.
+
+Chạy bộ kiểm tra ánh xạ trước khi đóng gói để đối chiếu bản sao phân phối với tệp nguồn chuẩn.
+
+~~~sh
+node tools/resource-layout.mjs --check
+~~~
 
 ## Kiểm chứng adapter trao đổi
 
@@ -36,7 +42,7 @@ sinh tự động trên cùng đồ thị. Xem [profile trao đổi](api/circuit
 Từ checkout Contracts, dùng Windows PowerShell 7, CPython 3.14.4 x64 và bộ công cụ Rust đã chốt. Cấp phát và xuất một `CIRNET_ARTIFACTS_SESSION` mới, sau đó chạy cùng phép đối chiếu với workflow Windows.
 
 ~~~powershell
-./tools/verification/test-native-parity.ps1
+./tools/test-native-parity.ps1
 ~~~
 
 Để chạy ngoại tuyến, cung cấp `-Wheelhouse <path>` trỏ đến kho wheel cục bộ chứa các gói bên thứ ba đã khóa. Trỏ `CARGO_HOME` đến bộ nhớ đệm chứa các crate Rust đã khóa và đặt `CARGO_NET_OFFLINE=true` trong môi trường build.
@@ -45,12 +51,28 @@ Từ checkout Contracts, dùng Windows PowerShell 7, CPython 3.14.4 x64 và bộ
 
 ## Kiểm tra công cụ cấp phát dành cho phát triển
 
-Workflow Windows cũng chạy kiểm thử công cụ cấp phát Node và cầu nối Python. Đặt `ALLOCATOR_TEST_SOURCE` thành checkout Contracts, `ALLOCATOR_TEST_SCRATCH` thành thư mục trong phiên thuộc sở hữu và `PYTHONPATH` thành đường dẫn tuyệt đối của `tools/artifact-paths` để chạy các kiểm tra sau tại máy cục bộ:
+Workflow Windows cũng chạy kiểm thử công cụ cấp phát Node và cầu nối Python. Đặt `ALLOCATOR_TEST_SOURCE` thành checkout Contracts, `ALLOCATOR_TEST_SCRATCH` thành thư mục trong phiên thuộc sở hữu và `PYTHONPATH` thành đường dẫn tuyệt đối của `packages/artifact-paths` để chạy các kiểm tra sau tại máy cục bộ:
 
 ~~~powershell
-node --test tools/artifact-paths/test/artifact-paths.test.mjs
-python -B -m unittest discover -s tools/artifact-paths/test -p test_python_bridge.py
+node --test packages/artifact-paths/test/artifact-paths.test.mjs
+python -B -m unittest discover -s packages/artifact-paths/test -p test_python_bridge.py
 ~~~
+
+## Kiểm chứng bố cục toàn kho
+
+Ứng viên cục bộ dựa trên `ea36339ffc6287a9619956a3a98698882d624d17`.
+Các kiểm tra chạy trên Windows x64 với Rust 1.99.1 và Node 26.12.1.
+
+| Trạng thái | Bằng chứng |
+| --- | --- |
+| PASS | `cargo build --offline --locked --release`, Clippy nghiêm ngặt, Rustdoc, 44 bài kiểm thử Rust mặc định và sáu bài kiểm tra sinh mã. Giữ đủ 50 tên bài kiểm thử của mốc gốc. |
+| PASS | `node tools/resource-layout.mjs --check` xác minh 41 ánh xạ. Gói native giữ 61 đường dẫn tài nguyên, gồm manifest runtime gốc. Descriptor Hardware RPC giống từng byte. |
+| PASS | Sinh lại 49 artifact. Chỉ fingerprint nguồn phụ thuộc đường dẫn thay đổi. SDK sinh từ crate đóng gói và OpenAPI lưu trong kho giống từng byte với gói npm đối chiếu. |
+| PASS | Adapter, consumer chiếu và lập kế hoạch nhập độc lập, cùng các kiểm tra trình duyệt chạy với checkout Format Core tại `96be1206534e337b2b05f7942aeb2474a3a56cf6`. |
+| BLOCKED | Cargo ngoại tuyến thiếu object Git Format chính xác và `indoc 2.0.8` cho binding PyO3 tùy chọn. |
+| NOT_RUN | Các nền tảng khác, bản bàn giao OpenAPI mới từ Remote và kiểm chứng hiệu năng toàn diện. |
+
+[Đường dẫn trong kho và tương thích](contract-reference.md)
 
 ## Bằng chứng tái cấu trúc
 
@@ -74,7 +96,7 @@ Xem đường dẫn tài nguyên giữ lại, phiên bản hỗ trợ và bảng
 
 ## Rà soát và dọn dẹp
 
-Lưu đầu ra thô trong phiên bên ngoài kho. Rà soát manifest và log kiểm thử, sau đó ghi bản tóm tắt đã duyệt cùng định danh artifact chính xác. Khi hoàn tất, xóa phiên thuộc sở hữu bằng `node tools/artifact-paths/artifact-paths.mjs --cleanup <session>`.
+Lưu đầu ra thô trong phiên bên ngoài kho. Rà soát manifest và log kiểm thử, sau đó ghi bản tóm tắt đã duyệt cùng định danh artifact chính xác. Khi hoàn tất, xóa phiên thuộc sở hữu bằng `node packages/artifact-paths/artifact-paths.mjs --cleanup <session>`.
 
 ## Lưu trữ phát triển cục bộ
 

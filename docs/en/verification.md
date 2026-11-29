@@ -4,11 +4,17 @@
 
 ## Allocate a session
 
-Set `CIRNET_ARTIFACTS_DIR` to an absolute directory outside all participating checkouts, worktrees and Git directories. The Node allocator creates an owned session there. Set `CIRNET_ARTIFACTS_CONTEXT` with the session owner and all participating roots for multi-repository verification. See the [allocator guide](../../tools/artifact-paths/README.md).
+Set `CIRNET_ARTIFACTS_DIR` to an absolute directory outside all participating checkouts, worktrees and Git directories. The Node allocator creates an owned session there. Set `CIRNET_ARTIFACTS_CONTEXT` with the session owner and all participating roots for multi-repository verification. See the [allocator guide](../../packages/artifact-paths/README.md).
 
 ## Run checks
 
-Run `cargo fmt --all --check`, `cargo test --locked` and the SDK regression suite from the [native build guide](native.md). The Windows workflow verifies the native package, the crate, the RPC descriptor and the generated npm package. From the checkout root, it packs the development allocator with `npm pack ./tools/artifact-paths --ignore-scripts --pack-destination <sdk-output>`. The system candidate additionally builds against the exact Remote export and records the Contracts source, manifest and crate digests.
+Run `cargo fmt --all --check`, `cargo test --locked` and the SDK regression suite from the [native build guide](native.md). The Windows workflow verifies the native package, the crate, the RPC descriptor and the generated npm package. From the checkout root, it packs the development allocator with `npm pack ./packages/artifact-paths --ignore-scripts --pack-destination <sdk-output>`. The system candidate additionally builds against the exact Remote export and records the Contracts source, manifest and crate digests.
+
+Use the resource alias checker before bundling. It verifies the distributed copies against the authoritative source files.
+
+~~~sh
+node tools/resource-layout.mjs --check
+~~~
 
 ## Qualify the exchange adapter
 
@@ -38,7 +44,7 @@ uses the generated structural validator and mutates the same graph. See
 From the Contracts checkout, use Windows PowerShell 7, CPython 3.14.4 x64 and the pinned Rust toolchain. Allocate and export a fresh `CIRNET_ARTIFACTS_SESSION`, then run the same parity check as the Windows workflow.
 
 ~~~powershell
-./tools/verification/test-native-parity.ps1
+./tools/test-native-parity.ps1
 ~~~
 
 For an offline run, supply a local `-Wheelhouse <path>` with the locked third-party wheels. Point `CARGO_HOME` to a cache populated with the locked Rust crates and set `CARGO_NET_OFFLINE=true` in the build environment.
@@ -47,12 +53,28 @@ The 146 cases cover validation profiles, numeric boundaries, NCAP decoding and e
 
 ## Check the development allocator
 
-The Windows workflow also runs the Node allocator and Python bridge tests. Set `ALLOCATOR_TEST_SOURCE` to the Contracts checkout, `ALLOCATOR_TEST_SCRATCH` to a directory in the owned session and `PYTHONPATH` to the absolute `tools/artifact-paths` directory to run these checks locally:
+The Windows workflow also runs the Node allocator and Python bridge tests. Set `ALLOCATOR_TEST_SOURCE` to the Contracts checkout, `ALLOCATOR_TEST_SCRATCH` to a directory in the owned session and `PYTHONPATH` to the absolute `packages/artifact-paths` directory to run these checks locally:
 
 ~~~powershell
-node --test tools/artifact-paths/test/artifact-paths.test.mjs
-python -B -m unittest discover -s tools/artifact-paths/test -p test_python_bridge.py
+node --test packages/artifact-paths/test/artifact-paths.test.mjs
+python -B -m unittest discover -s packages/artifact-paths/test -p test_python_bridge.py
 ~~~
+
+## Repository-wide layout verification
+
+The local candidate is based on `ea36339ffc6287a9619956a3a98698882d624d17`.
+Verification used Windows x64, Rust 1.99.1 and Node 26.12.1.
+
+| Status | Evidence |
+| --- | --- |
+| PASS | `cargo build --offline --locked --release`, strict Clippy, Rustdoc, 44 default Rust tests and six generator tests. All 50 pre-change test names remain discoverable. |
+| PASS | `node tools/resource-layout.mjs --check` verified 41 aliases. The native bundle kept 61 resource paths, including the original runtime manifest. The Hardware RPC descriptor was byte-identical. |
+| PASS | Repeated generation produced 49 artifacts. Only the path-sensitive source fingerprint changed. The SDK built from the packaged crate and checked-in OpenAPI matched the baseline npm archive byte for byte. |
+| PASS | The adapter, standalone projection and import consumer, and browser mutation checks passed with the local Format Core checkout at `96be1206534e337b2b05f7942aeb2474a3a56cf6`. |
+| BLOCKED | Offline Cargo lacked the exact Format Git object and `indoc 2.0.8` for the optional PyO3 binding. |
+| NOT_RUN | Additional platforms, a fresh Remote OpenAPI handoff and comprehensive performance qualification. |
+
+[Repository paths and compatibility](contract-reference.md)
 
 ## Structural consolidation evidence
 
@@ -76,7 +98,7 @@ the [contract reference](contract-reference.md).
 
 ## Inspect and clean up
 
-Keep raw output in the external session. Inspect the manifest and test logs and record approved summaries with the exact artifact identity. When finished, remove the owned session using `node tools/artifact-paths/artifact-paths.mjs --cleanup <session>`.
+Keep raw output in the external session. Inspect the manifest and test logs and record approved summaries with the exact artifact identity. When finished, remove the owned session using `node packages/artifact-paths/artifact-paths.mjs --cleanup <session>`.
 
 ## Local development storage
 

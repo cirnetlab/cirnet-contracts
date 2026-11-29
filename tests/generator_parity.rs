@@ -51,9 +51,18 @@ fn copy_sdk_sources(run: &Path) -> PathBuf {
     copy_sources(&repo.join("contracts"), &source.join("contracts"));
     copy_sources(&repo.join("device-library"), &source.join("device-library"));
     copy_sources(&repo.join("tools/codegen"), &source.join("tools/codegen"));
+    fs::copy(
+        repo.join("tools/resource-aliases.json"),
+        source.join("tools/resource-aliases.json"),
+    )
+    .unwrap();
     copy_sources(
         &repo.join("tests/fixtures/design"),
         &source.join("tests/fixtures/design"),
+    );
+    copy_sources(
+        &repo.join("tests/fixtures/capture"),
+        &source.join("tests/fixtures/capture"),
     );
     source
 }
@@ -144,6 +153,12 @@ fn legacy_source_layout_projects_identical_browser_assets() {
     for directory in ["contracts", "device-library"] {
         copy_sources(&current.join(directory), &legacy.join(directory));
     }
+    fs::create_dir(legacy.join("tools")).unwrap();
+    fs::copy(
+        current.join("tools/resource-aliases.json"),
+        legacy.join("tools/resource-aliases.json"),
+    )
+    .unwrap();
     copy_sources(
         &current.join("tools/codegen"),
         &legacy.join("contracts/codegen"),
@@ -196,7 +211,7 @@ fn assert_generation_rejected(source: &Path, run: &Path, node_tools: &Path, expe
 fn rejects_malformed_canonical_catalog_before_publication() {
     let (node_tools, run) = sdk_inputs();
     let source = copy_sdk_sources(run.path());
-    let file = source.join("device-library/parts/physical-parts.json");
+    let file = source.join("contracts/catalog/parts/physical-parts.json");
     let original = json(&file);
     for (pointer, value, expected) in [
         ("/parts/0/package/bodyMm/x", json!(0), "body dimensions"),
@@ -227,7 +242,7 @@ fn rejects_malformed_canonical_catalog_before_publication() {
     );
     fs::write(&file, serde_json::to_vec(&original).unwrap()).unwrap();
 
-    let file = source.join("contracts/design-models/flexible-mechanics.json");
+    let file = source.join("contracts/catalog/mechanics/flexible-mechanics.json");
     let mut mechanics = json(&file);
     let profiles = mechanics["profiles"].as_array_mut().unwrap();
     profiles.push(profiles[0].clone());
@@ -273,7 +288,7 @@ fn rejects_invalid_manifest_and_unmanifested_schema() {
 fn rejects_canonical_directory_linked_outside_source() {
     let (node_tools, run) = sdk_inputs();
     let source = copy_sdk_sources(run.path());
-    let directory = source.join("device-library");
+    let directory = source.join("contracts/catalog");
     let external = run.path().join("outside-library");
     fs::rename(&directory, &external).unwrap();
     #[cfg(windows)]
@@ -284,7 +299,7 @@ fn rejects_canonical_directory_linked_outside_source() {
                 "/c",
                 "mklink",
                 "/J",
-                "source\\device-library",
+                "source\\contracts\\catalog",
                 "outside-library",
             ])
             .output()
@@ -322,7 +337,7 @@ fn sdk_pack_cannot_reuse_stale_staging() {
         .env(
             "CIRNET_ARTIFACT_PATHS_MODULE",
             url::Url::from_file_path(
-                repo.join("tools/artifact-paths/cirnet_artifact_paths/artifact-paths.mjs"),
+                repo.join("packages/artifact-paths/cirnet_artifact_paths/artifact-paths.mjs"),
             )
             .unwrap()
             .as_str(),
