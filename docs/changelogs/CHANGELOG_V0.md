@@ -21,6 +21,14 @@
 - Centralize fixed-lead and sealed-package parity sources under tests and preserve their SDK fixture paths.
 - Standardize English major-version changelog navigation.
 
+### Fixed
+
+- Align the projection and standalone consumer locks with the published
+  Format Core revision that provides checked engineering decoding.
+- Require committed consumer locks and complete artifact expectations for
+  Foundation activation. Check the projection adapter's declared MSRV and
+  retain Hardware RPC descriptor bytes on all qualification platforms.
+
 ## v0.3.0-dev.1 — Development
 
 Git tags and GitHub Releases provide no publication date for this development version.

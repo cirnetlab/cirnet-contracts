@@ -31,7 +31,7 @@ jobs:
           $s = Get-Content -Raw control/tests/foundation_consumer/selection.json | ConvertFrom-Json -AsHashtable
           foreach ($name in @('cirnet-format-project', 'cirnet-project-manager', 'cirnet-contracts')) {
             $rev = $s.repositories[$name].revision
-            if ($rev -cnotmatch '^[a-f0-9]{40}$') { throw "Invalid revision for $name" }
+            if ($rev -cnotmatch '^[a-f0-9]{40}$') { throw "Supply the approved closure commit for $name before qualification" }
             "$name=$rev" >> $env:GITHUB_OUTPUT
           }
           if ($s.node -cnotmatch '^\d+\.\d+\.\d+$') { throw 'Expected an exact Node version' }

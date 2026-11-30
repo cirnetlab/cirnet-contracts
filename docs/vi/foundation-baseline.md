@@ -3,11 +3,12 @@
 [English](../en/foundation-baseline.md) · [Kiểm chứng](verification.md)
 
 [Cấu hình máy đọc](../../tests/foundation_consumer/selection.json) xác định
-commit, cây Git, phiên bản, toolchain và SHA-256 lockfile của ba kho.
-`1.0.0-candidate.1` chọn bộ tham chiếu bất biến trước đợt cải tiến. Các
-worktree sau cải tiến là ứng viên cục bộ cho đến khi commit và pin Format Core
-tương ứng được phê duyệt. Phiên bản Foundation độc lập với các phiên bản gói
-và schema.
+ghi phiên bản kho, toolchain, digest lockfile và định danh Git cần cho kiểm
+chứng. `1.0.0-candidate.2` đang chờ duyệt commit đợt hoàn tất. Trường revision
+và cây Git để trống khiến workflow dừng trước khi checkout nguồn. API đã công
+bố tại `ac2281a` cung cấp bộ phụ thuộc nhất quán cho kiểm thử cục bộ. Bộ cuối
+sẽ dùng commit Format Core đã duyệt chứa bản sửa đợt hoàn tất. Phiên bản
+Foundation độc lập với phiên bản gói và schema.
 
 ## Ma trận tương thích
 
@@ -36,7 +37,7 @@ là các phạm vi riêng.
 ## Chạy kiểm chứng
 
 Workflow **Unified Foundation integration** chạy trên Windows x64, Linux x64
-và macOS. Linux kiểm tra MSRV và chạy smoke WASM của Format Core và Project
+và macOS. Linux kiểm tra MSRV của từng thành phần, kể cả adapter, và chạy smoke WASM của Format Core và Project
 Manager trong Node. Hồ sơ package-only WASM của Format Core được kiểm tra biên
 dịch. Windows giữ gói native và chạy đối chiếu lịch sử. Linux và macOS kiểm tra
 CLI, descriptor và crate native. Contracts Core và adapter chạy theo cấu hình
@@ -46,19 +47,21 @@ Workflow xác minh commit, cây Git, lockfile, revision Format Core mà Cargo ph
 giải, lockfile SDK và dấu vân tay schema. Artifact lưu cấu hình, môi trường Cargo
 và npm, thông tin trình biên dịch, byte đầu ra cùng kiểm kê SHA-256. Gói SDK từ
 hai lượt sinh phải trùng byte. Hồ sơ đủ điều kiện cần digest đầu ra cho từng nền
-tảng.
+tảng, gồm bản phân phối native, crate Rust, descriptor Hardware RPC, SDK,
+đồ thị trao đổi và module WASM khi áp dụng.
 
 Khi có commit đã duyệt, cập nhật pin Format Core và lockfile rồi chọn đúng các
 commit Manager và Contracts dùng pin đó. Checkout điều khiển workflow có thể
-chọn commit Contracts trước nó. Tắt chế độ thêm lockfile lịch sử khi chọn bộ đã
-cải tiến. Lần chạy cục bộ dùng bản sao và phụ thuộc đường dẫn riêng, được ghi
-nhận riêng với lần chạy theo commit.
+chọn commit Contracts trước nó. Commit Contracts được chọn và checkout điều
+khiển phải có cùng lockfile consumer. Ghi riêng kiểm chứng cục bộ dùng phụ
+thuộc đường dẫn và kiểm chứng theo đúng commit.
 
 Ví dụ `workloads` trong consumer đo fixture kỹ thuật nhỏ, vừa và lớn. Chạy
 `cargo run --locked --release --example workloads` từ thư mục consumer.
 Thêm `-- --validate` để đo kiểm chứng kỹ thuật toàn bộ, kiểm chứng có dữ
 kiện tái sử dụng và tập phụ thuộc. Dùng cùng ví dụ, feature và trình biên
-dịch cho cả hai bộ nguồn.
+dịch giữa các bộ nguồn. Dùng `-- --serialize` để đo riêng kiểm chứng đồ thị
+và mã hóa JSON.
 
 SHA commit nhận diện revision và lịch sử Git. SHA cây Git nhận diện cây nguồn.
 SHA-256 kiểm kê nguồn tính trên danh sách đường dẫn và băm file đã mô tả.
@@ -66,4 +69,4 @@ SHA-256 revision nội dung tính trên byte tài nguyên gốc. SHA-256 artifac
 trên byte đầu ra. Lưu các giá trị cùng bộ kiểm chứng, nguồn và cấu hình build.
 
 <!-- source: docs/en/foundation-baseline.md -->
-<!-- source-sha256: 0043de5179eedcc76e9163dfe6a3e8e8342b67500290d9d78c2d358d7abad38d -->
+<!-- source-sha256: 2f593da8d5c620f9799e8f19822089067934540d58518def7bea4ede8d634d40 -->

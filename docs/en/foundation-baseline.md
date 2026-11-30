@@ -3,12 +3,13 @@
 [Tiếng Việt](../vi/foundation-baseline.md) · [Verification](verification.md)
 
 The [machine-readable selection](../../tests/foundation_consumer/selection.json)
-identifies the three repository commits, Git trees, releases, toolchains and
-Cargo and npm lockfile digests. `1.0.0-candidate.1` selects the immutable
-pre-hardening reference. The hardening worktrees are a separate local candidate
-until their commits and the corresponding Format Core dependency pins are
-approved. The Foundation version is independent of all selected package and
-schema versions.
+identifies repository versions, toolchains, lockfile digests and the exact Git
+identities required for qualification. `1.0.0-candidate.2` is pending approval
+of the closure source commits. Empty revision and tree fields block the
+workflow before source checkout. The published hardening API at `ac2281a`
+provides a coherent dependency selection for local testing. The final
+selection will use the approved Format Core commit containing the closure
+changes. The Foundation version remains independent of package and schema versions.
 
 ## Compatibility matrix
 
@@ -40,7 +41,7 @@ authorization, actual physical topology and electrical safety are separate.
 ## Reproduce qualification
 
 Run **Unified Foundation integration** in Contracts to test the selection on
-Windows x64, Linux x64 and macOS. The Linux lane runs declared MSRV builds and
+Windows x64, Linux x64 and macOS. The Linux lane checks each declared MSRV, including the adapter, and
 executes the portable Format Core and Project Manager smoke test in Node's WASM
 runtime. Format Core's package-only WASM build is compilation coverage.
 The Windows lane retains the native bundle and executes the frozen parity gate.
@@ -53,22 +54,23 @@ selected configuration, resolved Cargo and npm environments, compiler identity,
 artifact bytes and SHA-256 inventory. The native Windows receipt independently
 verifies the packaged binary, crate and resource bytes. Repeated SDK generation
 must produce identical package bytes. A qualified selection requires expected
-artifact identities for each platform.
+artifact identities for each platform, including the native distribution, Rust
+crate, Hardware RPC descriptor, SDK, exchange graph and applicable WASM module.
 
 Use a reviewed selection update when approved commits are available. Update Format
 Core pins and lockfiles to the approved Format commit, then select the immutable
 Manager and Contracts commits that use those pins. The workflow control checkout
 can select an earlier Contracts commit, avoiding a self-referential commit field.
-Disable historical lock bootstrapping for the hardened selection. The historical
-mode copies the locked consumer resolution only when that file predates the
-selected Contracts commit. Qualification of the local worktrees uses an isolated
-path overlay and must be recorded separately.
+The selected Contracts commit must contain the consumer lock. The control
+checkout must contain the same lock. Record local path-overlay verification
+separately from exact-revision qualification.
 
 The standalone consumer example `workloads` measures the small, medium and
 large authored fixtures. From its directory run
 `cargo run --locked --release --example workloads`. Add `-- --validate` for
 full and warm engineering validation and resource-closure timings. Compare
-the same example, feature set and compiler against both source selections.
+the same example, feature set and compiler across source selections. Use
+`-- --serialize` to measure graph validation and raw JSON encoding separately.
 
 A Git commit SHA identifies a revision and history. A Git tree SHA identifies
 the Git source tree. A source inventory SHA-256 hashes the stated inventory of

@@ -1,5 +1,5 @@
 {
-  "baseline": "1.0.0-candidate.1",
+  "baseline": "1.0.0-candidate.2",
   "state": "candidate",
   "rust": "1.99.1",
   "node": "26.12.1",
@@ -16,8 +16,8 @@
   "repositories": {
     "cirnet-format-project": {
       "release": "0.2.0",
-      "revision": "96be1206534e337b2b05f7942aeb2474a3a56cf6",
-      "gitTree": "433640c0117f09c929f93e70c9494dbbab857079",
+      "revision": null,
+      "gitTree": null,
       "msrv": "1.89.0",
       "locks": {
         "Cargo.lock": "17c0fcf39ed29fed40708f7b29e9d623ff4363ec02cd6fb9ea87590cc958bf3d"
@@ -25,27 +25,31 @@
     },
     "cirnet-project-manager": {
       "release": "0.1.0",
-      "revision": "3c1bdc29780d748dfd64ec819a203679fc27c0f7",
-      "gitTree": "c67cc0a1bcdf3004146f60fd15e1f3721a511495",
+      "revision": null,
+      "gitTree": null,
       "msrv": "1.89.0",
       "locks": {
-        "Cargo.lock": "d317cc5f4cb07a48a4a22d4548ce381f69e0452287d18b05023449e9077a25f7"
+        "Cargo.lock": "a28d318f5cfbf4d11f76909d75a3ed82824257188ae75f9b38167c6281beb755"
       }
     },
     "cirnet-contracts": {
       "release": "0.3.0-dev.1",
-      "revision": "58922341125177195619b0141563e0681d0ac805",
-      "gitTree": "622481214203edadfba6ef597a11a3f0fb3cde70",
+      "revision": null,
+      "gitTree": null,
       "msrv": "1.90.0",
       "locks": {
         "Cargo.lock": "caedf669e27304c8d3223da721bea5c099833fcae6a800bfdc58da7b738e4783",
-        "packages/format-projection/Cargo.lock": "6e78b4f80d4b98cf9602e615d2858125ba8465b5c9ee7e47253d37de7bf2d47b",
+        "packages/format-projection/Cargo.lock": "ae58b5ed3c65001d97c6e588165806264a783844358a420c15993fdc8a2be7c8",
         "packages/public-sdk/package-lock.json": "c58c5340c4c778f91c6105585cadd63324b5d03e476c6716031f00cc593798aa"
       }
     }
   },
-  "consumerLockSha256": "7f76ed8d818105a2428361f1c82367611b8939fada3444ae73b2c867c755c096",
-  "bootstrapHistoricalConsumerLock": true,
+  "consumerLockSha256": "9f14809e77e41c1347876fb4122e2c27b2dae01388c6f557d8a98b23a52edfa3",
+  "bootstrapHistoricalConsumerLock": false,
   "contractsFingerprintsSha256": "538ae325a23b5901cfd948af73bf1678dde65b5b9455a14cdf8a3e1f27d44f79",
-  "expectedArtifactSha256": {}
+  "expectedArtifactSha256": {},
+  "adapter": {
+    "release": "0.3.0-dev.1",
+    "msrv": "1.90.0"
+  }
 }

@@ -128,7 +128,7 @@ fn scale(session: &mut ProjectSession, circuits: usize) {
         .unwrap();
 }
 
-fn workload(circuits: usize, focused: bool) {
+fn workload(circuits: usize, mode: Option<&str>) {
     let scratch = tempfile::tempdir().unwrap();
     let live = scratch.path().join("working");
     fs::create_dir(&live).unwrap();
@@ -164,6 +164,18 @@ fn workload(circuits: usize, focused: bool) {
     let selected = context();
     let graph = forward(&selected);
     let bytes = graph.to_bytes().unwrap();
+    if mode == Some("--serialize") {
+        assert_eq!(serde_json::to_vec(&graph).unwrap(), bytes);
+        println!(
+            "workload,circuits={circuits},exchange_bytes={},exchange_sha256={}",
+            bytes.len(),
+            Digest::of(&bytes).as_str(),
+        );
+        timed("serialize", |_| graph.to_bytes().unwrap());
+        timed("validate_graph", |_| graph.validate().unwrap());
+        timed("encode_json", |_| serde_json::to_vec(&graph).unwrap());
+        return;
+    }
     let (entry, authored) = selected
         .engineering_documents()
         .find(|(entry, _)| entry.id == "schematic")
@@ -189,7 +201,7 @@ fn workload(circuits: usize, focused: bool) {
         Digest::of(&bytes).as_str(),
     );
     assert_eq!(plan(&bytes), authored.bytes);
-    if focused {
+    if mode == Some("--validate") {
         let project = Project::open(&path, *session.limits()).unwrap();
         timed("engineering_full", |_| {
             project.validate_engineering_full().unwrap()
@@ -228,6 +240,9 @@ fn workload(circuits: usize, focused: bool) {
     timed("end_to_end", |_| {
         plan(&forward(&context()).to_bytes().unwrap())
     });
+    if mode == Some("--pipeline") {
+        return;
+    }
     timed("export", |sample| {
         session
             .export_package(
@@ -255,11 +270,18 @@ fn workload(circuits: usize, focused: bool) {
 }
 
 fn main() {
-    let focused = std::env::args().nth(1).as_deref() == Some("--validate");
+    let mode = std::env::args().nth(1);
+    assert!(
+        matches!(
+            mode.as_deref(),
+            None | Some("--validate" | "--serialize" | "--pipeline")
+        ),
+        "expected --validate, --serialize or --pipeline"
+    );
     let contracts = Path::new(env!("CARGO_MANIFEST_DIR")).join("../..");
     let legacy = br#"{"schema_version":"1.0","circuit_id":"historical","modules":[{"id":"up","type":"SYSTEM"},{"id":"down","type":"SYSTEM"}],"connections":[{"source":"up.io","destination":"down.passive"}]}"#;
     println!("stage,median_ms,p95_ms,operations_per_second");
-    if !focused {
+    if mode.is_none() {
         timed("cold_schema_and_legacy", |_| {
             migrate_legacy(&Registry::load(&contracts).unwrap(), legacy).unwrap()
         });
@@ -273,6 +295,6 @@ fn main() {
         });
     }
     for circuits in [1, 100, 1_000] {
-        workload(circuits, focused);
+        workload(circuits, mode.as_deref());
     }
 }

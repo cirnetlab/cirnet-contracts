@@ -23,7 +23,7 @@ node tools/resource-layout.mjs --check
 
 Build crate Contracts mặc định từ thư mục gốc. Dùng manifest adapter riêng
 khi kiểm tra ánh xạ Format Core. Adapter nội bộ chọn Format Core 0.2.0 ở
-`96be1206534e337b2b05f7942aeb2474a3a56cf6` với feature mặc định tắt.
+`ac2281a1af411ecb9a8478ba0bcc72f77da72399` với feature mặc định tắt.
 Lockfile của adapter ghi revision đã chọn. Khi cache Git không có object
 chính xác, dùng bản sao tạm của mã nguồn và chọn checkout Format cục bộ
 đã xác minh ở cả adapter và Project Manager.
@@ -106,4 +106,4 @@ Lưu đầu ra thô trong phiên bên ngoài kho. Rà soát manifest và log ki�
 Đặt `CIRNET_LOCAL_STORAGE_ROOT` thành thư mục cục bộ hiện hữu ngoài repo để cấp phát theo định danh GitHub chính tắc. Thứ tự chọn thư mục cha là giá trị chỉ định, `CIRNET_ARTIFACTS_DIR`, namespace của repo, rồi thư mục tạm hệ điều hành. Thư mục gốc cấu hình vẫn được kiểm tra khi ghi đè. Phiên thừa kế phải thuộc thư mục cha đã chọn. Worktree dùng chung namespace và có quyền sở hữu phiên riêng.
 
 <!-- source: docs/en/verification.md -->
-<!-- source-sha256: b4168761f7e47a004ed263f5d7d6157c7921ac6a7a4b14b2fa15e4c7eee3e80e -->
+<!-- source-sha256: 4d5b0a6f936f7447f82253493a16dc4d915e3819c27a754046f48cf67dc5603e -->
