@@ -4373,6 +4373,126 @@
         "contracts/browser/generated/validators.js"
       ],
       "compatibility_policy": "Additive exchange profile; preserve frozen API and execution contracts."
+    },
+    {
+      "id": "VirtualCircuitCreate",
+      "kind": "schema",
+      "path": "contracts/api/virtual-digital.schema.json",
+      "uri": "https://cirnet.local/contracts/public/virtual-digital/3.0/schema.json",
+      "pointer": "/$defs/VirtualCircuitCreate",
+      "version": "3.0",
+      "visibility": "public",
+      "producer": "Virtual Digital application profile",
+      "consumers": [
+        "api",
+        "web"
+      ],
+      "validator_profile": "structural",
+      "generated_artifacts": [
+        "contracts/browser/generated/dto.ts",
+        "contracts/browser/generated/validators.js"
+      ],
+      "compatibility_policy": "Additive Virtual Digital v3 profile with explicit persisted graph revisions. Retain existing HTTP profiles."
+    },
+    {
+      "id": "VirtualCircuitSave",
+      "kind": "schema",
+      "path": "contracts/api/virtual-digital.schema.json",
+      "uri": "https://cirnet.local/contracts/public/virtual-digital/3.0/schema.json",
+      "pointer": "/$defs/VirtualCircuitSave",
+      "version": "3.0",
+      "visibility": "public",
+      "producer": "Virtual Digital application profile",
+      "consumers": [
+        "api",
+        "web"
+      ],
+      "validator_profile": "structural",
+      "generated_artifacts": [
+        "contracts/browser/generated/dto.ts",
+        "contracts/browser/generated/validators.js"
+      ],
+      "compatibility_policy": "Additive Virtual Digital v3 profile with explicit persisted graph revisions. Retain existing HTTP profiles."
+    },
+    {
+      "id": "VirtualCircuitSummary",
+      "kind": "schema",
+      "path": "contracts/api/virtual-digital.schema.json",
+      "uri": "https://cirnet.local/contracts/public/virtual-digital/3.0/schema.json",
+      "pointer": "/$defs/VirtualCircuitSummary",
+      "version": "3.0",
+      "visibility": "public",
+      "producer": "Virtual Digital application profile",
+      "consumers": [
+        "api",
+        "web"
+      ],
+      "validator_profile": "structural",
+      "generated_artifacts": [
+        "contracts/browser/generated/dto.ts",
+        "contracts/browser/generated/validators.js"
+      ],
+      "compatibility_policy": "Additive Virtual Digital v3 profile with explicit persisted graph revisions. Retain existing HTTP profiles."
+    },
+    {
+      "id": "VirtualCircuitDocument",
+      "kind": "schema",
+      "path": "contracts/api/virtual-digital.schema.json",
+      "uri": "https://cirnet.local/contracts/public/virtual-digital/3.0/schema.json",
+      "pointer": "/$defs/VirtualCircuitDocument",
+      "version": "3.0",
+      "visibility": "public",
+      "producer": "Virtual Digital application profile",
+      "consumers": [
+        "api",
+        "web"
+      ],
+      "validator_profile": "structural",
+      "generated_artifacts": [
+        "contracts/browser/generated/dto.ts",
+        "contracts/browser/generated/validators.js"
+      ],
+      "compatibility_policy": "Additive Virtual Digital v3 profile with explicit persisted graph revisions. Retain existing HTTP profiles."
+    },
+    {
+      "id": "VirtualCircuitPage",
+      "kind": "schema",
+      "path": "contracts/api/virtual-digital.schema.json",
+      "uri": "https://cirnet.local/contracts/public/virtual-digital/3.0/schema.json",
+      "pointer": "/$defs/VirtualCircuitPage",
+      "version": "3.0",
+      "visibility": "public",
+      "producer": "Virtual Digital application profile",
+      "consumers": [
+        "api",
+        "web"
+      ],
+      "validator_profile": "structural",
+      "generated_artifacts": [
+        "contracts/browser/generated/dto.ts",
+        "contracts/browser/generated/validators.js"
+      ],
+      "compatibility_policy": "Additive Virtual Digital v3 profile with explicit persisted graph revisions. Retain existing HTTP profiles."
+    },
+    {
+      "id": "VirtualExperimentCreate",
+      "kind": "schema",
+      "path": "contracts/api/virtual-digital.schema.json",
+      "uri": "https://cirnet.local/contracts/public/virtual-digital/3.0/schema.json",
+      "pointer": "/$defs/VirtualExperimentCreate",
+      "version": "3.0",
+      "visibility": "public",
+      "producer": "Virtual Digital application profile",
+      "consumers": [
+        "api",
+        "web"
+      ],
+      "validator_profile": "structural",
+      "generated_artifacts": [
+        "contracts/browser/generated/dto.ts",
+        "contracts/browser/generated/validators.js"
+      ],
+      "compatibility_policy": "Additive Virtual Digital v3 profile with explicit persisted graph revisions. Retain existing HTTP profiles."
     }
   ]
 }

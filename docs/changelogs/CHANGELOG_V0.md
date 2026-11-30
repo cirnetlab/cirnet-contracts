@@ -6,6 +6,8 @@
 
 ### Added
 
+- Define the additive Virtual Digital HTTP profile for CircuitGraph 1.3 validation, revisioned circuit documents and experiment creation.
+
 - Define CircuitGraph 1.3 exchange, graph-level validation and generated SDK types.
 - Migrate CircuitGraph 1.0–1.2 explicitly and retain precise source data and diagnostics.
 - Add optional Format Core projection and a validated schematic import plan.

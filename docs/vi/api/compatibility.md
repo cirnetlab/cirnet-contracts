@@ -22,6 +22,12 @@ Dùng [SemVer](https://semver.org/) cho crate và SDK npm, cùng quy tắc phiê
 
 Khi chuyển đổi, máy khách dùng binding thao tác của profile đã chọn. Nếu chưa rõ kết quả lệnh ghi, đối chiếu trạng thái qua thao tác đọc đã công bố trước khi chủ động gửi lại.
 
+## Ứng viên API Virtual Digital
+
+Profile bổ sung Virtual Digital khai báo sáu thao tác `/api/v3` để xác thực CircuitGraph 1.3, quản lý bản ghi mạch và tạo thí nghiệm. DTO tài liệu dùng profile `3.0`. Thao tác tạo thí nghiệm chọn tài liệu Remote thuộc quyền sở hữu và revision bất biến của tài liệu đó. Đồ thị mang theo nguồn gốc bản chiếu native. Run, Stop, kết quả, truyền capture và Hardware RPC dùng các hợp đồng hiện hành.
+
+Profile mở rộng bản bàn giao bên cạnh Foundation `1.0.0-candidate.2`. Chọn fragment OpenAPI đã xác minh với bản build Remote tương thích rồi sinh SDK từ đúng bản xuất của máy chủ. [Schema của profile](../../../contracts/api/virtual-digital.schema.json) · [Fragment OpenAPI](../../../contracts/api/virtual-digital.openapi.json)
+
 [Mốc mã nguồn](../../../contracts/compatibility/2026-10-16/baseline.json) giữ byte mã nguồn schema và protobuf trước W1 cùng nguồn gốc Git đã ghi. [Mốc định dạng truyền công khai](../../../contracts/compatibility/2026-10-16/public-wire-baseline.json) ghi cấu trúc thao tác và schema công khai sau W7 cùng các mốc bố cục NCAP. Cả hai là mốc được hỗ trợ nhưng chưa phát hành. Chúng không xác nhận ABI đã phát hành hoặc thao tác phần cứng. Bản chụp công khai ghi lại không gian làm việc đã rà soát, không tạo commit hay tag giả cho giai đoạn đó.
 
 ## Phạm vi đối chiếu

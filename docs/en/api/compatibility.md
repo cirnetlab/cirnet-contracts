@@ -22,6 +22,12 @@ Use [SemVer](https://semver.org/) for the crate and npm SDK. During 0.x, each su
 
 During migration, clients use the selected profile's operation binding. An unknown result of a write calls for explicit reconciliation through the documented read operation before any intentional resubmission.
 
+## Virtual Digital API candidate
+
+The additive Virtual Digital profile declares six `/api/v3` operations for CircuitGraph 1.3 validation, circuit records and experiment creation. Its document DTOs identify profile `3.0`. Experiment creation selects an owner-scoped Remote document and its immutable revision. Native projection provenance travels in the graph. Run, Stop, results, capture transport and Hardware RPC use their existing contracts.
+
+The profile extends the handoff beside Foundation `1.0.0-candidate.2`. Select its verified OpenAPI fragment with a compatible Remote build and generate the SDK from that server's exact export. [Profile schemas](../../../contracts/api/virtual-digital.schema.json) · [OpenAPI fragment](../../../contracts/api/virtual-digital.openapi.json)
+
 The [source baseline](../../../contracts/compatibility/2026-10-16/baseline.json) preserves pre-W1 schema and protobuf source bytes and their recorded Git provenance. The [public wire baseline](../../../contracts/compatibility/2026-10-16/public-wire-baseline.json) records post-W7 public operation and schema shapes and NCAP layout anchors. Both are supported unpublished baselines. They do not establish a released ABI or hardware operation. The public snapshot records the reviewed workspace without inventing a commit or tag for the phase.
 
 ## Comparison scope
