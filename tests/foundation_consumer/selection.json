@@ -16,8 +16,8 @@
   "repositories": {
     "cirnet-format-project": {
       "release": "0.2.0",
-      "revision": null,
-      "gitTree": null,
+      "revision": "9da9a3fdf37ba757b34146d81cc7c1666ec8bf87",
+      "gitTree": "e5a7ec505d0d5ffa71f02f998e10d308814c3b0e",
       "msrv": "1.89.0",
       "locks": {
         "Cargo.lock": "17c0fcf39ed29fed40708f7b29e9d623ff4363ec02cd6fb9ea87590cc958bf3d"
@@ -29,7 +29,7 @@
       "gitTree": null,
       "msrv": "1.89.0",
       "locks": {
-        "Cargo.lock": "a28d318f5cfbf4d11f76909d75a3ed82824257188ae75f9b38167c6281beb755"
+        "Cargo.lock": "9651ce9b996e71ae7e73662cf6918e1aef7001f37266d26dcada35616db94058"
       }
     },
     "cirnet-contracts": {
@@ -39,12 +39,12 @@
       "msrv": "1.90.0",
       "locks": {
         "Cargo.lock": "caedf669e27304c8d3223da721bea5c099833fcae6a800bfdc58da7b738e4783",
-        "packages/format-projection/Cargo.lock": "ae58b5ed3c65001d97c6e588165806264a783844358a420c15993fdc8a2be7c8",
+        "packages/format-projection/Cargo.lock": "72f12d1978c03533a4e241817dda03f7bd8a0764cb01267bbfcdb1a4d3d16715",
         "packages/public-sdk/package-lock.json": "c58c5340c4c778f91c6105585cadd63324b5d03e476c6716031f00cc593798aa"
       }
     }
   },
-  "consumerLockSha256": "9f14809e77e41c1347876fb4122e2c27b2dae01388c6f557d8a98b23a52edfa3",
+  "consumerLockSha256": "9ee90a9a213e3f1a056c917541e0d85033b6865e5be020708d3db692d11f139c",
   "bootstrapHistoricalConsumerLock": false,
   "contractsFingerprintsSha256": "538ae325a23b5901cfd948af73bf1678dde65b5b9455a14cdf8a3e1f27d44f79",
   "expectedArtifactSha256": {},

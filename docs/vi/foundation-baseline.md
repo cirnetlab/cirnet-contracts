@@ -2,13 +2,12 @@
 
 [English](../en/foundation-baseline.md) · [Kiểm chứng](verification.md)
 
-[Cấu hình máy đọc](../../tests/foundation_consumer/selection.json) xác định
-ghi phiên bản kho, toolchain, digest lockfile và định danh Git cần cho kiểm
-chứng. `1.0.0-candidate.2` đang chờ duyệt commit đợt hoàn tất. Trường revision
-và cây Git để trống khiến workflow dừng trước khi checkout nguồn. API đã công
-bố tại `ac2281a` cung cấp bộ phụ thuộc nhất quán cho kiểm thử cục bộ. Bộ cuối
-sẽ dùng commit Format Core đã duyệt chứa bản sửa đợt hoàn tất. Phiên bản
-Foundation độc lập với phiên bản gói và schema.
+[Cấu hình máy đọc](../../tests/foundation_consumer/selection.json) ghi định
+danh nguồn và cấu hình kiểm chứng của `1.0.0-candidate.2`. Format Core được cố
+định tại `9da9a3fdf37ba757b34146d81cc7c1666ec8bf87`. Commit này chứa bản tái
+sử dụng dữ kiện sơ đồ đã được kiểm chứng trong Phase 1 Closure. Các trường
+revision và cây Git còn lại lấy từ commit Manager và Contracts đã duyệt chứa
+pin cuối. Workflow yêu cầu đủ các định danh này trước khi checkout nguồn.
 
 ## Ma trận tương thích
 
@@ -34,6 +33,36 @@ cần migrate, dùng hồ sơ tương thích phù hợp và giữ nguyên byte n
 Kiểm chứng hợp đồng, quyền thực thi, cấu trúc vật lý thực tế và an toàn điện
 là các phạm vi riêng.
 
+## Chọn phụ thuộc và bảo trì đường cơ sở
+
+HEAD của mỗi kho theo dõi quá trình phát triển độc lập. Pin Git chọn một
+commit phụ thuộc bất biến và lockfile ghi cách phân giải có thể tái lập.
+Đường cơ sở Foundation ghi bộ revision nguồn, hợp đồng, phụ thuộc và artifact
+đã kiểm chứng. Phiên bản kho, gói, schema, giao thức, SDK và Foundation độc lập.
+
+| Thay đổi | Quyết định về phụ thuộc |
+| --- | --- |
+| Tài liệu, README hoặc changelog | Giữ revision đã chọn. |
+| HEAD của kho tiến lên | Giữ revision đã chọn. |
+| Thay đổi nội bộ mà bộ tiêu thụ không cần | Giữ revision đã chọn. |
+| API hoặc khả năng bộ tiêu thụ cần | Rà soát rồi cập nhật tường minh pin bị ảnh hưởng. |
+| Bản sửa tính đúng đắn hoặc bảo mật có liên quan | Rà soát rồi cập nhật tường minh pin bị ảnh hưởng. |
+| Đường cơ sở Foundation mới | Chủ động chọn và kiểm chứng các revision bất biến. |
+
+Dùng pin commit đầy đủ. Workflow tích hợp đối chiếu kết quả phân giải đã
+khóa và định danh nguồn với cấu hình đã chọn. Commit điều khiển đã duyệt có
+thể ghi bằng chứng kiểm chứng trong khi giữ nguyên các commit nguồn.
+
+Khi nâng cấp, ghi lý do, chọn revision ứng viên bất biến, cập nhật pin và
+lockfile liên quan, kiểm chứng tương thích và tích hợp, xác minh artifact rồi
+kích hoạt đường cơ sở. Dùng lần chạy hosted thành công đầu tiên để rà soát
+digest của từng nền tảng. Ghi chúng vào cấu hình và kiểm chứng qua một lần
+chạy riêng với cùng nguồn đã cố định. Đối chiếu tệp thực thi và biên nhận
+phụ thuộc môi trường dựa trên môi trường build đã ghi. Lưu bộ cấu hình đã
+đạt, ma trận tương thích và biên nhận artifact. Khi quay lui, dùng các commit,
+lockfile, toolchain và artifact đã kiểm chứng trước đó cùng trình đọc định
+dạng, dữ liệu hoặc snapshot dự án và điều kiện chuyển đổi tương ứng.
+
 ## Chạy kiểm chứng
 
 Workflow **Unified Foundation integration** chạy trên Windows x64, Linux x64
@@ -50,11 +79,12 @@ hai lượt sinh phải trùng byte. Hồ sơ đủ điều kiện cần digest 
 tảng, gồm bản phân phối native, crate Rust, descriptor Hardware RPC, SDK,
 đồ thị trao đổi và module WASM khi áp dụng.
 
-Khi có commit đã duyệt, cập nhật pin Format Core và lockfile rồi chọn đúng các
-commit Manager và Contracts dùng pin đó. Checkout điều khiển workflow có thể
-chọn commit Contracts trước nó. Commit Contracts được chọn và checkout điều
-khiển phải có cùng lockfile consumer. Ghi riêng kiểm chứng cục bộ dùng phụ
-thuộc đường dẫn và kiểm chứng theo đúng commit.
+Chọn các commit nguồn Manager và Contracts đã duyệt chứa pin cố định.
+Dùng checkout điều khiển riêng của Contracts để ghi các commit đó và kết
+quả kiểm chứng. Nguồn Contracts được chọn và checkout điều khiển phải có
+lockfile consumer đã commit giống nhau. CI hosted kiểm chứng bộ nguồn đã
+cố định. Kiểm thử cục bộ dùng đúng phụ thuộc Git Format và worktree consumer
+đang chờ commit được ghi riêng.
 
 Ví dụ `workloads` trong consumer đo fixture kỹ thuật nhỏ, vừa và lớn. Chạy
 `cargo run --locked --release --example workloads` từ thư mục consumer.
@@ -69,4 +99,4 @@ SHA-256 revision nội dung tính trên byte tài nguyên gốc. SHA-256 artifac
 trên byte đầu ra. Lưu các giá trị cùng bộ kiểm chứng, nguồn và cấu hình build.
 
 <!-- source: docs/en/foundation-baseline.md -->
-<!-- source-sha256: 2f593da8d5c620f9799e8f19822089067934540d58518def7bea4ede8d634d40 -->
+<!-- source-sha256: 6cd5cfca21f191a17afd69815205a463a8d5434fd5fd4a95c45476a449fb9762 -->

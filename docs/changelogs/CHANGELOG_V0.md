@@ -12,6 +12,8 @@
 
 ### Changed
 
+- Pin the projection adapter and Foundation consumer to Format Core
+  closure revision `9da9a3f`.
 - Organize schemas and the editable catalog by domain while generating compatible resource paths.
 - Group the Format adapter, SDK and artifact allocator under packages and simplify tool entrypoints.
 - Group circuit, capture and frozen parity fixtures by verification purpose.

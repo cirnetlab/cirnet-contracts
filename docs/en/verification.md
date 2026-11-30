@@ -24,7 +24,7 @@ integration workflow, supported profiles and artifact provenance.
 Build the default Contracts crate from its repository root. Run the separate
 adapter manifest when testing Format Core projection. The private adapter
 selects Format Core 0.2.0 at
-`ac2281a1af411ecb9a8478ba0bcc72f77da72399` with default features disabled.
+`9da9a3fdf37ba757b34146d81cc7c1666ec8bf87` with default features disabled.
 Its lockfile records the selected revision. If the exact Git object is
 missing offline, use scratch copies of the participating sources and select
 the verified local Format checkout in both the adapter and Project Manager.

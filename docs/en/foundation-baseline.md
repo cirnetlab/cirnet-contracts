@@ -3,13 +3,12 @@
 [Tiếng Việt](../vi/foundation-baseline.md) · [Verification](verification.md)
 
 The [machine-readable selection](../../tests/foundation_consumer/selection.json)
-identifies repository versions, toolchains, lockfile digests and the exact Git
-identities required for qualification. `1.0.0-candidate.2` is pending approval
-of the closure source commits. Empty revision and tree fields block the
-workflow before source checkout. The published hardening API at `ac2281a`
-provides a coherent dependency selection for local testing. The final
-selection will use the approved Format Core commit containing the closure
-changes. The Foundation version remains independent of package and schema versions.
+records the source identities and qualification configuration for
+`1.0.0-candidate.2`. Format Core is frozen at
+`9da9a3fdf37ba757b34146d81cc7c1666ec8bf87`, which contains the schematic fact
+reuse verified in Phase 1 Closure. The remaining revision and tree fields
+are filled from the approved Manager and Contracts commits containing the
+final pins. The workflow requires those identities before source checkout.
 
 ## Compatibility matrix
 
@@ -38,6 +37,38 @@ profile, especially when a later format revision requires an explicit migration.
 Contract validation establishes document and exchange invariants. Execution
 authorization, actual physical topology and electrical safety are separate.
 
+## Dependency selection and baseline maintenance
+
+Repository HEAD tracks independent development. A Git pin selects an
+immutable dependency commit, and a lockfile records its reproducible
+resolution. The Foundation Baseline records a qualified combination of
+source revisions, contracts, dependencies and artifacts. Each repository,
+package, schema, protocol, SDK and Foundation keeps its own version.
+
+| Change | Dependency decision |
+| --- | --- |
+| Documentation, README or changelog | Keep the selected revision. |
+| Repository HEAD advances | Keep the selected revision. |
+| Internal changes that consumers do not require | Keep the selected revision. |
+| Required API or consumer capability | Review and update the affected pin explicitly. |
+| Relevant correctness or security fix | Review and update the affected pin explicitly. |
+| New Foundation Baseline | Select and qualify immutable revisions deliberately. |
+
+Use full commit pins. The integration workflow compares locked resolution and
+source identity with the selection. Reviewed control commits can publish
+qualification evidence while the selected source commits stay fixed.
+
+For an upgrade, record its justification, select immutable candidate revisions,
+update affected pins and locks, verify compatibility and integration, qualify
+artifacts, then activate the baseline. Use the first successful hosted matrix
+to review host-specific digests. Record them in the selection and verify them
+on a separate run against the same frozen source. Treat environment-dependent
+executables and receipts according to their recorded build environment.
+Archive each qualified selection, its compatibility matrix and artifact
+receipts. Roll back using the previous commits, lockfiles, toolchains and
+verified artifacts together with the matching format reader, project data or
+snapshot, and migration prerequisites.
+
 ## Reproduce qualification
 
 Run **Unified Foundation integration** in Contracts to test the selection on
@@ -57,13 +88,12 @@ must produce identical package bytes. A qualified selection requires expected
 artifact identities for each platform, including the native distribution, Rust
 crate, Hardware RPC descriptor, SDK, exchange graph and applicable WASM module.
 
-Use a reviewed selection update when approved commits are available. Update Format
-Core pins and lockfiles to the approved Format commit, then select the immutable
-Manager and Contracts commits that use those pins. The workflow control checkout
-can select an earlier Contracts commit, avoiding a self-referential commit field.
-The selected Contracts commit must contain the consumer lock. The control
-checkout must contain the same lock. Record local path-overlay verification
-separately from exact-revision qualification.
+Select the approved Manager and Contracts source commits with the frozen
+pins. Use the separate Contracts control checkout to record those commits
+and their qualification results. Both the selected Contracts source and
+control checkout must contain matching committed consumer locks. Hosted
+qualification uses the frozen selection. Local verification with the exact
+Format Git dependency and pending consumer worktrees is recorded separately.
 
 The standalone consumer example `workloads` measures the small, medium and
 large authored fixtures. From its directory run
