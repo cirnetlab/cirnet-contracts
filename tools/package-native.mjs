@@ -111,7 +111,9 @@ const resources = source.files.filter(({ path }) => {
     !path.split('/').some(part => ['fixtures', 'examples', 'browser'].includes(part)) &&
     path !== 'contracts/compatibility/2026-10-16/hardware/v2/rpc_v2.proto'
 })
-await include(join(root, 'LICENSE'), 'LICENSE')
+for (const path of ['LICENSE', 'LICENSING.md', 'LICENSES/GPL-3.0.txt', 'LICENSES/Apache-2.0.txt']) {
+  await include(join(root, ...path.split('/')), path)
+}
 await include(nativeBinary, 'bin/' + binary)
 for (const { path } of resources) {
   const projected = path === 'contracts/manifest.json' ? await runtimeResource(root, path, aliases) : undefined

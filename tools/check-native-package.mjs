@@ -48,11 +48,12 @@ if (crate) {
 const paths = manifest.files.map(file => file.path)
 assert.deepEqual((await inventory(root)).sort(), [...paths, manifestName].sort())
 assert(!paths.includes('resources/contracts/compatibility/2026-10-16/hardware/v2/rpc_v2.proto'))
-for (const required of [binaryName, 'LICENSE', 'resources/contracts/manifest.json', 'resources/contracts/api/openapi.json', 'resources/contracts/profiles.json']) {
+const licensing = ['LICENSE', 'LICENSING.md', 'LICENSES/GPL-3.0.txt', 'LICENSES/Apache-2.0.txt']
+for (const required of [binaryName, ...licensing, 'resources/contracts/manifest.json', 'resources/contracts/api/openapi.json', 'resources/contracts/profiles.json']) {
   assert(paths.includes(required), 'Missing packaged file: ' + required)
 }
 for (const { path, size, sha256 } of manifest.files) {
-  assert(path === binaryName || path === 'LICENSE' || /^resources\/(?:contracts|device-library)\/(?:[a-zA-Z0-9_.-]+\/)*[a-zA-Z0-9_.-]+\.(?:json|proto)$/.test(path))
+  assert(path === binaryName || licensing.includes(path) || /^resources\/(?:contracts|device-library)\/(?:[a-zA-Z0-9_.-]+\/)*[a-zA-Z0-9_.-]+\.(?:json|proto)$/.test(path))
   assert(!path.split('/').some(part => part === '.' || part === '..' || part === 'fixtures'))
   const bytes = await readFile(join(root, path))
   assert.equal(bytes.length, size, path)

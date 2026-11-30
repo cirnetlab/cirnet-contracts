@@ -24,6 +24,8 @@ include = [
     "packages/public-sdk/scripts/*.mjs",
     "packages/public-sdk/LICENSE",
     "packages/public-sdk/README.md",
+    "/LICENSING.md",
+    "/LICENSES/**",
     "/LICENSE",
     "/README.md",
 ]
