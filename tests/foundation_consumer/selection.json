@@ -25,8 +25,8 @@
     },
     "cirnet-project-manager": {
       "release": "0.1.0",
-      "revision": null,
-      "gitTree": null,
+      "revision": "904c039d91e46b75c692a182a02f0cd4020817c4",
+      "gitTree": "a3d8ba75fa08c84031a2c8a5be20b8a77a42d4dd",
       "msrv": "1.89.0",
       "locks": {
         "Cargo.lock": "9651ce9b996e71ae7e73662cf6918e1aef7001f37266d26dcada35616db94058"
@@ -34,8 +34,8 @@
     },
     "cirnet-contracts": {
       "release": "0.3.0-dev.1",
-      "revision": null,
-      "gitTree": null,
+      "revision": "f4c51a718cf5b1185a38f20cbd55c9769f0cf110",
+      "gitTree": "f731ad6942bd2a5f1137674da0bf2f90d3d658d5",
       "msrv": "1.90.0",
       "locks": {
         "Cargo.lock": "caedf669e27304c8d3223da721bea5c099833fcae6a800bfdc58da7b738e4783",
