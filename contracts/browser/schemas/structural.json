@@ -8854,6 +8854,241 @@
         }
       },
       "additionalProperties": false
+    },
+    "VirtualCircuitCreate": {
+      "additionalProperties": false,
+      "properties": {
+        "graph": {
+          "$ref": "#/$defs/CircuitGraphV13"
+        },
+        "name": {
+          "maxLength": 128,
+          "minLength": 1,
+          "type": "string"
+        }
+      },
+      "required": [
+        "name",
+        "graph"
+      ],
+      "type": "object"
+    },
+    "VirtualCircuitSave": {
+      "additionalProperties": false,
+      "properties": {
+        "base_revision": {
+          "maximum": 9007199254740991,
+          "minimum": 1,
+          "type": "integer"
+        },
+        "graph": {
+          "$ref": "#/$defs/CircuitGraphV13"
+        },
+        "name": {
+          "maxLength": 128,
+          "minLength": 1,
+          "type": "string"
+        }
+      },
+      "required": [
+        "base_revision",
+        "name",
+        "graph"
+      ],
+      "type": "object"
+    },
+    "VirtualCircuitSummary": {
+      "additionalProperties": false,
+      "properties": {
+        "created_at": {
+          "maximum": 9007199254740991,
+          "minimum": 0,
+          "type": "number"
+        },
+        "document_id": {
+          "maxLength": 128,
+          "minLength": 1,
+          "type": "string"
+        },
+        "graph_schema_version": {
+          "const": "1.3"
+        },
+        "name": {
+          "maxLength": 128,
+          "minLength": 1,
+          "type": "string"
+        },
+        "owner_id": {
+          "maxLength": 128,
+          "minLength": 1,
+          "type": "string"
+        },
+        "project_id": {
+          "maxLength": 128,
+          "minLength": 1,
+          "type": "string"
+        },
+        "revision": {
+          "maximum": 9007199254740991,
+          "minimum": 1,
+          "type": "integer"
+        },
+        "schema_version": {
+          "const": "3.0"
+        },
+        "updated_at": {
+          "maximum": 9007199254740991,
+          "minimum": 0,
+          "type": "number"
+        }
+      },
+      "required": [
+        "schema_version",
+        "document_id",
+        "project_id",
+        "owner_id",
+        "name",
+        "graph_schema_version",
+        "revision",
+        "created_at",
+        "updated_at"
+      ],
+      "type": "object"
+    },
+    "VirtualCircuitDocument": {
+      "additionalProperties": false,
+      "properties": {
+        "created_at": {
+          "maximum": 9007199254740991,
+          "minimum": 0,
+          "type": "number"
+        },
+        "document_id": {
+          "maxLength": 128,
+          "minLength": 1,
+          "type": "string"
+        },
+        "graph": {
+          "$ref": "#/$defs/CircuitGraphV13"
+        },
+        "graph_schema_version": {
+          "const": "1.3"
+        },
+        "name": {
+          "maxLength": 128,
+          "minLength": 1,
+          "type": "string"
+        },
+        "owner_id": {
+          "maxLength": 128,
+          "minLength": 1,
+          "type": "string"
+        },
+        "project_id": {
+          "maxLength": 128,
+          "minLength": 1,
+          "type": "string"
+        },
+        "revision": {
+          "maximum": 9007199254740991,
+          "minimum": 1,
+          "type": "integer"
+        },
+        "schema_version": {
+          "const": "3.0"
+        },
+        "updated_at": {
+          "maximum": 9007199254740991,
+          "minimum": 0,
+          "type": "number"
+        }
+      },
+      "required": [
+        "schema_version",
+        "document_id",
+        "project_id",
+        "owner_id",
+        "name",
+        "graph_schema_version",
+        "revision",
+        "created_at",
+        "updated_at",
+        "graph"
+      ],
+      "type": "object"
+    },
+    "VirtualCircuitPage": {
+      "additionalProperties": false,
+      "properties": {
+        "items": {
+          "items": {
+            "$ref": "#/$defs/VirtualCircuitSummary"
+          },
+          "maxItems": 100,
+          "type": "array"
+        },
+        "next_cursor": {
+          "maxLength": 256,
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "schema_version": {
+          "const": "3.0"
+        }
+      },
+      "required": [
+        "schema_version",
+        "items",
+        "next_cursor"
+      ],
+      "type": "object"
+    },
+    "VirtualExperimentCreate": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "station_id",
+        "circuit_document_id",
+        "circuit_revision"
+      ],
+      "properties": {
+        "station_id": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "circuit_document_id": {
+          "maxLength": 128,
+          "minLength": 1,
+          "type": "string"
+        },
+        "circuit_revision": {
+          "maximum": 9007199254740991,
+          "minimum": 1,
+          "type": "integer"
+        },
+        "capture_config": {
+          "$ref": "#/$defs/CaptureConfiguration"
+        },
+        "clock_config": {
+          "anyOf": [
+            {
+              "additionalProperties": false,
+              "type": "object"
+            },
+            {
+              "$ref": "#/$defs/ClockConfiguration"
+            }
+          ]
+        },
+        "test_vectors": {
+          "items": {
+            "$ref": "#/$defs/TestVector"
+          },
+          "type": "array"
+        }
+      }
     }
   },
   "type": "object",
@@ -9427,6 +9662,24 @@
     },
     "CircuitGraphV13Physical": {
       "$ref": "#/$defs/CircuitGraphV13Physical"
+    },
+    "VirtualCircuitCreate": {
+      "$ref": "#/$defs/VirtualCircuitCreate"
+    },
+    "VirtualCircuitSave": {
+      "$ref": "#/$defs/VirtualCircuitSave"
+    },
+    "VirtualCircuitSummary": {
+      "$ref": "#/$defs/VirtualCircuitSummary"
+    },
+    "VirtualCircuitDocument": {
+      "$ref": "#/$defs/VirtualCircuitDocument"
+    },
+    "VirtualCircuitPage": {
+      "$ref": "#/$defs/VirtualCircuitPage"
+    },
+    "VirtualExperimentCreate": {
+      "$ref": "#/$defs/VirtualExperimentCreate"
     }
   },
   "required": [
@@ -9619,7 +9872,13 @@
     "CircuitGraphV13Mount",
     "CircuitGraphV13ContactEndpoint",
     "CircuitGraphV13Jumper",
-    "CircuitGraphV13Physical"
+    "CircuitGraphV13Physical",
+    "VirtualCircuitCreate",
+    "VirtualCircuitSave",
+    "VirtualCircuitSummary",
+    "VirtualCircuitDocument",
+    "VirtualCircuitPage",
+    "VirtualExperimentCreate"
   ],
   "additionalProperties": false
 }

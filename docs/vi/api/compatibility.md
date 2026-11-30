@@ -28,6 +28,8 @@ Profile bổ sung Virtual Digital khai báo sáu thao tác `/api/v3` để xác 
 
 Profile mở rộng bản bàn giao bên cạnh Foundation `1.0.0-candidate.2`. Chọn fragment OpenAPI đã xác minh với bản build Remote tương thích rồi sinh SDK từ đúng bản xuất của máy chủ. [Schema của profile](../../../contracts/api/virtual-digital.schema.json) · [Fragment OpenAPI](../../../contracts/api/virtual-digital.openapi.json)
 
+Bản chiếu browser trong kho chứa DTO và validator của profile. Binding cho `/api/v3` được sinh từ bản xuất Remote tương thích. Sau khi thay đổi schema hoặc manifest, sinh lại bản chiếu browser cùng các fingerprint. [Kiểm tra SDK](../native.md#generate-and-verify-the-sdk)
+
 [Mốc mã nguồn](../../../contracts/compatibility/2026-10-16/baseline.json) giữ byte mã nguồn schema và protobuf trước W1 cùng nguồn gốc Git đã ghi. [Mốc định dạng truyền công khai](../../../contracts/compatibility/2026-10-16/public-wire-baseline.json) ghi cấu trúc thao tác và schema công khai sau W7 cùng các mốc bố cục NCAP. Cả hai là mốc được hỗ trợ nhưng chưa phát hành. Chúng không xác nhận ABI đã phát hành hoặc thao tác phần cứng. Bản chụp công khai ghi lại không gian làm việc đã rà soát, không tạo commit hay tag giả cho giai đoạn đó.
 
 ## Phạm vi đối chiếu

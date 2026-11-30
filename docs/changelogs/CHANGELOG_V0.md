@@ -27,6 +27,8 @@
 
 ### Fixed
 
+- Regenerate the checked-in browser schemas, DTOs, validators and fingerprints for the Virtual Digital profile.
+
 - Align the projection and standalone consumer locks with the published
   Format Core revision that provides checked engineering decoding.
 - Require committed consumer locks and complete artifact expectations for

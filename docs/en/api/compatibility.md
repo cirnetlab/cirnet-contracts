@@ -28,6 +28,8 @@ The additive Virtual Digital profile declares six `/api/v3` operations for Circu
 
 The profile extends the handoff beside Foundation `1.0.0-candidate.2`. Select its verified OpenAPI fragment with a compatible Remote build and generate the SDK from that server's exact export. [Profile schemas](../../../contracts/api/virtual-digital.schema.json) · [OpenAPI fragment](../../../contracts/api/virtual-digital.openapi.json)
 
+The checked-in browser projection includes the profile's DTOs and validators. Operation bindings for `/api/v3` are generated from the compatible Remote export. After a schema or manifest change, regenerate the browser projection and its fingerprints together. [SDK verification](../native.md#generate-and-verify-the-sdk)
+
 The [source baseline](../../../contracts/compatibility/2026-10-16/baseline.json) preserves pre-W1 schema and protobuf source bytes and their recorded Git provenance. The [public wire baseline](../../../contracts/compatibility/2026-10-16/public-wire-baseline.json) records post-W7 public operation and schema shapes and NCAP layout anchors. Both are supported unpublished baselines. They do not establish a released ABI or hardware operation. The public snapshot records the reviewed workspace without inventing a commit or tag for the phase.
 
 ## Comparison scope

@@ -525,6 +525,12 @@ export interface ContractMap {
   CircuitGraphV13ContactEndpoint: CircuitGraphV13ContactEndpoint
   CircuitGraphV13Jumper: CircuitGraphV13Jumper
   CircuitGraphV13Physical: CircuitGraphV13Physical
+  VirtualCircuitCreate: VirtualCircuitCreate
+  VirtualCircuitSave: VirtualCircuitSave
+  VirtualCircuitSummary: VirtualCircuitSummary
+  VirtualCircuitDocument: VirtualCircuitDocument
+  VirtualCircuitPage: VirtualCircuitPage
+  VirtualExperimentCreate: VirtualExperimentCreate
 }
 /**
  * This interface was referenced by `ContractMap`'s JSON-Schema
@@ -2921,4 +2927,76 @@ export interface CircuitGraphV13Jumper {
 export interface CircuitGraphV13ContactEndpoint {
   board: string
   contact: string
+}
+/**
+ * This interface was referenced by `ContractMap`'s JSON-Schema
+ * via the `definition` "VirtualCircuitCreate".
+ */
+export interface VirtualCircuitCreate {
+  graph: CircuitGraphV13
+  name: string
+}
+/**
+ * This interface was referenced by `ContractMap`'s JSON-Schema
+ * via the `definition` "VirtualCircuitSave".
+ */
+export interface VirtualCircuitSave {
+  base_revision: number
+  graph: CircuitGraphV13
+  name: string
+}
+/**
+ * This interface was referenced by `ContractMap`'s JSON-Schema
+ * via the `definition` "VirtualCircuitSummary".
+ */
+export interface VirtualCircuitSummary {
+  created_at: number
+  document_id: string
+  graph_schema_version: '1.3'
+  name: string
+  owner_id: string
+  project_id: string
+  revision: number
+  schema_version: '3.0'
+  updated_at: number
+}
+/**
+ * This interface was referenced by `ContractMap`'s JSON-Schema
+ * via the `definition` "VirtualCircuitDocument".
+ */
+export interface VirtualCircuitDocument {
+  created_at: number
+  document_id: string
+  graph: CircuitGraphV13
+  graph_schema_version: '1.3'
+  name: string
+  owner_id: string
+  project_id: string
+  revision: number
+  schema_version: '3.0'
+  updated_at: number
+}
+/**
+ * This interface was referenced by `ContractMap`'s JSON-Schema
+ * via the `definition` "VirtualCircuitPage".
+ */
+export interface VirtualCircuitPage {
+  /**
+   * @maxItems 100
+   */
+  items: VirtualCircuitSummary[]
+  next_cursor: string | null
+  schema_version: '3.0'
+}
+/**
+ * This interface was referenced by `ContractMap`'s JSON-Schema
+ * via the `definition` "VirtualExperimentCreate".
+ */
+export interface VirtualExperimentCreate {
+  station_id: string
+  circuit_document_id: string
+  circuit_revision: number
+  capture_config?: CaptureConfiguration
+  clock_config?: {} | ClockConfiguration
+  test_vectors?: TestVector[]
 }
