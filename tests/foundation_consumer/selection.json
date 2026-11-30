@@ -47,7 +47,31 @@
   "consumerLockSha256": "9ee90a9a213e3f1a056c917541e0d85033b6865e5be020708d3db692d11f139c",
   "bootstrapHistoricalConsumerLock": false,
   "contractsFingerprintsSha256": "538ae325a23b5901cfd948af73bf1678dde65b5b9455a14cdf8a3e1f27d44f79",
-  "expectedArtifactSha256": {},
+  "expectedArtifactSha256": {
+    "x86_64-pc-windows-msvc": {
+      "exchange.json": "dda5ba2bdba48db9914cab5ee1b7947baec300f2adc723293c71945e47c5e3e6",
+      "hardware-v2.pb": "9178381945778bc172614927c1fc1e69496b87561085d2492bbcf3665b7930ca",
+      "cirnet-contracts-native-0.3.0-dev.1.crate": "3c3beecf3be05739fe6f6585f6e865ce640f2bbcbacb518e6cc2fb021cf3476d",
+      "cirnet-contracts-0.3.0-dev.1.tgz": "e7c2dc1c8dc43aa49fc9eb199f8881586f3944d514f939bc905451f8af5ebf54",
+      "native/bin/cirnet-contracts.exe": "1999ed0692d5e902aa6e9863bbcc7858ec49ed04ed3a19944a2b7fc9ccc1c7b6",
+      "native/contracts-native-manifest.json": "ff4f9950225d9e8c371d761c281cbd5c19e025d5ac81db77832c4b1e8d956d01"
+    },
+    "x86_64-unknown-linux-gnu": {
+      "exchange.json": "dda5ba2bdba48db9914cab5ee1b7947baec300f2adc723293c71945e47c5e3e6",
+      "hardware-v2.pb": "9178381945778bc172614927c1fc1e69496b87561085d2492bbcf3665b7930ca",
+      "cirnet-contracts-native-0.3.0-dev.1.crate": "3c3beecf3be05739fe6f6585f6e865ce640f2bbcbacb518e6cc2fb021cf3476d",
+      "cirnet-contracts-0.3.0-dev.1.tgz": "e7c2dc1c8dc43aa49fc9eb199f8881586f3944d514f939bc905451f8af5ebf54",
+      "native/cirnet-contracts": "6bd661cac937dc314212e474c3513484f1f1bafc606a2f5481e1500bb5009340",
+      "foundation-portable.wasm": "eb717b10b5e5879ce67621161c0b191a7ac63d4eb57dfab3809d890341dde5ec"
+    },
+    "aarch64-apple-darwin": {
+      "exchange.json": "dda5ba2bdba48db9914cab5ee1b7947baec300f2adc723293c71945e47c5e3e6",
+      "hardware-v2.pb": "9178381945778bc172614927c1fc1e69496b87561085d2492bbcf3665b7930ca",
+      "cirnet-contracts-native-0.3.0-dev.1.crate": "3c3beecf3be05739fe6f6585f6e865ce640f2bbcbacb518e6cc2fb021cf3476d",
+      "cirnet-contracts-0.3.0-dev.1.tgz": "e7c2dc1c8dc43aa49fc9eb199f8881586f3944d514f939bc905451f8af5ebf54",
+      "native/cirnet-contracts": "ed7ca7b868b48863498366a9b496f59543d8eb0f8739a45617c787b12b258d02"
+    }
+  },
   "adapter": {
     "release": "0.3.0-dev.1",
     "msrv": "1.90.0"
