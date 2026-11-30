@@ -52,9 +52,7 @@
       "exchange.json": "dda5ba2bdba48db9914cab5ee1b7947baec300f2adc723293c71945e47c5e3e6",
       "hardware-v2.pb": "9178381945778bc172614927c1fc1e69496b87561085d2492bbcf3665b7930ca",
       "cirnet-contracts-native-0.3.0-dev.1.crate": "3c3beecf3be05739fe6f6585f6e865ce640f2bbcbacb518e6cc2fb021cf3476d",
-      "cirnet-contracts-0.3.0-dev.1.tgz": "e7c2dc1c8dc43aa49fc9eb199f8881586f3944d514f939bc905451f8af5ebf54",
-      "native/bin/cirnet-contracts.exe": "1999ed0692d5e902aa6e9863bbcc7858ec49ed04ed3a19944a2b7fc9ccc1c7b6",
-      "native/contracts-native-manifest.json": "ff4f9950225d9e8c371d761c281cbd5c19e025d5ac81db77832c4b1e8d956d01"
+      "cirnet-contracts-0.3.0-dev.1.tgz": "e7c2dc1c8dc43aa49fc9eb199f8881586f3944d514f939bc905451f8af5ebf54"
     },
     "x86_64-unknown-linux-gnu": {
       "exchange.json": "dda5ba2bdba48db9914cab5ee1b7947baec300f2adc723293c71945e47c5e3e6",

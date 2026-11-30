@@ -253,7 +253,14 @@ try {
     $native = Join-Path $evidence.FullName 'native'
     if ($IsWindows) {
         ./tools/test-native-parity.ps1
-        node tools/package-native.mjs $native
+        # MSVC otherwise embeds a wall-clock timestamp and a changing CodeView identifier.
+        $previousLinkOptions = $env:_LINK_
+        try {
+            $env:_LINK_ = "$previousLinkOptions /Brepro".Trim()
+            node tools/package-native.mjs $native
+        } finally {
+            $env:_LINK_ = $previousLinkOptions
+        }
         $receipt = Get-Content -Raw (Join-Path $native 'contracts-native-manifest.json') | ConvertFrom-Json
         $crate = Join-Path $env:CARGO_TARGET_DIR "package/$($receipt.crate.filename)"
         node tools/check-native-package.mjs $native $crate
