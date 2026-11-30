@@ -52,7 +52,7 @@ function Assert-SourceSelection {
         }
         $manifest = Get-Content -Raw (Join-Path $root 'Cargo.toml')
         if ($manifest -cnotmatch ('(?m)^version = "' + [regex]::Escape($spec.release) + '"\r?$') -or
-            $manifest -cnotmatch ('(?m)^rust-version = "' + [regex]::Escape($spec.msrv -replace '\.0$', '') + '"\r?$')) {
+            $manifest -cnotmatch ('(?m)^rust-version = "' + [regex]::Escape(($spec.msrv -replace '\.0$', '')) + '"\r?$')) {
             throw "Version or MSRV does not match $name"
         }
         $locks = @('Cargo.lock')
@@ -65,7 +65,7 @@ function Assert-SourceSelection {
     }
     $adapterManifest = Get-Content -Raw (Join-Path $adapter 'Cargo.toml')
     $adapterRelease = [regex]::Escape($selection.adapter.release)
-    $adapterMsrv = [regex]::Escape($selection.adapter.msrv -replace '\.0$', '')
+    $adapterMsrv = [regex]::Escape(($selection.adapter.msrv -replace '\.0$', ''))
     if ($adapterManifest -cnotmatch ('(?m)^version = "' + $adapterRelease + '"\r?$') -or
         $adapterManifest -cnotmatch ('(?m)^rust-version = "' + $adapterMsrv + '"\r?$')) {
         throw 'Format Projection version or MSRV does not match the selection'
