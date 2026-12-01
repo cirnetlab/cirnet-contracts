@@ -194,7 +194,7 @@ impl CircuitGraphV13 {
 
         self.check_persistent(&instances, &ports)?;
         if let Some(physical) = &self.physical {
-            physical.check_semantics(&instances)?;
+            physical.check_semantics(&ports)?;
         }
         self.check_provenance()?;
         opaque(self.presentation_json.as_deref(), "/presentation_json")?;
@@ -348,7 +348,7 @@ impl CircuitGraphV13 {
 }
 
 impl Physical {
-    fn check_semantics(&self, logical: &HashSet<&str>) -> Check {
+    fn check_semantics(&self, logical: &HashMap<&str, HashSet<&str>>) -> Check {
         unique(
             self.instances.iter().map(|row| &row.id),
             "/physical/instances",
@@ -374,10 +374,27 @@ impl Physical {
             require(
                 row.schematic_instance
                     .as_deref()
-                    .is_none_or(|id| logical.contains(id)),
+                    .is_none_or(|id| logical.contains_key(id)),
                 "/physical/instances",
                 "unknown schematic instance",
             )?;
+            if let Some(bindings) = &row.terminal_ports {
+                let path = "/physical/instances/terminal_ports";
+                unique(bindings.iter().map(|binding| &binding.terminal), path)?;
+                let known = row
+                    .schematic_instance
+                    .as_deref()
+                    .and_then(|id| logical.get(id));
+                require(
+                    known.is_some_and(|ports| {
+                        bindings
+                            .iter()
+                            .all(|binding| ports.contains(binding.port.as_str()))
+                    }),
+                    path,
+                    "physical terminal references an unknown schematic port",
+                )?;
+            }
             if let Some(package) = &row.package {
                 let profile_fields = [
                     package.profile.as_ref(),
@@ -471,6 +488,48 @@ impl Physical {
             opaque(
                 row.properties_json.as_deref(),
                 "/physical/jumpers/properties_json",
+            )?;
+        }
+        let links = self.links.as_deref().unwrap_or_default();
+        unique(
+            jumpers
+                .iter()
+                .map(|row| &row.id)
+                .chain(links.iter().map(|row| &row.id)),
+            "/physical/links",
+        )?;
+        let valid = |endpoint: &PhysicalEndpoint| match endpoint {
+            PhysicalEndpoint::Contact { board, contact } => boards
+                .get(board.as_str())
+                .is_some_and(|contacts| contacts.contains(contact.as_str())),
+            PhysicalEndpoint::Port { instance, port } => instances
+                .get(instance.as_str())
+                .and_then(|row| row.schematic_instance.as_deref())
+                .and_then(|id| logical.get(id))
+                .is_some_and(|ports| ports.contains(port.as_str())),
+        };
+        let mut seen = HashSet::new();
+        for row in links {
+            require(
+                valid(&row.start) && valid(&row.end),
+                "/physical/links",
+                "unknown assembly port or board contact",
+            )?;
+            require(
+                row.start != row.end
+                    && (matches!(row.start, PhysicalEndpoint::Port { .. })
+                        || matches!(row.end, PhysicalEndpoint::Port { .. })),
+                "/physical/links",
+                "a physical link needs distinct endpoints and an assembly port",
+            )?;
+            require(
+                seen.insert(((&row.start).min(&row.end), (&row.start).max(&row.end))),
+                "/physical/links",
+                "duplicate physical link",
+            )?;
+            opaque(
+                row.properties_json.as_deref(),
+                "/physical/links/properties_json",
             )?;
         }
         Ok(())

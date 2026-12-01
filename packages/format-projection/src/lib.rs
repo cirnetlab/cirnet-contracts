@@ -6,11 +6,15 @@ use cirnet_format_project::{
     Digest, DocumentEntry, Limits, Manifest, Relationship, Resource, ResourceGraph, ResourceOwner,
     engineering as native,
 };
+use serde::Deserialize;
 use serde_json::json;
 use std::collections::{BTreeMap, BTreeSet, HashMap};
 
 mod import;
 pub use import::*;
+
+/// Format Core stores this versioned Contracts extension in authored assembly properties.
+pub const ASSEMBLY_PHYSICAL_LINKS_EXTENSION: &str = "cirnet.physical-links.v1";
 
 /// Owned elsewhere by the caller. Engineering documents require exact bytes.
 /// Asset and other dependency digests may be supplied by a coherent reader.
@@ -516,6 +520,32 @@ fn physical(
                 "assembly references a different schematic",
             ));
         }
+        let component = row
+            .component
+            .as_ref()
+            .or_else(|| parts.get(&row.id).map(|part| &part.component));
+        let mut terminal_ports = Vec::new();
+        if let (Some(reference), Some(_)) = (component, &row.schematic) {
+            let key = (
+                reference.library.library.resource.as_str(),
+                reference.component.as_str(),
+                reference.revision.as_str(),
+            );
+            let definition = catalog.components.get(&key).ok_or_else(|| missing(key.1))?;
+            let variant = definition
+                .variants
+                .iter()
+                .find(|item| item.id == reference.variant)
+                .ok_or_else(|| missing(reference.variant.as_str()))?;
+            if let Some(package) = &variant.package {
+                terminal_ports.extend(package.terminals.iter().filter_map(|terminal| {
+                    terminal.logical_pin.as_ref().map(|pin| TerminalPort {
+                        terminal: id(&terminal.id),
+                        port: id(pin),
+                    })
+                }));
+            }
+        }
         let package = parts
             .get(&row.id)
             .map(|part| {
@@ -559,11 +589,8 @@ fn physical(
             scale: row.transform.scale,
             model: row.model.as_ref().map(pin),
             package,
-            component: row
-                .component
-                .as_ref()
-                .or_else(|| parts.get(&row.id).map(|part| &part.component))
-                .map(component_identity),
+            component: component.map(component_identity),
+            terminal_ports: (!terminal_ports.is_empty()).then_some(terminal_ports),
         });
     }
     let mut boards = Vec::new();
@@ -632,11 +659,21 @@ fn physical(
             "layer":row.layer,"height_mm":row.height_mm,"frame":row.frame,"extensions":row.extensions,
         }))),
     }).collect());
+    let links = assembly
+        .extensions
+        .as_ref()
+        .and_then(|properties| properties.values().get(ASSEMBLY_PHYSICAL_LINKS_EXTENSION))
+        .map(|value| {
+            Vec::<PhysicalLink>::deserialize(value)
+                .map_err(|error| GraphError::new("/physical/links", error.to_string()))
+        })
+        .transpose()?;
     Ok(Physical {
         instances,
         boards,
         mounts,
         jumpers,
+        links,
     })
 }
 
@@ -646,6 +683,37 @@ fn tag(value: impl serde::Serialize) -> String {
         .as_str()
         .expect("string enum")
         .into()
+}
+
+#[cfg(test)]
+mod physical_link_tests {
+    use super::*;
+
+    #[test]
+    fn projects_only_the_versioned_assembly_link_extension() {
+        let extension = json!([{
+            "id":"feed",
+            "start":{"kind":"port","instance":"supply","port":"plus"},
+            "end":{"kind":"contact","board":"bench","contact":"A1"},
+            "properties_json":"{\"route\":\"free\"}"
+        }]);
+        let mut source = json!({"name":"bench","instances":[],"extensions":{
+            (ASSEMBLY_PHYSICAL_LINKS_EXTENSION):extension,
+            "lab.notes":[true],
+        }});
+        let documents = Documents::new();
+        let catalog = Catalog::new(&documents);
+        let projection = |source| {
+            let assembly =
+                native::EngineeringDocument::Assembly(serde_json::from_value(source).unwrap());
+            physical(&assembly, &catalog, "drawing", &mut Vec::new())
+        };
+        let projected = projection(source.clone()).unwrap();
+        assert_eq!(serde_json::to_value(projected.links).unwrap(), extension);
+        source["extensions"][ASSEMBLY_PHYSICAL_LINKS_EXTENSION][0]["start"]["kind"] =
+            json!("geometry");
+        assert_eq!(projection(source).unwrap_err().path, "/physical/links");
+    }
 }
 fn id(value: &native::Id) -> String {
     value.as_str().into()

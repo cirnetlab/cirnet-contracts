@@ -44,6 +44,67 @@ fn canonical_graph_checks_references_and_keeps_exact_values() {
 }
 
 #[test]
+fn physical_links_bind_exact_assembly_ports_and_board_contacts() {
+    let graph = json!({
+        "schema_version":"1.3", "circuit_id":"wired-bench",
+        "provenance":{"kind":"legacy","source_version":"1.2","source_sha256":"a".repeat(64)},
+        "instances":[{"id":"supply","component":{"type_id":"DC_SUPPLY"},"ports":[{"id":"PLUS"}]}],
+        "nets":[],
+        "physical":{
+            "instances":[
+                {"id":"bench","translation_mm":[0,0,0],"rotation_xyzw":[0,0,0,1],"scale":[1,1,1]},
+                {"id":"placed-supply","schematic_instance":"supply","translation_mm":[20,0,0],
+                 "rotation_xyzw":[0,0,0,1],"scale":[1,1,1],
+                 "terminal_ports":[{"terminal":"red-socket","port":"PLUS"}]}
+            ],
+            "boards":[{"instance":"bench","id":"contact-board","revision":"r1",
+                       "contacts":[{"id":"A1","position_mm":[0.125,0,0]}]}],
+            "mounts":[],
+            "links":[{"id":"power-wire",
+                "start":{"kind":"port","instance":"placed-supply","port":"PLUS"},
+                "end":{"kind":"contact","board":"bench","contact":"A1"}
+            }]
+        }
+    });
+    let registry = Registry::load(Path::new(env!("CARGO_MANIFEST_DIR"))).unwrap();
+    let canonical = CircuitGraphV13::from_value(graph.clone()).unwrap();
+    assert_eq!(
+        CircuitGraphV13::parse(&canonical.to_bytes().unwrap()).unwrap(),
+        canonical
+    );
+    assert!(
+        registry
+            .validate("CircuitGraphV13", "structural", &graph)
+            .is_ok()
+    );
+    let mut incoming = graph.clone();
+    incoming["physical"]["links"][0]["start"]["instance"] = json!("supply");
+    let mut wrong_contact = graph.clone();
+    wrong_contact["physical"]["links"][0]["end"]["contact"] = json!("A2");
+    let mut duplicate = graph.clone();
+    let original = &graph["physical"]["links"][0];
+    duplicate["physical"]["links"]
+        .as_array_mut()
+        .unwrap()
+        .push(json!({
+            "id":"other-id", "start":original["end"], "end":original["start"],
+        }));
+    for invalid in [incoming, wrong_contact, duplicate] {
+        let error = CircuitGraphV13::from_value(invalid.clone()).unwrap_err();
+        assert_eq!(error.path, "/physical/links");
+        assert!(
+            registry
+                .validate("CircuitGraphV13", "structural", &invalid)
+                .is_err()
+        );
+    }
+    let mut unmatched_pin = graph;
+    unmatched_pin["physical"]["instances"][1]["terminal_ports"][0]["port"] = json!("wrong-port");
+    let error = CircuitGraphV13::from_value(unmatched_pin).unwrap_err();
+    assert_eq!(error.path, "/physical/instances/terminal_ports");
+}
+
+#[test]
 fn historical_versions_preserve_fanout_authored_memory_and_lossless_metadata() {
     let registry = Registry::load(Path::new(env!("CARGO_MANIFEST_DIR"))).unwrap();
     let mut prior = None;
@@ -194,6 +255,7 @@ fn exact_context_maps_rigid_and_flexible_mounts_and_parameter_precedence() {
                     model: None,
                     package: None,
                     component: None,
+                    terminal_ports: None,
                 },
             },
         );

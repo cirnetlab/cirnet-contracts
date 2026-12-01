@@ -8592,6 +8592,14 @@
         },
         "component": {
           "$ref": "#/$defs/CircuitGraphV13Component"
+        },
+        "terminal_ports": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/CircuitGraphV13TerminalPort"
+          },
+          "minItems": 1,
+          "maxItems": 4096
         }
       },
       "additionalProperties": false
@@ -8812,6 +8820,105 @@
       },
       "additionalProperties": false
     },
+    "CircuitGraphV13PhysicalEndpoint": {
+      "oneOf": [
+        {
+          "type": "object",
+          "required": [
+            "kind",
+            "board",
+            "contact"
+          ],
+          "properties": {
+            "kind": {
+              "const": "contact"
+            },
+            "board": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 4096
+            },
+            "contact": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 4096
+            }
+          },
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "required": [
+            "kind",
+            "instance",
+            "port"
+          ],
+          "properties": {
+            "kind": {
+              "const": "port"
+            },
+            "instance": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 4096
+            },
+            "port": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 4096
+            }
+          },
+          "additionalProperties": false
+        }
+      ]
+    },
+    "CircuitGraphV13TerminalPort": {
+      "type": "object",
+      "required": [
+        "terminal",
+        "port"
+      ],
+      "properties": {
+        "terminal": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 4096
+        },
+        "port": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 4096
+        }
+      },
+      "additionalProperties": false
+    },
+    "CircuitGraphV13PhysicalLink": {
+      "type": "object",
+      "required": [
+        "id",
+        "start",
+        "end"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 4096
+        },
+        "start": {
+          "$ref": "#/$defs/CircuitGraphV13PhysicalEndpoint"
+        },
+        "end": {
+          "$ref": "#/$defs/CircuitGraphV13PhysicalEndpoint"
+        },
+        "properties_json": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 16777216
+        }
+      },
+      "additionalProperties": false
+    },
     "CircuitGraphV13Physical": {
       "type": "object",
       "required": [
@@ -8848,6 +8955,14 @@
           "type": "array",
           "items": {
             "$ref": "#/$defs/CircuitGraphV13Jumper"
+          },
+          "minItems": 0,
+          "maxItems": 100000
+        },
+        "links": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/CircuitGraphV13PhysicalLink"
           },
           "minItems": 0,
           "maxItems": 100000
@@ -9660,6 +9775,15 @@
     "CircuitGraphV13Jumper": {
       "$ref": "#/$defs/CircuitGraphV13Jumper"
     },
+    "CircuitGraphV13PhysicalEndpoint": {
+      "$ref": "#/$defs/CircuitGraphV13PhysicalEndpoint"
+    },
+    "CircuitGraphV13TerminalPort": {
+      "$ref": "#/$defs/CircuitGraphV13TerminalPort"
+    },
+    "CircuitGraphV13PhysicalLink": {
+      "$ref": "#/$defs/CircuitGraphV13PhysicalLink"
+    },
     "CircuitGraphV13Physical": {
       "$ref": "#/$defs/CircuitGraphV13Physical"
     },
@@ -9872,6 +9996,9 @@
     "CircuitGraphV13Mount",
     "CircuitGraphV13ContactEndpoint",
     "CircuitGraphV13Jumper",
+    "CircuitGraphV13PhysicalEndpoint",
+    "CircuitGraphV13TerminalPort",
+    "CircuitGraphV13PhysicalLink",
     "CircuitGraphV13Physical",
     "VirtualCircuitCreate",
     "VirtualCircuitSave",

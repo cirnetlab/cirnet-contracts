@@ -15,6 +15,12 @@ tham chiếu, ID, phân cấp, độ rộng và độ sâu bộ nhớ, cùng li�
 Các profile API, bài tập, mô phỏng và phần cứng giữ tham chiếu hiện hành.
 [Schema CircuitGraph 1.3](../../../contracts/circuit/circuit-v1.3.schema.json)
 
+Ngày 2026-12-01, chủ dự án phê duyệt ngừng dùng CircuitGraph 1.0–1.2 trong
+sản phẩm đang phát triển sau khi các luồng thay thế bảo toàn chức năng và
+qua kiểm thử. CircuitGraph 1.3 là định dạng trao đổi đích. Giữ các định dạng
+trước trong Foundation đã kiểm định, lịch sử Git và luồng chuyển đổi ngoại
+tuyến được phê duyệt. Các luồng đang chuyển đổi vẫn giữ hỗ trợ hiện tại.
+
 Bên gọi cấp định danh mạch. Nguồn gốc native chứa ID dự án, ID sơ đồ,
 ID cụm lắp ráp nếu có, digest manifest nguồn và digest tài nguyên đã chọn.
 Mạng logic nối cổng và điểm đã khai báo. Một đầu cuối chỉ thuộc tối đa một
@@ -28,6 +34,18 @@ chữ thường. Vị trí vật lý dùng milimét binary64 và quaternion tay 
 Các trường `_json` chứa đối tượng JSON dạng văn bản để trình duyệt giữ được
 giá trị ngoài độ chính xác số JavaScript. Trình đọc Rust và CLI giới hạn
 16 MiB, 20.000 thực thể và 100.000 mạng. Schema ghi giới hạn từng mảng.
+
+Trường tùy chọn `physical.links` biểu diễn dây có ít nhất một đầu nối
+vào cổng linh kiện. Đầu kiểu cổng chỉ rõ instance cụm lắp ráp và cổng đã
+khai báo của instance sơ đồ được tham chiếu. Đầu kiểu tiếp điểm chỉ rõ
+instance board và lỗ tiếp xúc. Dây jumper giữa hai board giữ cấu trúc hiện
+có. Danh sách tùy chọn `terminal_ports` ánh xạ định danh chân package sang
+cổng logic theo biến thể linh kiện native đã chọn. Kết nối lắp trên board
+cần ánh xạ chân tường minh. Bộ chiếu đọc dây từ thuộc tính cụm lắp ráp
+`cirnet.physical-links.v1`.
+Bên sở hữu xác thực dây dựa trên tập tài nguyên nhất quán trước khi sử dụng.
+Bộ ghi trường này cần bộ đọc hỗ trợ phần mở rộng. Bộ đọc nghiêm ngặt cũ
+từ chối trường bổ sung.
 
 ### Di trú phiên bản cũ
 

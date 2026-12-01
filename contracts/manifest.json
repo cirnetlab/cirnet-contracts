@@ -4356,6 +4356,63 @@
       "compatibility_policy": "Additive exchange profile; preserve frozen API and execution contracts."
     },
     {
+      "id": "CircuitGraphV13PhysicalEndpoint",
+      "kind": "schema",
+      "path": "contracts/circuit/circuit-v1.3.schema.json",
+      "uri": "https://cirnet.local/contracts/circuit/1.3/schema.json",
+      "pointer": "/$defs/CircuitGraphV13PhysicalEndpoint",
+      "version": "1.3",
+      "visibility": "public",
+      "producer": "canonical JSON Schema",
+      "consumers": [
+        "exchange"
+      ],
+      "validator_profile": "structural",
+      "generated_artifacts": [
+        "contracts/browser/generated/dto.ts",
+        "contracts/browser/generated/validators.js"
+      ],
+      "compatibility_policy": "Additive exchange profile; preserve frozen API and execution contracts."
+    },
+    {
+      "id": "CircuitGraphV13TerminalPort",
+      "kind": "schema",
+      "path": "contracts/circuit/circuit-v1.3.schema.json",
+      "uri": "https://cirnet.local/contracts/circuit/1.3/schema.json",
+      "pointer": "/$defs/CircuitGraphV13TerminalPort",
+      "version": "1.3",
+      "visibility": "public",
+      "producer": "canonical JSON Schema",
+      "consumers": [
+        "exchange"
+      ],
+      "validator_profile": "structural",
+      "generated_artifacts": [
+        "contracts/browser/generated/dto.ts",
+        "contracts/browser/generated/validators.js"
+      ],
+      "compatibility_policy": "Additive exchange profile; preserve frozen API and execution contracts."
+    },
+    {
+      "id": "CircuitGraphV13PhysicalLink",
+      "kind": "schema",
+      "path": "contracts/circuit/circuit-v1.3.schema.json",
+      "uri": "https://cirnet.local/contracts/circuit/1.3/schema.json",
+      "pointer": "/$defs/CircuitGraphV13PhysicalLink",
+      "version": "1.3",
+      "visibility": "public",
+      "producer": "canonical JSON Schema",
+      "consumers": [
+        "exchange"
+      ],
+      "validator_profile": "structural",
+      "generated_artifacts": [
+        "contracts/browser/generated/dto.ts",
+        "contracts/browser/generated/validators.js"
+      ],
+      "compatibility_policy": "Additive exchange profile; preserve frozen API and execution contracts."
+    },
+    {
       "id": "CircuitGraphV13Physical",
       "kind": "schema",
       "path": "contracts/circuit/circuit-v1.3.schema.json",

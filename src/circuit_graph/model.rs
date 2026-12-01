@@ -104,9 +104,10 @@ record! {
     PhysicalInstance {
         id: String, translation_mm: [f64; 3], rotation_xyzw: [f64; 4], scale: [f64; 3];
         parent: String, schematic_instance: String, model: PinnedResource, package: Package,
-        component: ComponentIdentity,
+        component: ComponentIdentity, terminal_ports: Vec<TerminalPort>,
     }
 }
+record! { TerminalPort { terminal: String, port: String; } }
 record! { Contact { id: String, position_mm: [f64; 3]; node: String } }
 record! {
     Board {
@@ -124,8 +125,21 @@ record! {
 }
 record! { ContactEndpoint { board: String, contact: String; } }
 record! { Jumper { id: String, start: ContactEndpoint, end: ContactEndpoint; properties_json: String } }
+
+/// Electrical attachment on an explicit physical instance or board contact.
+#[derive(Clone, Debug, Eq, Hash, Ord, PartialEq, PartialOrd, Deserialize, Serialize)]
+#[serde(tag = "kind", rename_all = "snake_case", deny_unknown_fields)]
+pub enum PhysicalEndpoint {
+    Contact { board: String, contact: String },
+    Port { instance: String, port: String },
+}
+
+record! {
+    PhysicalLink { id: String, start: PhysicalEndpoint, end: PhysicalEndpoint; properties_json: String }
+}
 record! {
     Physical {
-        instances: Vec<PhysicalInstance>, boards: Vec<Board>, mounts: Vec<Mount>; jumpers: Vec<Jumper>,
+        instances: Vec<PhysicalInstance>, boards: Vec<Board>, mounts: Vec<Mount>;
+        jumpers: Vec<Jumper>, links: Vec<PhysicalLink>,
     }
 }

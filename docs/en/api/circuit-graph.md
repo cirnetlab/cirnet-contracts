@@ -16,6 +16,13 @@ hierarchies, memory depth and width, and physical bindings. Existing API,
 assignment, simulation and hardware profiles retain their published schema
 references. [CircuitGraph 1.3 schema](../../../contracts/circuit/circuit-v1.3.schema.json)
 
+On 2026-12-01 the project owner approved retiring CircuitGraph 1.0–1.2 from
+the development product as feature-preserving replacements pass verification.
+CircuitGraph 1.3 is the exchange target. Keep the earlier formats available
+through the qualified Foundation, historical Git revisions and the approved
+offline conversion path. Active consumers still undergoing migration retain
+their current graph support.
+
 Use a caller-assigned circuit ID. Native provenance carries the project ID,
 the schematic ID, an optional assembly ID, the source manifest digest and
 the scoped resource digests. Instance, library, schematic and physical IDs
@@ -33,6 +40,18 @@ Fields ending in `_json` carry JSON objects as text so that a browser can
 retain extension values beyond JavaScript numeric precision. The Rust exchange
 reader and CLI accept up to 16 MiB, 20,000 instances and 100,000 nets.
 Per-array bounds are specified in the schema.
+
+The optional `physical.links` collection represents wires with at least one
+component port. A port endpoint selects an assembly instance and a declared
+port of its referenced schematic instance. A contact endpoint selects an
+explicit board instance and contact. Board-to-board jumpers retain their
+existing shape. The optional `terminal_ports` list maps package terminal IDs
+to logical ports using the selected native component variant. Mounted bonds
+require explicit terminal mappings. The projection adapter reads links from the namespaced
+`cirnet.physical-links.v1` assembly property. The owner must validate links
+against the coherent projected resource set before using them. Writers that
+emit links require a reader that supports this extension. Older strict readers
+reject the extra field.
 
 ### Historical migration
 

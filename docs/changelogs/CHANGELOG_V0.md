@@ -4,6 +4,8 @@
 
 ## Unreleased
 
+- Add explicit component-to-contact and component-to-component physical links to the evolving CircuitGraph 1.3 profile and the Format Core projection adapter.
+
 ### Added
 
 - Define the additive Virtual Digital HTTP profile for CircuitGraph 1.3 validation, revisioned circuit documents and experiment creation.

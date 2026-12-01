@@ -291,6 +291,7 @@ pub fn migrate_legacy_with_context<'a>(
         boards: vec![],
         mounts: vec![],
         jumpers: None,
+        links: None,
     };
     let mut added_boards = BTreeSet::new();
     for (&id, &module) in &index {
@@ -802,6 +803,7 @@ fn project_placement(
         scale: [1.0; 3],
         model: None,
         component: None,
+        terminal_ports: None,
     });
     if let Some(mount) = selected_mount {
         physical.mounts.push(mount);

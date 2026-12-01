@@ -121,6 +121,12 @@ function circuitGraphIssue(graph) {
         const norm = row.rotation_xyzw.reduce((sum, item) => sum + item * item, 0)
         require(Math.abs(norm - 1) <= 1e-9, '/physical/instances/rotation_xyzw', 'rotation must be a unit quaternion')
         require(row.schematic_instance === undefined || instanceIds.has(row.schematic_instance), '/physical/instances', 'unknown schematic instance')
+        if (row.terminal_ports !== undefined) {
+          const path = '/physical/instances/terminal_ports'
+          const known = ports.get(row.schematic_instance)
+          unique(row.terminal_ports.map(binding => binding.terminal), path)
+          require(known && row.terminal_ports.every(binding => known.has(binding.port)), path, 'physical terminal references an unknown schematic port')
+        }
         if (row.package !== undefined) {
           const fields = [row.package.profile, row.package.profile_revision, row.package.geometry_revision]
           require(fields.every(value => value !== undefined) || fields.every(value => value === undefined),
@@ -149,6 +155,25 @@ function circuitGraphIssue(graph) {
       for (const row of jumpers) {
         require([row.start, row.end].every(endpoint => boards.get(endpoint.board)?.has(endpoint.contact)), '/physical/jumpers', 'unknown jumper endpoint')
         opaque(row.properties_json, '/physical/jumpers/properties_json')
+      }
+      const links = physical.links ?? []
+      unique([...ids(jumpers), ...ids(links)], '/physical/links')
+      const validEndpoint = endpoint => endpoint.kind === 'contact'
+        ? boards.get(endpoint.board)?.has(endpoint.contact)
+        : ports.get(placements.get(endpoint.instance)?.schematic_instance)?.has(endpoint.port)
+      const endpointKey = endpoint => endpoint.kind === 'contact'
+        ? JSON.stringify(['contact', endpoint.board, endpoint.contact])
+        : JSON.stringify(['port', endpoint.instance, endpoint.port])
+      const pairs = new Set()
+      for (const row of links) {
+        require(validEndpoint(row.start) && validEndpoint(row.end), '/physical/links', 'unknown assembly port or board contact')
+        const start = endpointKey(row.start), end = endpointKey(row.end)
+        require(start !== end && (row.start.kind === 'port' || row.end.kind === 'port'),
+          '/physical/links', 'a physical link needs distinct endpoints and an assembly port')
+        const pair = JSON.stringify([start, end].sort())
+        require(!pairs.has(pair), '/physical/links', 'duplicate physical link')
+        pairs.add(pair)
+        opaque(row.properties_json, '/physical/links/properties_json')
       }
     }
     if (graph.provenance.kind === 'native') {

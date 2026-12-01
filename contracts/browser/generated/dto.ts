@@ -333,6 +333,21 @@ export type CircuitGraphV13Component = {
 export type CircuitGraphV13Component1 = {
   [k: string]: unknown
 }
+/**
+ * This interface was referenced by `ContractMap`'s JSON-Schema
+ * via the `definition` "CircuitGraphV13PhysicalEndpoint".
+ */
+export type CircuitGraphV13PhysicalEndpoint =
+  | {
+      kind: 'contact'
+      board: string
+      contact: string
+    }
+  | {
+      kind: 'port'
+      instance: string
+      port: string
+    }
 
 export interface ContractMap {
   CircuitGraph: CircuitGraph
@@ -524,6 +539,9 @@ export interface ContractMap {
   CircuitGraphV13Mount: CircuitGraphV13Mount
   CircuitGraphV13ContactEndpoint: CircuitGraphV13ContactEndpoint
   CircuitGraphV13Jumper: CircuitGraphV13Jumper
+  CircuitGraphV13PhysicalEndpoint: CircuitGraphV13PhysicalEndpoint
+  CircuitGraphV13TerminalPort: CircuitGraphV13TerminalPort
+  CircuitGraphV13PhysicalLink: CircuitGraphV13PhysicalLink
   CircuitGraphV13Physical: CircuitGraphV13Physical
   VirtualCircuitCreate: VirtualCircuitCreate
   VirtualCircuitSave: VirtualCircuitSave
@@ -2799,6 +2817,11 @@ export interface CircuitGraphV13Physical {
    * @maxItems 100000
    */
   jumpers?: CircuitGraphV13Jumper[]
+  /**
+   * @minItems 0
+   * @maxItems 100000
+   */
+  links?: CircuitGraphV13PhysicalLink[]
 }
 /**
  * This interface was referenced by `ContractMap`'s JSON-Schema
@@ -2826,6 +2849,11 @@ export interface CircuitGraphV13PhysicalInstance {
   model?: CircuitGraphV13Pin
   package?: CircuitGraphV13Package
   component?: CircuitGraphV13Component
+  /**
+   * @minItems 1
+   * @maxItems 4096
+   */
+  terminal_ports?: CircuitGraphV13TerminalPort[]
 }
 /**
  * This interface was referenced by `ContractMap`'s JSON-Schema
@@ -2839,6 +2867,14 @@ export interface CircuitGraphV13Package {
   geometry_revision?: string
   geometry?: CircuitGraphV13Pin
   profile_geometry?: CircuitGraphV13Pin
+}
+/**
+ * This interface was referenced by `ContractMap`'s JSON-Schema
+ * via the `definition` "CircuitGraphV13TerminalPort".
+ */
+export interface CircuitGraphV13TerminalPort {
+  terminal: string
+  port: string
 }
 /**
  * This interface was referenced by `ContractMap`'s JSON-Schema
@@ -2927,6 +2963,16 @@ export interface CircuitGraphV13Jumper {
 export interface CircuitGraphV13ContactEndpoint {
   board: string
   contact: string
+}
+/**
+ * This interface was referenced by `ContractMap`'s JSON-Schema
+ * via the `definition` "CircuitGraphV13PhysicalLink".
+ */
+export interface CircuitGraphV13PhysicalLink {
+  id: string
+  start: CircuitGraphV13PhysicalEndpoint
+  end: CircuitGraphV13PhysicalEndpoint
+  properties_json?: string
 }
 /**
  * This interface was referenced by `ContractMap`'s JSON-Schema

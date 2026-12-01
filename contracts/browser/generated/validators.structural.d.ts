@@ -191,6 +191,9 @@ export const CircuitGraphV13Lead: Validator<ContractMap['CircuitGraphV13Lead']>
 export const CircuitGraphV13Mount: Validator<ContractMap['CircuitGraphV13Mount']>
 export const CircuitGraphV13ContactEndpoint: Validator<ContractMap['CircuitGraphV13ContactEndpoint']>
 export const CircuitGraphV13Jumper: Validator<ContractMap['CircuitGraphV13Jumper']>
+export const CircuitGraphV13PhysicalEndpoint: Validator<ContractMap['CircuitGraphV13PhysicalEndpoint']>
+export const CircuitGraphV13TerminalPort: Validator<ContractMap['CircuitGraphV13TerminalPort']>
+export const CircuitGraphV13PhysicalLink: Validator<ContractMap['CircuitGraphV13PhysicalLink']>
 export const CircuitGraphV13Physical: Validator<ContractMap['CircuitGraphV13Physical']>
 export const VirtualCircuitCreate: Validator<ContractMap['VirtualCircuitCreate']>
 export const VirtualCircuitSave: Validator<ContractMap['VirtualCircuitSave']>
