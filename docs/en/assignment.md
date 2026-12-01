@@ -4,6 +4,6 @@ English · [Tiếng Việt](../vi/assignment.md)
 
 [Documentation index](index.md)
 
-[AssignmentDefinition 1.0](../../contracts/lab/assignment.schema.json) uses JSON Schema 2020-12 and shares definitions with [Physical Lab 1.0](../../contracts/lab/lab.schema.json). The semantic validator in `contracts.validation` requires unique LabEndpoint IDs. `HYBRID` is the recommended mode for the original definition. Python service consumers use the installed Contracts package.
+[AssignmentDefinitionV3](../../contracts/api/assignments-v3.schema.json) shares endpoints, instrument configuration and assessment definitions with [Physical Lab 1.0](../../contracts/lab/lab.schema.json). The registry requires unique LabEndpoint IDs and validates optional reference designs against CircuitGraph 1.3. Remote retains authoring revisions and publication boundaries and snapshots the selected assignment on experiment admission.
 
-The legacy definition remains available. [AssignmentDefinitionV2 2.0](../../contracts/api/assignments-v2.schema.json) is additive and accepts CircuitGraph 1.2 reference graphs. References and assessment do not gate safety. Graph, assignment, Physical Lab and Hardware RPC versions are independent. See the [original assignment note](../../contracts/assignment/README.md) and [versioned placement and assignments](../../contracts/design/flexible-placement.md).
+Assignment, Physical Lab and Hardware RPC versions remain independent. The frozen Foundation revision preserves the retired Assignment 1.0 and 2.0 definitions. See the [Foundation baseline](foundation-baseline.md).

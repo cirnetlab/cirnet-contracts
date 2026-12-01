@@ -2,111 +2,6 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://cirnet.local/contracts/generated/editor",
   "$defs": {
-    "CircuitGraph": {
-      "type": "object",
-      "required": [
-        "schema_version",
-        "circuit_id",
-        "modules",
-        "connections"
-      ],
-      "properties": {
-        "schema_version": {
-          "enum": [
-            "1.0",
-            "1.1"
-          ]
-        },
-        "circuit_id": {
-          "type": "string",
-          "minLength": 1
-        },
-        "modules": {
-          "type": "array",
-          "items": {
-            "$ref": "#/$defs/CircuitModule"
-          }
-        },
-        "connections": {
-          "type": "array",
-          "items": {
-            "$ref": "#/$defs/CircuitConnection"
-          }
-        },
-        "metadata": {
-          "type": "object"
-        }
-      },
-      "additionalProperties": false
-    },
-    "CircuitModule": {
-      "type": "object",
-      "required": [
-        "id",
-        "type"
-      ],
-      "properties": {
-        "id": {
-          "type": "string",
-          "minLength": 1
-        },
-        "type": {
-          "type": "string",
-          "minLength": 1
-        },
-        "position": {
-          "type": "object",
-          "properties": {
-            "x": {
-              "type": "number"
-            },
-            "y": {
-              "type": "number"
-            },
-            "z": {
-              "type": "number"
-            }
-          },
-          "additionalProperties": false
-        },
-        "rotation": {
-          "type": "number",
-          "description": "Optional editor yaw in degrees around world Y; no electrical meaning."
-        },
-        "properties": {
-          "type": "object"
-        },
-        "mount": {
-          "$ref": "#/$defs/MountBinding"
-        }
-      },
-      "additionalProperties": true,
-      "allOf": [
-        {
-          "if": {
-            "required": [
-              "mount"
-            ]
-          },
-          "then": {
-            "not": {
-              "anyOf": [
-                {
-                  "required": [
-                    "position"
-                  ]
-                },
-                {
-                  "required": [
-                    "rotation"
-                  ]
-                }
-              ]
-            }
-          }
-        }
-      ]
-    },
     "Point3": {
       "type": "object",
       "required": [
@@ -221,29 +116,6 @@
       },
       "additionalProperties": false
     },
-    "CircuitConnection": {
-      "type": "object",
-      "required": [
-        "source",
-        "destination"
-      ],
-      "properties": {
-        "source": {
-          "type": "string",
-          "minLength": 3,
-          "pattern": "^[^.]+\\.[^.]+$"
-        },
-        "destination": {
-          "type": "string",
-          "minLength": 3,
-          "pattern": "^[^.]+\\.[^.]+$"
-        },
-        "metadata": {
-          "type": "object"
-        }
-      },
-      "additionalProperties": false
-    },
     "MemoryImage": {
       "type": "object",
       "required": [
@@ -326,173 +198,6 @@
       "required": [
         "endpoint_id",
         "role"
-      ],
-      "additionalProperties": false
-    },
-    "AssignmentDefinition": {
-      "type": "object",
-      "properties": {
-        "schema_version": {
-          "const": "1.0"
-        },
-        "assignment_id": {
-          "type": "string",
-          "pattern": "^[A-Za-z0-9_][A-Za-z0-9_.:-]*$"
-        },
-        "title": {
-          "type": "string",
-          "minLength": 1
-        },
-        "reference_design_graph": {
-          "type": "object"
-        },
-        "reference_topology_graph": {
-          "$ref": "#/$defs/DetectedTopologyGraph"
-        },
-        "expected_component_set": {
-          "type": "array",
-          "items": {
-            "type": "string",
-            "minLength": 1
-          }
-        },
-        "instructor_pin_profiles": {
-          "type": "array",
-          "items": {
-            "type": "object",
-            "properties": {
-              "profile_id": {
-                "type": "string",
-                "pattern": "^[A-Za-z0-9_][A-Za-z0-9_.:-]*$"
-              },
-              "component_type": {
-                "type": "string",
-                "minLength": 1
-              },
-              "pins": {
-                "type": "array",
-                "items": {
-                  "type": "object",
-                  "properties": {
-                    "pin_id": {
-                      "type": "string",
-                      "pattern": "^[A-Za-z0-9_][A-Za-z0-9_.:-]*$"
-                    },
-                    "role": {
-                      "type": "string",
-                      "minLength": 1
-                    }
-                  },
-                  "required": [
-                    "pin_id",
-                    "role"
-                  ],
-                  "additionalProperties": false
-                }
-              }
-            },
-            "required": [
-              "profile_id",
-              "component_type",
-              "pins"
-            ],
-            "additionalProperties": false
-          }
-        },
-        "lab_endpoints": {
-          "type": "array",
-          "items": {
-            "$ref": "#/$defs/LabEndpoint"
-          }
-        },
-        "expected_behavior": {
-          "type": "object",
-          "properties": {
-            "truth_table": {
-              "type": "array",
-              "items": {
-                "type": "object",
-                "properties": {
-                  "inputs": {
-                    "type": "object",
-                    "additionalProperties": {
-                      "enum": [
-                        0,
-                        1
-                      ]
-                    }
-                  },
-                  "outputs": {
-                    "type": "object",
-                    "additionalProperties": {
-                      "enum": [
-                        0,
-                        1
-                      ]
-                    }
-                  }
-                },
-                "required": [
-                  "inputs",
-                  "outputs"
-                ],
-                "additionalProperties": false
-              }
-            },
-            "expected_signals": {
-              "type": "array",
-              "items": {
-                "type": "object",
-                "properties": {
-                  "signal": {
-                    "type": "string",
-                    "pattern": "^[A-Za-z0-9_][A-Za-z0-9_.:-]*$"
-                  },
-                  "time_ns": {
-                    "type": "integer",
-                    "minimum": 0,
-                    "maximum": 9007199254740991
-                  },
-                  "value": {
-                    "enum": [
-                      0,
-                      1
-                    ]
-                  }
-                },
-                "required": [
-                  "signal",
-                  "time_ns",
-                  "value"
-                ],
-                "additionalProperties": false
-              }
-            }
-          },
-          "required": [],
-          "additionalProperties": false
-        },
-        "assessment_policy": {
-          "enum": [
-            "STRICT_TOPOLOGY",
-            "FUNCTIONAL_ONLY",
-            "TOPOLOGY_AND_FUNCTION"
-          ]
-        },
-        "component_resolution_mode": {
-          "enum": [
-            "AUTO_DISCOVERY",
-            "INSTRUCTOR_PROFILE",
-            "HYBRID"
-          ]
-        }
-      },
-      "required": [
-        "schema_version",
-        "assignment_id",
-        "title",
-        "lab_endpoints",
-        "assessment_policy"
       ],
       "additionalProperties": false
     },
@@ -2725,86 +2430,6 @@
       ],
       "additionalProperties": false
     },
-    "ExperimentCreate": {
-      "type": "object",
-      "properties": {
-        "station_id": {
-          "type": "string",
-          "minLength": 1
-        },
-        "assignment_id": {
-          "type": "string",
-          "minLength": 1
-        },
-        "circuit_graph": {
-          "$ref": "#/$defs/CircuitGraph"
-        },
-        "clock_config": {
-          "anyOf": [
-            {
-              "type": "object",
-              "additionalProperties": false
-            },
-            {
-              "$ref": "#/$defs/ClockConfiguration"
-            }
-          ]
-        },
-        "generator_config": {
-          "type": "array",
-          "items": {
-            "$ref": "#/$defs/GeneratorConfiguration"
-          }
-        },
-        "capture_config": {
-          "$ref": "#/$defs/CaptureConfiguration"
-        },
-        "test_vectors": {
-          "type": "array",
-          "items": {
-            "$ref": "#/$defs/TestVector"
-          }
-        },
-        "circuit_document_id": {
-          "type": "string",
-          "minLength": 1,
-          "maxLength": 128
-        },
-        "circuit_revision": {
-          "type": "integer",
-          "minimum": 1,
-          "maximum": 9007199254740991
-        }
-      },
-      "required": [
-        "station_id"
-      ],
-      "additionalProperties": false,
-      "dependentRequired": {
-        "circuit_document_id": [
-          "circuit_revision"
-        ],
-        "circuit_revision": [
-          "circuit_document_id"
-        ]
-      },
-      "allOf": [
-        {
-          "if": {
-            "required": [
-              "circuit_document_id"
-            ]
-          },
-          "then": {
-            "not": {
-              "required": [
-                "circuit_graph"
-              ]
-            }
-          }
-        }
-      ]
-    },
     "TriggerConfiguration": {
       "type": "object",
       "properties": {
@@ -3749,165 +3374,6 @@
       "additionalProperties": false,
       "minProperties": 1
     },
-    "AssignmentPublication": {
-      "type": "object",
-      "properties": {
-        "published": {
-          "type": "boolean"
-        },
-        "feedback_policy": {
-          "enum": [
-            "observed_only",
-            "detailed"
-          ]
-        }
-      },
-      "required": [
-        "published"
-      ],
-      "additionalProperties": false
-    },
-    "InstructorAssignmentDocument": {
-      "type": "object",
-      "properties": {
-        "schema_version": {
-          "$ref": "#/$defs/AssignmentDefinition/properties/schema_version"
-        },
-        "assignment_id": {
-          "$ref": "#/$defs/AssignmentDefinition/properties/assignment_id"
-        },
-        "title": {
-          "$ref": "#/$defs/AssignmentDefinition/properties/title"
-        },
-        "reference_design_graph": {
-          "$ref": "#/$defs/AssignmentDefinition/properties/reference_design_graph"
-        },
-        "reference_topology_graph": {
-          "$ref": "#/$defs/AssignmentDefinition/properties/reference_topology_graph"
-        },
-        "expected_component_set": {
-          "$ref": "#/$defs/AssignmentDefinition/properties/expected_component_set"
-        },
-        "instructor_pin_profiles": {
-          "$ref": "#/$defs/AssignmentDefinition/properties/instructor_pin_profiles"
-        },
-        "lab_endpoints": {
-          "$ref": "#/$defs/AssignmentDefinition/properties/lab_endpoints"
-        },
-        "expected_behavior": {
-          "$ref": "#/$defs/AssignmentDefinition/properties/expected_behavior"
-        },
-        "assessment_policy": {
-          "$ref": "#/$defs/AssignmentDefinition/properties/assessment_policy"
-        },
-        "component_resolution_mode": {
-          "$ref": "#/$defs/AssignmentDefinition/properties/component_resolution_mode"
-        },
-        "document_kind": {
-          "const": "instructor"
-        },
-        "owner_id": {
-          "type": "string",
-          "minLength": 1
-        },
-        "published": {
-          "type": "boolean"
-        },
-        "feedback_policy": {
-          "enum": [
-            "observed_only",
-            "detailed"
-          ]
-        }
-      },
-      "required": [
-        "schema_version",
-        "assignment_id",
-        "title",
-        "lab_endpoints",
-        "assessment_policy",
-        "document_kind",
-        "owner_id",
-        "published",
-        "feedback_policy"
-      ],
-      "additionalProperties": false
-    },
-    "StudentAssignmentView": {
-      "type": "object",
-      "properties": {
-        "schema_version": {
-          "$ref": "#/$defs/AssignmentDefinition/properties/schema_version"
-        },
-        "assignment_id": {
-          "$ref": "#/$defs/AssignmentDefinition/properties/assignment_id"
-        },
-        "title": {
-          "$ref": "#/$defs/AssignmentDefinition/properties/title"
-        },
-        "assessment_policy": {
-          "$ref": "#/$defs/AssignmentDefinition/properties/assessment_policy"
-        },
-        "lab_endpoints": {
-          "type": "array",
-          "items": {
-            "type": "object",
-            "properties": {
-              "endpoint_id": {
-                "$ref": "#/$defs/LabEndpoint/properties/endpoint_id"
-              },
-              "role": {
-                "$ref": "#/$defs/LabEndpoint/properties/role"
-              },
-              "channel": {
-                "$ref": "#/$defs/LabEndpoint/properties/channel"
-              },
-              "required": {
-                "$ref": "#/$defs/LabEndpoint/properties/required"
-              }
-            },
-            "required": [
-              "endpoint_id",
-              "role"
-            ],
-            "additionalProperties": false
-          }
-        },
-        "document_kind": {
-          "const": "student"
-        },
-        "published": {
-          "const": true
-        },
-        "feedback_policy": {
-          "enum": [
-            "observed_only",
-            "detailed"
-          ]
-        }
-      },
-      "required": [
-        "schema_version",
-        "assignment_id",
-        "title",
-        "assessment_policy",
-        "lab_endpoints",
-        "document_kind",
-        "published",
-        "feedback_policy"
-      ],
-      "additionalProperties": false
-    },
-    "AssignmentView": {
-      "anyOf": [
-        {
-          "$ref": "#/$defs/StudentAssignmentView"
-        },
-        {
-          "$ref": "#/$defs/InstructorAssignmentDocument"
-        }
-      ]
-    },
     "Project": {
       "type": "object",
       "properties": {
@@ -4088,196 +3554,6 @@
       ],
       "additionalProperties": false
     },
-    "CircuitSummary": {
-      "type": "object",
-      "properties": {
-        "schema_version": {
-          "const": "1.0"
-        },
-        "document_id": {
-          "type": "string",
-          "minLength": 1,
-          "maxLength": 128
-        },
-        "project_id": {
-          "type": "string",
-          "minLength": 1,
-          "maxLength": 128
-        },
-        "owner_id": {
-          "type": "string",
-          "minLength": 1,
-          "maxLength": 128
-        },
-        "name": {
-          "type": "string",
-          "minLength": 1,
-          "maxLength": 128
-        },
-        "graph_schema_version": {
-          "$ref": "#/$defs/CircuitGraph/properties/schema_version"
-        },
-        "revision": {
-          "type": "integer",
-          "minimum": 1,
-          "maximum": 9007199254740991
-        },
-        "created_at": {
-          "type": "number",
-          "minimum": 0,
-          "maximum": 9007199254740991
-        },
-        "updated_at": {
-          "type": "number",
-          "minimum": 0,
-          "maximum": 9007199254740991
-        }
-      },
-      "required": [
-        "schema_version",
-        "document_id",
-        "project_id",
-        "owner_id",
-        "name",
-        "graph_schema_version",
-        "revision",
-        "created_at",
-        "updated_at"
-      ],
-      "additionalProperties": false
-    },
-    "CircuitDocument": {
-      "type": "object",
-      "properties": {
-        "schema_version": {
-          "const": "1.0"
-        },
-        "document_id": {
-          "type": "string",
-          "minLength": 1,
-          "maxLength": 128
-        },
-        "project_id": {
-          "type": "string",
-          "minLength": 1,
-          "maxLength": 128
-        },
-        "owner_id": {
-          "type": "string",
-          "minLength": 1,
-          "maxLength": 128
-        },
-        "name": {
-          "type": "string",
-          "minLength": 1,
-          "maxLength": 128
-        },
-        "graph_schema_version": {
-          "$ref": "#/$defs/CircuitGraph/properties/schema_version"
-        },
-        "revision": {
-          "type": "integer",
-          "minimum": 1,
-          "maximum": 9007199254740991
-        },
-        "created_at": {
-          "type": "number",
-          "minimum": 0,
-          "maximum": 9007199254740991
-        },
-        "updated_at": {
-          "type": "number",
-          "minimum": 0,
-          "maximum": 9007199254740991
-        },
-        "graph": {
-          "$ref": "#/$defs/CircuitGraph"
-        }
-      },
-      "required": [
-        "schema_version",
-        "document_id",
-        "project_id",
-        "owner_id",
-        "name",
-        "graph_schema_version",
-        "revision",
-        "created_at",
-        "updated_at",
-        "graph"
-      ],
-      "additionalProperties": false
-    },
-    "CircuitPage": {
-      "type": "object",
-      "properties": {
-        "schema_version": {
-          "const": "1.0"
-        },
-        "items": {
-          "type": "array",
-          "maxItems": 100,
-          "items": {
-            "$ref": "#/$defs/CircuitSummary"
-          }
-        },
-        "next_cursor": {
-          "type": [
-            "string",
-            "null"
-          ],
-          "maxLength": 256
-        }
-      },
-      "required": [
-        "schema_version",
-        "items",
-        "next_cursor"
-      ],
-      "additionalProperties": false
-    },
-    "CircuitCreate": {
-      "type": "object",
-      "properties": {
-        "name": {
-          "type": "string",
-          "minLength": 1,
-          "maxLength": 128
-        },
-        "graph": {
-          "$ref": "#/$defs/CircuitGraph"
-        }
-      },
-      "required": [
-        "name",
-        "graph"
-      ],
-      "additionalProperties": false
-    },
-    "CircuitSave": {
-      "type": "object",
-      "properties": {
-        "base_revision": {
-          "type": "integer",
-          "minimum": 1,
-          "maximum": 9007199254740991
-        },
-        "name": {
-          "type": "string",
-          "minLength": 1,
-          "maxLength": 128
-        },
-        "graph": {
-          "$ref": "#/$defs/CircuitGraph"
-        }
-      },
-      "required": [
-        "base_revision",
-        "name",
-        "graph"
-      ],
-      "additionalProperties": false
-    },
     "CircuitDelete": {
       "type": "object",
       "properties": {
@@ -4317,354 +3593,6 @@
         "document_id",
         "deleted",
         "revision"
-      ],
-      "additionalProperties": false
-    },
-    "ExperimentDocumentReference": {
-      "type": "object",
-      "properties": {
-        "schema_version": {
-          "const": "1.0"
-        },
-        "experiment_id": {
-          "type": "string",
-          "minLength": 1,
-          "maxLength": 128
-        },
-        "snapshot_id": {
-          "type": "string",
-          "minLength": 1,
-          "maxLength": 128
-        },
-        "source": {
-          "enum": [
-            "INLINE_GRAPH",
-            "SAVED_DOCUMENT",
-            "ASSIGNMENT_CONTEXT"
-          ]
-        },
-        "execution_mode": {
-          "enum": [
-            "simulation",
-            "hardware"
-          ]
-        },
-        "circuit_id": {
-          "type": "string",
-          "minLength": 1
-        },
-        "graph_schema_version": {
-          "anyOf": [
-            {
-              "$ref": "#/$defs/CircuitGraph/properties/schema_version"
-            },
-            {
-              "type": "null"
-            }
-          ]
-        },
-        "assignment_id": {
-          "type": [
-            "string",
-            "null"
-          ],
-          "minLength": 1
-        },
-        "document_id": {
-          "type": "string",
-          "minLength": 1,
-          "maxLength": 128
-        },
-        "revision": {
-          "type": "integer",
-          "minimum": 1,
-          "maximum": 9007199254740991
-        }
-      },
-      "required": [
-        "schema_version",
-        "experiment_id",
-        "snapshot_id",
-        "source",
-        "execution_mode",
-        "circuit_id",
-        "graph_schema_version"
-      ],
-      "additionalProperties": false,
-      "allOf": [
-        {
-          "if": {
-            "properties": {
-              "source": {
-                "const": "SAVED_DOCUMENT"
-              }
-            },
-            "required": [
-              "source"
-            ]
-          },
-          "then": {
-            "required": [
-              "document_id",
-              "revision"
-            ]
-          },
-          "else": {
-            "not": {
-              "anyOf": [
-                {
-                  "required": [
-                    "document_id"
-                  ]
-                },
-                {
-                  "required": [
-                    "revision"
-                  ]
-                }
-              ]
-            }
-          }
-        },
-        {
-          "if": {
-            "properties": {
-              "source": {
-                "const": "ASSIGNMENT_CONTEXT"
-              }
-            },
-            "required": [
-              "source"
-            ]
-          },
-          "then": {
-            "properties": {
-              "graph_schema_version": {
-                "type": "null"
-              }
-            }
-          },
-          "else": {
-            "properties": {
-              "graph_schema_version": {
-                "$ref": "#/$defs/CircuitGraph/properties/schema_version"
-              }
-            }
-          }
-        }
-      ]
-    },
-    "AssignmentAuthoringSummary": {
-      "type": "object",
-      "properties": {
-        "schema_version": {
-          "const": "1.0"
-        },
-        "assignment_id": {
-          "$ref": "#/$defs/AssignmentDefinition/properties/assignment_id"
-        },
-        "title": {
-          "$ref": "#/$defs/AssignmentDefinition/properties/title"
-        },
-        "owner_id": {
-          "type": "string",
-          "minLength": 1
-        },
-        "revision": {
-          "type": "integer",
-          "minimum": 1,
-          "maximum": 9007199254740991
-        },
-        "published": {
-          "type": "boolean"
-        },
-        "published_revision": {
-          "anyOf": [
-            {
-              "type": "integer",
-              "minimum": 1,
-              "maximum": 9007199254740991
-            },
-            {
-              "type": "null"
-            }
-          ]
-        },
-        "feedback_policy": {
-          "enum": [
-            "observed_only",
-            "detailed"
-          ]
-        },
-        "created_at": {
-          "type": "number",
-          "minimum": 0
-        },
-        "updated_at": {
-          "type": "number",
-          "minimum": 0
-        }
-      },
-      "required": [
-        "schema_version",
-        "assignment_id",
-        "title",
-        "owner_id",
-        "revision",
-        "published",
-        "published_revision",
-        "feedback_policy",
-        "created_at",
-        "updated_at"
-      ],
-      "additionalProperties": false
-    },
-    "AssignmentAuthoringDocument": {
-      "type": "object",
-      "properties": {
-        "schema_version": {
-          "const": "1.0"
-        },
-        "assignment_id": {
-          "$ref": "#/$defs/AssignmentDefinition/properties/assignment_id"
-        },
-        "title": {
-          "$ref": "#/$defs/AssignmentDefinition/properties/title"
-        },
-        "owner_id": {
-          "type": "string",
-          "minLength": 1
-        },
-        "revision": {
-          "type": "integer",
-          "minimum": 1,
-          "maximum": 9007199254740991
-        },
-        "published": {
-          "type": "boolean"
-        },
-        "published_revision": {
-          "anyOf": [
-            {
-              "type": "integer",
-              "minimum": 1,
-              "maximum": 9007199254740991
-            },
-            {
-              "type": "null"
-            }
-          ]
-        },
-        "feedback_policy": {
-          "enum": [
-            "observed_only",
-            "detailed"
-          ]
-        },
-        "created_at": {
-          "type": "number",
-          "minimum": 0
-        },
-        "updated_at": {
-          "type": "number",
-          "minimum": 0
-        },
-        "definition": {
-          "$ref": "#/$defs/AssignmentDefinition"
-        }
-      },
-      "required": [
-        "schema_version",
-        "assignment_id",
-        "title",
-        "owner_id",
-        "revision",
-        "published",
-        "published_revision",
-        "feedback_policy",
-        "created_at",
-        "updated_at",
-        "definition"
-      ],
-      "additionalProperties": false
-    },
-    "AssignmentAuthoringPage": {
-      "type": "object",
-      "properties": {
-        "schema_version": {
-          "const": "1.0"
-        },
-        "items": {
-          "type": "array",
-          "items": {
-            "$ref": "#/$defs/AssignmentAuthoringSummary"
-          }
-        },
-        "next_cursor": {
-          "type": [
-            "string",
-            "null"
-          ]
-        }
-      },
-      "required": [
-        "schema_version",
-        "items",
-        "next_cursor"
-      ],
-      "additionalProperties": false
-    },
-    "AssignmentAuthoringCreate": {
-      "type": "object",
-      "properties": {
-        "definition": {
-          "$ref": "#/$defs/AssignmentDefinition"
-        }
-      },
-      "required": [
-        "definition"
-      ],
-      "additionalProperties": false
-    },
-    "AssignmentAuthoringSave": {
-      "type": "object",
-      "properties": {
-        "base_revision": {
-          "type": "integer",
-          "minimum": 1,
-          "maximum": 9007199254740991
-        },
-        "definition": {
-          "$ref": "#/$defs/AssignmentDefinition"
-        }
-      },
-      "required": [
-        "base_revision",
-        "definition"
-      ],
-      "additionalProperties": false
-    },
-    "AssignmentAuthoringPublication": {
-      "type": "object",
-      "properties": {
-        "base_revision": {
-          "type": "integer",
-          "minimum": 1,
-          "maximum": 9007199254740991
-        },
-        "published": {
-          "type": "boolean"
-        },
-        "feedback_policy": {
-          "enum": [
-            "observed_only",
-            "detailed"
-          ]
-        }
-      },
-      "required": [
-        "base_revision",
-        "published"
       ],
       "additionalProperties": false
     },
@@ -4923,55 +3851,6 @@
         "kind",
         "domains",
         "unsupported_components"
-      ],
-      "additionalProperties": false
-    },
-    "SimulationRequest": {
-      "type": "object",
-      "properties": {
-        "schema_version": {
-          "const": "1.0"
-        },
-        "graph": {
-          "$ref": "#/$defs/CircuitGraph"
-        },
-        "capture_config": {
-          "$ref": "#/$defs/CaptureConfiguration"
-        },
-        "test_vectors": {
-          "type": "array",
-          "items": {
-            "$ref": "#/$defs/TestVector"
-          }
-        },
-        "clock_config": {
-          "anyOf": [
-            {
-              "type": "object",
-              "maxProperties": 0
-            },
-            {
-              "$ref": "#/$defs/ClockConfiguration"
-            }
-          ]
-        },
-        "inputs": {
-          "type": "object",
-          "additionalProperties": {
-            "type": "integer",
-            "enum": [
-              0,
-              1
-            ],
-            "minimum": -9007199254740991,
-            "maximum": 9007199254740991
-          }
-        }
-      },
-      "required": [
-        "schema_version",
-        "graph",
-        "capture_config"
       ],
       "additionalProperties": false
     },
@@ -6020,675 +4899,6 @@
       },
       "additionalProperties": false
     },
-    "CircuitGraphV12": {
-      "type": "object",
-      "required": [
-        "schema_version",
-        "circuit_id",
-        "modules",
-        "connections"
-      ],
-      "properties": {
-        "schema_version": {
-          "const": "1.2"
-        },
-        "circuit_id": {
-          "type": "string",
-          "minLength": 1
-        },
-        "modules": {
-          "type": "array",
-          "maxItems": 2000,
-          "items": {
-            "$ref": "#/$defs/CircuitModuleV12"
-          }
-        },
-        "connections": {
-          "type": "array",
-          "maxItems": 10000,
-          "items": {
-            "$ref": "#/$defs/CircuitConnection"
-          }
-        },
-        "metadata": {
-          "type": "object"
-        }
-      },
-      "additionalProperties": false
-    },
-    "CircuitModuleV12": {
-      "type": "object",
-      "required": [
-        "id",
-        "type"
-      ],
-      "properties": {
-        "id": {
-          "type": "string",
-          "minLength": 1
-        },
-        "type": {
-          "type": "string",
-          "minLength": 1
-        },
-        "position": {
-          "type": "object",
-          "properties": {
-            "x": {
-              "type": "number"
-            },
-            "y": {
-              "type": "number"
-            },
-            "z": {
-              "type": "number"
-            }
-          },
-          "additionalProperties": false
-        },
-        "rotation": {
-          "type": "number"
-        },
-        "properties": {
-          "type": "object"
-        },
-        "mount": {
-          "oneOf": [
-            {
-              "$ref": "#/$defs/MountBinding"
-            },
-            {
-              "$ref": "#/$defs/FlexibleMountV1"
-            },
-            {
-              "$ref": "#/$defs/FlexibleMountV2"
-            }
-          ]
-        },
-        "physicalDescriptor": {
-          "$ref": "#/$defs/PhysicalDescriptorV1"
-        }
-      },
-      "additionalProperties": true,
-      "allOf": [
-        {
-          "if": {
-            "required": [
-              "mount"
-            ]
-          },
-          "then": {
-            "not": {
-              "anyOf": [
-                {
-                  "required": [
-                    "position"
-                  ]
-                },
-                {
-                  "required": [
-                    "rotation"
-                  ]
-                }
-              ]
-            }
-          }
-        },
-        {
-          "if": {
-            "required": [
-              "type"
-            ],
-            "properties": {
-              "type": {
-                "enum": [
-                  "GENERIC_RESISTOR",
-                  "GENERIC_CAPACITOR",
-                  "GENERIC_CAPACITOR_ELECTROLYTIC",
-                  "GENERIC_DIODE",
-                  "GENERIC_ZENER_DIODE",
-                  "GENERIC_LED",
-                  "GENERIC_BUZZER",
-                  "GENERIC_BJT"
-                ]
-              }
-            }
-          },
-          "then": {
-            "properties": {
-              "properties": {
-                "$ref": "#/$defs/ComponentDesignPropertiesV1"
-              }
-            }
-          }
-        },
-        {
-          "if": {
-            "required": [
-              "type"
-            ],
-            "properties": {
-              "type": {
-                "const": "GENERIC_CAPACITOR"
-              }
-            }
-          },
-          "then": {
-            "properties": {
-              "properties": {
-                "properties": {
-                  "capacitorType": {
-                    "const": "CERAMIC"
-                  }
-                }
-              }
-            }
-          }
-        },
-        {
-          "if": {
-            "required": [
-              "type"
-            ],
-            "properties": {
-              "type": {
-                "const": "GENERIC_CAPACITOR_ELECTROLYTIC"
-              }
-            }
-          },
-          "then": {
-            "properties": {
-              "properties": {
-                "properties": {
-                  "capacitorType": {
-                    "const": "ELECTROLYTIC"
-                  }
-                }
-              }
-            }
-          }
-        }
-      ]
-    },
-    "AnySupportedCircuitGraph": {
-      "oneOf": [
-        {
-          "$ref": "#/$defs/CircuitGraph"
-        },
-        {
-          "$ref": "#/$defs/CircuitGraphV12"
-        }
-      ]
-    },
-    "CircuitSummaryV2": {
-      "type": "object",
-      "properties": {
-        "schema_version": {
-          "const": "2.0"
-        },
-        "document_id": {
-          "type": "string",
-          "minLength": 1,
-          "maxLength": 128
-        },
-        "project_id": {
-          "type": "string",
-          "minLength": 1,
-          "maxLength": 128
-        },
-        "owner_id": {
-          "type": "string",
-          "minLength": 1,
-          "maxLength": 128
-        },
-        "name": {
-          "type": "string",
-          "minLength": 1,
-          "maxLength": 128
-        },
-        "graph_schema_version": {
-          "enum": [
-            "1.0",
-            "1.1",
-            "1.2"
-          ]
-        },
-        "revision": {
-          "type": "integer",
-          "minimum": 1,
-          "maximum": 9007199254740991
-        },
-        "created_at": {
-          "type": "number",
-          "minimum": 0,
-          "maximum": 9007199254740991
-        },
-        "updated_at": {
-          "type": "number",
-          "minimum": 0,
-          "maximum": 9007199254740991
-        }
-      },
-      "required": [
-        "schema_version",
-        "document_id",
-        "project_id",
-        "owner_id",
-        "name",
-        "graph_schema_version",
-        "revision",
-        "created_at",
-        "updated_at"
-      ],
-      "additionalProperties": false
-    },
-    "CircuitDocumentV2": {
-      "type": "object",
-      "properties": {
-        "schema_version": {
-          "const": "2.0"
-        },
-        "document_id": {
-          "type": "string",
-          "minLength": 1,
-          "maxLength": 128
-        },
-        "project_id": {
-          "type": "string",
-          "minLength": 1,
-          "maxLength": 128
-        },
-        "owner_id": {
-          "type": "string",
-          "minLength": 1,
-          "maxLength": 128
-        },
-        "name": {
-          "type": "string",
-          "minLength": 1,
-          "maxLength": 128
-        },
-        "graph_schema_version": {
-          "enum": [
-            "1.0",
-            "1.1",
-            "1.2"
-          ]
-        },
-        "revision": {
-          "type": "integer",
-          "minimum": 1,
-          "maximum": 9007199254740991
-        },
-        "created_at": {
-          "type": "number",
-          "minimum": 0,
-          "maximum": 9007199254740991
-        },
-        "updated_at": {
-          "type": "number",
-          "minimum": 0,
-          "maximum": 9007199254740991
-        },
-        "graph": {
-          "$ref": "#/$defs/AnySupportedCircuitGraph"
-        }
-      },
-      "required": [
-        "schema_version",
-        "document_id",
-        "project_id",
-        "owner_id",
-        "name",
-        "graph_schema_version",
-        "revision",
-        "created_at",
-        "updated_at",
-        "graph"
-      ],
-      "additionalProperties": false
-    },
-    "CircuitPageV2": {
-      "type": "object",
-      "properties": {
-        "schema_version": {
-          "const": "2.0"
-        },
-        "items": {
-          "type": "array",
-          "maxItems": 100,
-          "items": {
-            "$ref": "#/$defs/CircuitSummaryV2"
-          }
-        },
-        "next_cursor": {
-          "type": [
-            "string",
-            "null"
-          ],
-          "maxLength": 256
-        }
-      },
-      "required": [
-        "schema_version",
-        "items",
-        "next_cursor"
-      ],
-      "additionalProperties": false
-    },
-    "CircuitCreateV2": {
-      "type": "object",
-      "properties": {
-        "name": {
-          "type": "string",
-          "minLength": 1,
-          "maxLength": 128
-        },
-        "graph": {
-          "$ref": "#/$defs/AnySupportedCircuitGraph"
-        }
-      },
-      "required": [
-        "name",
-        "graph"
-      ],
-      "additionalProperties": false
-    },
-    "CircuitSaveV2": {
-      "type": "object",
-      "properties": {
-        "base_revision": {
-          "type": "integer",
-          "minimum": 1,
-          "maximum": 9007199254740991
-        },
-        "name": {
-          "type": "string",
-          "minLength": 1,
-          "maxLength": 128
-        },
-        "graph": {
-          "$ref": "#/$defs/AnySupportedCircuitGraph"
-        }
-      },
-      "required": [
-        "base_revision",
-        "name",
-        "graph"
-      ],
-      "additionalProperties": false
-    },
-    "ExperimentDocumentReferenceV2": {
-      "type": "object",
-      "properties": {
-        "schema_version": {
-          "const": "2.0"
-        },
-        "experiment_id": {
-          "type": "string",
-          "minLength": 1,
-          "maxLength": 128
-        },
-        "snapshot_id": {
-          "type": "string",
-          "minLength": 1,
-          "maxLength": 128
-        },
-        "source": {
-          "enum": [
-            "INLINE_GRAPH",
-            "SAVED_DOCUMENT",
-            "ASSIGNMENT_CONTEXT"
-          ]
-        },
-        "execution_mode": {
-          "enum": [
-            "simulation",
-            "hardware"
-          ]
-        },
-        "circuit_id": {
-          "type": "string",
-          "minLength": 1
-        },
-        "graph_schema_version": {
-          "anyOf": [
-            {
-              "enum": [
-                "1.0",
-                "1.1",
-                "1.2"
-              ]
-            },
-            {
-              "type": "null"
-            }
-          ]
-        },
-        "assignment_id": {
-          "type": [
-            "string",
-            "null"
-          ],
-          "minLength": 1
-        },
-        "document_id": {
-          "type": "string",
-          "minLength": 1,
-          "maxLength": 128
-        },
-        "revision": {
-          "type": "integer",
-          "minimum": 1,
-          "maximum": 9007199254740991
-        }
-      },
-      "required": [
-        "schema_version",
-        "experiment_id",
-        "snapshot_id",
-        "source",
-        "execution_mode",
-        "circuit_id",
-        "graph_schema_version"
-      ],
-      "additionalProperties": false,
-      "allOf": [
-        {
-          "if": {
-            "properties": {
-              "source": {
-                "const": "SAVED_DOCUMENT"
-              }
-            },
-            "required": [
-              "source"
-            ]
-          },
-          "then": {
-            "required": [
-              "document_id",
-              "revision"
-            ]
-          },
-          "else": {
-            "not": {
-              "anyOf": [
-                {
-                  "required": [
-                    "document_id"
-                  ]
-                },
-                {
-                  "required": [
-                    "revision"
-                  ]
-                }
-              ]
-            }
-          }
-        },
-        {
-          "if": {
-            "properties": {
-              "source": {
-                "const": "ASSIGNMENT_CONTEXT"
-              }
-            },
-            "required": [
-              "source"
-            ]
-          },
-          "then": {
-            "properties": {
-              "graph_schema_version": {
-                "type": "null"
-              }
-            }
-          },
-          "else": {
-            "properties": {
-              "graph_schema_version": {
-                "enum": [
-                  "1.0",
-                  "1.1",
-                  "1.2"
-                ]
-              }
-            }
-          }
-        }
-      ]
-    },
-    "ExperimentCreateV2": {
-      "type": "object",
-      "properties": {
-        "station_id": {
-          "type": "string",
-          "minLength": 1
-        },
-        "assignment_id": {
-          "type": "string",
-          "minLength": 1
-        },
-        "circuit_graph": {
-          "$ref": "#/$defs/AnySupportedCircuitGraph"
-        },
-        "clock_config": {
-          "anyOf": [
-            {
-              "type": "object",
-              "additionalProperties": false
-            },
-            {
-              "$ref": "#/$defs/ClockConfiguration"
-            }
-          ]
-        },
-        "generator_config": {
-          "type": "array",
-          "items": {
-            "$ref": "#/$defs/GeneratorConfiguration"
-          }
-        },
-        "capture_config": {
-          "$ref": "#/$defs/CaptureConfiguration"
-        },
-        "test_vectors": {
-          "type": "array",
-          "items": {
-            "$ref": "#/$defs/TestVector"
-          }
-        },
-        "circuit_document_id": {
-          "type": "string",
-          "minLength": 1,
-          "maxLength": 128
-        },
-        "circuit_revision": {
-          "type": "integer",
-          "minimum": 1,
-          "maximum": 9007199254740991
-        }
-      },
-      "required": [
-        "station_id"
-      ],
-      "additionalProperties": false,
-      "dependentRequired": {
-        "circuit_document_id": [
-          "circuit_revision"
-        ],
-        "circuit_revision": [
-          "circuit_document_id"
-        ]
-      },
-      "allOf": [
-        {
-          "if": {
-            "required": [
-              "circuit_document_id"
-            ]
-          },
-          "then": {
-            "not": {
-              "required": [
-                "circuit_graph"
-              ]
-            }
-          }
-        }
-      ]
-    },
-    "SimulationRequestV2": {
-      "type": "object",
-      "properties": {
-        "schema_version": {
-          "const": "2.0"
-        },
-        "graph": {
-          "$ref": "#/$defs/AnySupportedCircuitGraph"
-        },
-        "capture_config": {
-          "$ref": "#/$defs/CaptureConfiguration"
-        },
-        "test_vectors": {
-          "type": "array",
-          "items": {
-            "$ref": "#/$defs/TestVector"
-          }
-        },
-        "clock_config": {
-          "anyOf": [
-            {
-              "type": "object",
-              "maxProperties": 0
-            },
-            {
-              "$ref": "#/$defs/ClockConfiguration"
-            }
-          ]
-        },
-        "inputs": {
-          "type": "object",
-          "additionalProperties": {
-            "type": "integer",
-            "enum": [
-              0,
-              1
-            ],
-            "minimum": -9007199254740991,
-            "maximum": 9007199254740991
-          }
-        }
-      },
-      "required": [
-        "schema_version",
-        "graph",
-        "capture_config"
-      ],
-      "additionalProperties": false
-    },
     "MechanicalBodyExitV1": {
       "type": "object",
       "required": [
@@ -6705,423 +4915,6 @@
         }
       },
       "additionalProperties": false
-    },
-    "AssignmentDefinitionV2": {
-      "type": "object",
-      "properties": {
-        "schema_version": {
-          "const": "2.0"
-        },
-        "assignment_id": {
-          "$ref": "#/$defs/AssignmentDefinition/properties/assignment_id"
-        },
-        "title": {
-          "$ref": "#/$defs/AssignmentDefinition/properties/title"
-        },
-        "reference_design_graph": {
-          "$ref": "#/$defs/AnySupportedCircuitGraph"
-        },
-        "reference_topology_graph": {
-          "$ref": "#/$defs/AssignmentDefinition/properties/reference_topology_graph"
-        },
-        "expected_component_set": {
-          "$ref": "#/$defs/AssignmentDefinition/properties/expected_component_set"
-        },
-        "instructor_pin_profiles": {
-          "$ref": "#/$defs/AssignmentDefinition/properties/instructor_pin_profiles"
-        },
-        "lab_endpoints": {
-          "$ref": "#/$defs/AssignmentDefinition/properties/lab_endpoints"
-        },
-        "expected_behavior": {
-          "$ref": "#/$defs/AssignmentDefinition/properties/expected_behavior"
-        },
-        "assessment_policy": {
-          "$ref": "#/$defs/AssignmentDefinition/properties/assessment_policy"
-        },
-        "component_resolution_mode": {
-          "$ref": "#/$defs/AssignmentDefinition/properties/component_resolution_mode"
-        }
-      },
-      "required": [
-        "schema_version",
-        "assignment_id",
-        "title",
-        "lab_endpoints",
-        "assessment_policy"
-      ],
-      "additionalProperties": false
-    },
-    "AnySupportedAssignmentDefinition": {
-      "anyOf": [
-        {
-          "$ref": "#/$defs/AssignmentDefinition"
-        },
-        {
-          "$ref": "#/$defs/AssignmentDefinitionV2"
-        }
-      ]
-    },
-    "AssignmentAuthoringSummaryV2": {
-      "type": "object",
-      "properties": {
-        "schema_version": {
-          "const": "2.0"
-        },
-        "assignment_id": {
-          "$ref": "#/$defs/AssignmentDefinition/properties/assignment_id"
-        },
-        "title": {
-          "$ref": "#/$defs/AssignmentDefinition/properties/title"
-        },
-        "owner_id": {
-          "type": "string",
-          "minLength": 1
-        },
-        "revision": {
-          "type": "integer",
-          "minimum": 1,
-          "maximum": 9007199254740991
-        },
-        "published": {
-          "type": "boolean"
-        },
-        "published_revision": {
-          "anyOf": [
-            {
-              "type": "integer",
-              "minimum": 1,
-              "maximum": 9007199254740991
-            },
-            {
-              "type": "null"
-            }
-          ]
-        },
-        "feedback_policy": {
-          "enum": [
-            "observed_only",
-            "detailed"
-          ]
-        },
-        "created_at": {
-          "type": "number",
-          "minimum": 0
-        },
-        "updated_at": {
-          "type": "number",
-          "minimum": 0
-        }
-      },
-      "required": [
-        "schema_version",
-        "assignment_id",
-        "title",
-        "owner_id",
-        "revision",
-        "published",
-        "published_revision",
-        "feedback_policy",
-        "created_at",
-        "updated_at"
-      ],
-      "additionalProperties": false
-    },
-    "AssignmentAuthoringDocumentV2": {
-      "type": "object",
-      "properties": {
-        "schema_version": {
-          "const": "2.0"
-        },
-        "assignment_id": {
-          "$ref": "#/$defs/AssignmentDefinition/properties/assignment_id"
-        },
-        "title": {
-          "$ref": "#/$defs/AssignmentDefinition/properties/title"
-        },
-        "owner_id": {
-          "type": "string",
-          "minLength": 1
-        },
-        "revision": {
-          "type": "integer",
-          "minimum": 1,
-          "maximum": 9007199254740991
-        },
-        "published": {
-          "type": "boolean"
-        },
-        "published_revision": {
-          "anyOf": [
-            {
-              "type": "integer",
-              "minimum": 1,
-              "maximum": 9007199254740991
-            },
-            {
-              "type": "null"
-            }
-          ]
-        },
-        "feedback_policy": {
-          "enum": [
-            "observed_only",
-            "detailed"
-          ]
-        },
-        "created_at": {
-          "type": "number",
-          "minimum": 0
-        },
-        "updated_at": {
-          "type": "number",
-          "minimum": 0
-        },
-        "definition": {
-          "$ref": "#/$defs/AnySupportedAssignmentDefinition"
-        }
-      },
-      "required": [
-        "schema_version",
-        "assignment_id",
-        "title",
-        "owner_id",
-        "revision",
-        "published",
-        "published_revision",
-        "feedback_policy",
-        "created_at",
-        "updated_at",
-        "definition"
-      ],
-      "additionalProperties": false
-    },
-    "AssignmentAuthoringPageV2": {
-      "type": "object",
-      "properties": {
-        "schema_version": {
-          "const": "2.0"
-        },
-        "items": {
-          "type": "array",
-          "items": {
-            "$ref": "#/$defs/AssignmentAuthoringSummaryV2"
-          }
-        },
-        "next_cursor": {
-          "type": [
-            "string",
-            "null"
-          ]
-        }
-      },
-      "required": [
-        "schema_version",
-        "items",
-        "next_cursor"
-      ],
-      "additionalProperties": false
-    },
-    "AssignmentAuthoringCreateV2": {
-      "type": "object",
-      "properties": {
-        "definition": {
-          "$ref": "#/$defs/AnySupportedAssignmentDefinition"
-        }
-      },
-      "required": [
-        "definition"
-      ],
-      "additionalProperties": false
-    },
-    "AssignmentAuthoringSaveV2": {
-      "type": "object",
-      "properties": {
-        "base_revision": {
-          "type": "integer",
-          "minimum": 1,
-          "maximum": 9007199254740991
-        },
-        "definition": {
-          "$ref": "#/$defs/AnySupportedAssignmentDefinition"
-        }
-      },
-      "required": [
-        "base_revision",
-        "definition"
-      ],
-      "additionalProperties": false
-    },
-    "AssignmentAuthoringPublicationV2": {
-      "type": "object",
-      "properties": {
-        "base_revision": {
-          "type": "integer",
-          "minimum": 1,
-          "maximum": 9007199254740991
-        },
-        "published": {
-          "type": "boolean"
-        },
-        "feedback_policy": {
-          "enum": [
-            "observed_only",
-            "detailed"
-          ]
-        }
-      },
-      "required": [
-        "base_revision",
-        "published"
-      ],
-      "additionalProperties": false
-    },
-    "InstructorAssignmentDocumentV2": {
-      "type": "object",
-      "properties": {
-        "schema_version": {
-          "enum": [
-            "1.0",
-            "2.0"
-          ]
-        },
-        "assignment_id": {
-          "$ref": "#/$defs/AssignmentDefinition/properties/assignment_id"
-        },
-        "title": {
-          "$ref": "#/$defs/AssignmentDefinition/properties/title"
-        },
-        "reference_design_graph": {
-          "$ref": "#/$defs/AnySupportedCircuitGraph"
-        },
-        "reference_topology_graph": {
-          "$ref": "#/$defs/AssignmentDefinition/properties/reference_topology_graph"
-        },
-        "expected_component_set": {
-          "$ref": "#/$defs/AssignmentDefinition/properties/expected_component_set"
-        },
-        "instructor_pin_profiles": {
-          "$ref": "#/$defs/AssignmentDefinition/properties/instructor_pin_profiles"
-        },
-        "lab_endpoints": {
-          "$ref": "#/$defs/AssignmentDefinition/properties/lab_endpoints"
-        },
-        "expected_behavior": {
-          "$ref": "#/$defs/AssignmentDefinition/properties/expected_behavior"
-        },
-        "assessment_policy": {
-          "$ref": "#/$defs/AssignmentDefinition/properties/assessment_policy"
-        },
-        "component_resolution_mode": {
-          "$ref": "#/$defs/AssignmentDefinition/properties/component_resolution_mode"
-        },
-        "document_kind": {
-          "const": "instructor"
-        },
-        "owner_id": {
-          "type": "string",
-          "minLength": 1
-        },
-        "published": {
-          "type": "boolean"
-        },
-        "feedback_policy": {
-          "enum": [
-            "observed_only",
-            "detailed"
-          ]
-        }
-      },
-      "required": [
-        "schema_version",
-        "assignment_id",
-        "title",
-        "lab_endpoints",
-        "assessment_policy",
-        "document_kind",
-        "owner_id",
-        "published",
-        "feedback_policy"
-      ],
-      "additionalProperties": false
-    },
-    "StudentAssignmentViewV2": {
-      "type": "object",
-      "properties": {
-        "schema_version": {
-          "enum": [
-            "1.0",
-            "2.0"
-          ]
-        },
-        "assignment_id": {
-          "$ref": "#/$defs/AssignmentDefinition/properties/assignment_id"
-        },
-        "title": {
-          "$ref": "#/$defs/AssignmentDefinition/properties/title"
-        },
-        "assessment_policy": {
-          "$ref": "#/$defs/AssignmentDefinition/properties/assessment_policy"
-        },
-        "lab_endpoints": {
-          "type": "array",
-          "items": {
-            "type": "object",
-            "properties": {
-              "endpoint_id": {
-                "$ref": "#/$defs/LabEndpoint/properties/endpoint_id"
-              },
-              "role": {
-                "$ref": "#/$defs/LabEndpoint/properties/role"
-              },
-              "channel": {
-                "$ref": "#/$defs/LabEndpoint/properties/channel"
-              },
-              "required": {
-                "$ref": "#/$defs/LabEndpoint/properties/required"
-              }
-            },
-            "required": [
-              "endpoint_id",
-              "role"
-            ],
-            "additionalProperties": false
-          }
-        },
-        "document_kind": {
-          "const": "student"
-        },
-        "published": {
-          "const": true
-        },
-        "feedback_policy": {
-          "enum": [
-            "observed_only",
-            "detailed"
-          ]
-        }
-      },
-      "required": [
-        "schema_version",
-        "assignment_id",
-        "title",
-        "assessment_policy",
-        "lab_endpoints",
-        "document_kind",
-        "published",
-        "feedback_policy"
-      ],
-      "additionalProperties": false
-    },
-    "AssignmentViewV2": {
-      "oneOf": [
-        {
-          "$ref": "#/$defs/InstructorAssignmentDocumentV2"
-        },
-        {
-          "$ref": "#/$defs/StudentAssignmentViewV2"
-        }
-      ]
     },
     "AutomaticRoutingIntentV1": {
       "type": "object",
@@ -9264,6 +7057,12 @@
         "assignment_id": {
           "type": "string",
           "pattern": "^[A-Za-z0-9_][A-Za-z0-9_.:-]*$"
+        },
+        "generator_config": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/GeneratorConfiguration"
+          }
         }
       }
     },
@@ -9919,16 +7718,212 @@
           "$ref": "#/$defs/StudentAssignmentViewV3"
         }
       ]
+    },
+    "PhysicalExperimentCreate": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "station_id",
+        "assignment_id"
+      ],
+      "properties": {
+        "station_id": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "circuit_document_id": {
+          "maxLength": 128,
+          "minLength": 1,
+          "type": "string"
+        },
+        "circuit_revision": {
+          "maximum": 9007199254740991,
+          "minimum": 1,
+          "type": "integer"
+        },
+        "capture_config": {
+          "$ref": "#/$defs/CaptureConfiguration"
+        },
+        "clock_config": {
+          "anyOf": [
+            {
+              "additionalProperties": false,
+              "type": "object"
+            },
+            {
+              "$ref": "#/$defs/ClockConfiguration"
+            }
+          ]
+        },
+        "test_vectors": {
+          "items": {
+            "$ref": "#/$defs/TestVector"
+          },
+          "type": "array"
+        },
+        "assignment_id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_][A-Za-z0-9_.:-]*$"
+        },
+        "generator_config": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/GeneratorConfiguration"
+          }
+        }
+      },
+      "dependentRequired": {
+        "circuit_document_id": [
+          "circuit_revision"
+        ],
+        "circuit_revision": [
+          "circuit_document_id"
+        ]
+      }
+    },
+    "VirtualExperimentDocumentReference": {
+      "type": "object",
+      "properties": {
+        "schema_version": {
+          "const": "3.0"
+        },
+        "experiment_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "snapshot_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "source": {
+          "enum": [
+            "SAVED_DOCUMENT",
+            "ASSIGNMENT_CONTEXT"
+          ]
+        },
+        "execution_mode": {
+          "enum": [
+            "simulation",
+            "hardware"
+          ]
+        },
+        "circuit_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "graph_schema_version": {
+          "anyOf": [
+            {
+              "const": "1.3"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "assignment_id": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "minLength": 1
+        },
+        "document_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "revision": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9007199254740991
+        }
+      },
+      "required": [
+        "schema_version",
+        "experiment_id",
+        "snapshot_id",
+        "source",
+        "execution_mode",
+        "circuit_id",
+        "graph_schema_version",
+        "assignment_id"
+      ],
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "source": {
+                "const": "SAVED_DOCUMENT"
+              }
+            },
+            "required": [
+              "source"
+            ]
+          },
+          "then": {
+            "required": [
+              "document_id",
+              "revision"
+            ]
+          },
+          "else": {
+            "not": {
+              "anyOf": [
+                {
+                  "required": [
+                    "document_id"
+                  ]
+                },
+                {
+                  "required": [
+                    "revision"
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "source": {
+                "const": "SAVED_DOCUMENT"
+              }
+            },
+            "required": [
+              "source"
+            ]
+          },
+          "then": {
+            "properties": {
+              "graph_schema_version": {
+                "const": "1.3"
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "graph_schema_version": {
+                "type": "null"
+              },
+              "execution_mode": {
+                "const": "hardware"
+              },
+              "assignment_id": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      ]
     }
   },
   "type": "object",
   "properties": {
-    "CircuitGraph": {
-      "$ref": "#/$defs/CircuitGraph"
-    },
-    "CircuitModule": {
-      "$ref": "#/$defs/CircuitModule"
-    },
     "Point3": {
       "$ref": "#/$defs/Point3"
     },
@@ -9938,17 +7933,11 @@
     "MountBinding": {
       "$ref": "#/$defs/MountBinding"
     },
-    "CircuitConnection": {
-      "$ref": "#/$defs/CircuitConnection"
-    },
     "MemoryImage": {
       "$ref": "#/$defs/MemoryImage"
     },
     "LabEndpoint": {
       "$ref": "#/$defs/LabEndpoint"
-    },
-    "AssignmentDefinition": {
-      "$ref": "#/$defs/AssignmentDefinition"
     },
     "DetectedNode": {
       "$ref": "#/$defs/DetectedNode"
@@ -10085,9 +8074,6 @@
     "StationDescriptor": {
       "$ref": "#/$defs/StationDescriptor"
     },
-    "ExperimentCreate": {
-      "$ref": "#/$defs/ExperimentCreate"
-    },
     "TriggerConfiguration": {
       "$ref": "#/$defs/TriggerConfiguration"
     },
@@ -10157,18 +8143,6 @@
     "UserUpdate": {
       "$ref": "#/$defs/UserUpdate"
     },
-    "AssignmentPublication": {
-      "$ref": "#/$defs/AssignmentPublication"
-    },
-    "InstructorAssignmentDocument": {
-      "$ref": "#/$defs/InstructorAssignmentDocument"
-    },
-    "StudentAssignmentView": {
-      "$ref": "#/$defs/StudentAssignmentView"
-    },
-    "AssignmentView": {
-      "$ref": "#/$defs/AssignmentView"
-    },
     "Project": {
       "$ref": "#/$defs/Project"
     },
@@ -10187,47 +8161,11 @@
     "ProjectDeletion": {
       "$ref": "#/$defs/ProjectDeletion"
     },
-    "CircuitSummary": {
-      "$ref": "#/$defs/CircuitSummary"
-    },
-    "CircuitDocument": {
-      "$ref": "#/$defs/CircuitDocument"
-    },
-    "CircuitPage": {
-      "$ref": "#/$defs/CircuitPage"
-    },
-    "CircuitCreate": {
-      "$ref": "#/$defs/CircuitCreate"
-    },
-    "CircuitSave": {
-      "$ref": "#/$defs/CircuitSave"
-    },
     "CircuitDelete": {
       "$ref": "#/$defs/CircuitDelete"
     },
     "CircuitDeletion": {
       "$ref": "#/$defs/CircuitDeletion"
-    },
-    "ExperimentDocumentReference": {
-      "$ref": "#/$defs/ExperimentDocumentReference"
-    },
-    "AssignmentAuthoringSummary": {
-      "$ref": "#/$defs/AssignmentAuthoringSummary"
-    },
-    "AssignmentAuthoringDocument": {
-      "$ref": "#/$defs/AssignmentAuthoringDocument"
-    },
-    "AssignmentAuthoringPage": {
-      "$ref": "#/$defs/AssignmentAuthoringPage"
-    },
-    "AssignmentAuthoringCreate": {
-      "$ref": "#/$defs/AssignmentAuthoringCreate"
-    },
-    "AssignmentAuthoringSave": {
-      "$ref": "#/$defs/AssignmentAuthoringSave"
-    },
-    "AssignmentAuthoringPublication": {
-      "$ref": "#/$defs/AssignmentAuthoringPublication"
     },
     "ExperimentHistoryPage": {
       "$ref": "#/$defs/ExperimentHistoryPage"
@@ -10255,9 +8193,6 @@
     },
     "SimulationClassification": {
       "$ref": "#/$defs/SimulationClassification"
-    },
-    "SimulationRequest": {
-      "$ref": "#/$defs/SimulationRequest"
     },
     "SimulationCapture": {
       "$ref": "#/$defs/SimulationCapture"
@@ -10310,74 +8245,8 @@
     "FlexibleMechanicsCatalog": {
       "$ref": "#/$defs/FlexibleMechanicsCatalog"
     },
-    "CircuitGraphV12": {
-      "$ref": "#/$defs/CircuitGraphV12"
-    },
-    "CircuitModuleV12": {
-      "$ref": "#/$defs/CircuitModuleV12"
-    },
-    "AnySupportedCircuitGraph": {
-      "$ref": "#/$defs/AnySupportedCircuitGraph"
-    },
-    "CircuitSummaryV2": {
-      "$ref": "#/$defs/CircuitSummaryV2"
-    },
-    "CircuitDocumentV2": {
-      "$ref": "#/$defs/CircuitDocumentV2"
-    },
-    "CircuitPageV2": {
-      "$ref": "#/$defs/CircuitPageV2"
-    },
-    "CircuitCreateV2": {
-      "$ref": "#/$defs/CircuitCreateV2"
-    },
-    "CircuitSaveV2": {
-      "$ref": "#/$defs/CircuitSaveV2"
-    },
-    "ExperimentDocumentReferenceV2": {
-      "$ref": "#/$defs/ExperimentDocumentReferenceV2"
-    },
-    "ExperimentCreateV2": {
-      "$ref": "#/$defs/ExperimentCreateV2"
-    },
-    "SimulationRequestV2": {
-      "$ref": "#/$defs/SimulationRequestV2"
-    },
     "MechanicalBodyExitV1": {
       "$ref": "#/$defs/MechanicalBodyExitV1"
-    },
-    "AssignmentDefinitionV2": {
-      "$ref": "#/$defs/AssignmentDefinitionV2"
-    },
-    "AnySupportedAssignmentDefinition": {
-      "$ref": "#/$defs/AnySupportedAssignmentDefinition"
-    },
-    "AssignmentAuthoringSummaryV2": {
-      "$ref": "#/$defs/AssignmentAuthoringSummaryV2"
-    },
-    "AssignmentAuthoringDocumentV2": {
-      "$ref": "#/$defs/AssignmentAuthoringDocumentV2"
-    },
-    "AssignmentAuthoringPageV2": {
-      "$ref": "#/$defs/AssignmentAuthoringPageV2"
-    },
-    "AssignmentAuthoringCreateV2": {
-      "$ref": "#/$defs/AssignmentAuthoringCreateV2"
-    },
-    "AssignmentAuthoringSaveV2": {
-      "$ref": "#/$defs/AssignmentAuthoringSaveV2"
-    },
-    "AssignmentAuthoringPublicationV2": {
-      "$ref": "#/$defs/AssignmentAuthoringPublicationV2"
-    },
-    "InstructorAssignmentDocumentV2": {
-      "$ref": "#/$defs/InstructorAssignmentDocumentV2"
-    },
-    "StudentAssignmentViewV2": {
-      "$ref": "#/$defs/StudentAssignmentViewV2"
-    },
-    "AssignmentViewV2": {
-      "$ref": "#/$defs/AssignmentViewV2"
     },
     "AutomaticRoutingIntentV1": {
       "$ref": "#/$defs/AutomaticRoutingIntentV1"
@@ -10549,18 +8418,20 @@
     },
     "AssignmentViewV3": {
       "$ref": "#/$defs/AssignmentViewV3"
+    },
+    "PhysicalExperimentCreate": {
+      "$ref": "#/$defs/PhysicalExperimentCreate"
+    },
+    "VirtualExperimentDocumentReference": {
+      "$ref": "#/$defs/VirtualExperimentDocumentReference"
     }
   },
   "required": [
-    "CircuitGraph",
-    "CircuitModule",
     "Point3",
     "PinContactBinding",
     "MountBinding",
-    "CircuitConnection",
     "MemoryImage",
     "LabEndpoint",
-    "AssignmentDefinition",
     "DetectedNode",
     "DetectedConnection",
     "ObservedPhysicalComponent",
@@ -10606,7 +8477,6 @@
     "PhysicalPreviewResult",
     "PublicStationCapabilities",
     "StationDescriptor",
-    "ExperimentCreate",
     "TriggerConfiguration",
     "InstrumentConfigureRequest",
     "InstrumentOperationResult",
@@ -10630,30 +8500,14 @@
     "UserView",
     "UserCreate",
     "UserUpdate",
-    "AssignmentPublication",
-    "InstructorAssignmentDocument",
-    "StudentAssignmentView",
-    "AssignmentView",
     "Project",
     "ProjectPage",
     "ProjectCreate",
     "ProjectUpdate",
     "ProjectDelete",
     "ProjectDeletion",
-    "CircuitSummary",
-    "CircuitDocument",
-    "CircuitPage",
-    "CircuitCreate",
-    "CircuitSave",
     "CircuitDelete",
     "CircuitDeletion",
-    "ExperimentDocumentReference",
-    "AssignmentAuthoringSummary",
-    "AssignmentAuthoringDocument",
-    "AssignmentAuthoringPage",
-    "AssignmentAuthoringCreate",
-    "AssignmentAuthoringSave",
-    "AssignmentAuthoringPublication",
     "ExperimentHistoryPage",
     "ExperimentActiveSnapshot",
     "InstrumentControlAccess",
@@ -10663,7 +8517,6 @@
     "SignalPortDefinition",
     "SignalDomainNamespace",
     "SimulationClassification",
-    "SimulationRequest",
     "SimulationCapture",
     "SimulationResult",
     "SimulationErrorResult",
@@ -10681,29 +8534,7 @@
     "MechanicalAuthoringProfileV1",
     "ComponentDesignPropertiesV1",
     "FlexibleMechanicsCatalog",
-    "CircuitGraphV12",
-    "CircuitModuleV12",
-    "AnySupportedCircuitGraph",
-    "CircuitSummaryV2",
-    "CircuitDocumentV2",
-    "CircuitPageV2",
-    "CircuitCreateV2",
-    "CircuitSaveV2",
-    "ExperimentDocumentReferenceV2",
-    "ExperimentCreateV2",
-    "SimulationRequestV2",
     "MechanicalBodyExitV1",
-    "AssignmentDefinitionV2",
-    "AnySupportedAssignmentDefinition",
-    "AssignmentAuthoringSummaryV2",
-    "AssignmentAuthoringDocumentV2",
-    "AssignmentAuthoringPageV2",
-    "AssignmentAuthoringCreateV2",
-    "AssignmentAuthoringSaveV2",
-    "AssignmentAuthoringPublicationV2",
-    "InstructorAssignmentDocumentV2",
-    "StudentAssignmentViewV2",
-    "AssignmentViewV2",
     "AutomaticRoutingIntentV1",
     "FlexibleMountV2",
     "PhysicalDescriptorV1",
@@ -10760,7 +8591,9 @@
     "AssignmentAuthoringPublicationV3",
     "InstructorAssignmentDocumentV3",
     "StudentAssignmentViewV3",
-    "AssignmentViewV3"
+    "AssignmentViewV3",
+    "PhysicalExperimentCreate",
+    "VirtualExperimentDocumentReference"
   ],
   "additionalProperties": false
 }

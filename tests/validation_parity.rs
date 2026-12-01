@@ -58,11 +58,6 @@ fn shared_profiles_match_conformance_corpus() {
 }
 
 #[test]
-fn authoring_and_reference_design_match_conformance_corpus() {
-    corpus("assignment-v2-conformance.json", "");
-}
-
-#[test]
 fn canonical_assignment_validates_references_without_admitting_historical_graphs() {
     let request = json!({
         "definition": {
@@ -119,6 +114,50 @@ fn canonical_assignment_validates_references_without_admitting_historical_graphs
 }
 
 #[test]
+fn canonical_experiment_reference_distinguishes_saved_graphs_from_assignment_only_runs() {
+    let name = "VirtualExperimentDocumentReference";
+    let mut saved = json!({
+        "schema_version":"3.0","experiment_id":"run","snapshot_id":"snapshot",
+        "source":"SAVED_DOCUMENT","execution_mode":"simulation","circuit_id":"circuit",
+        "graph_schema_version":"1.3","assignment_id":null,"document_id":"document","revision":1
+    });
+    assert_eq!(
+        registry().validate(name, "transport", &saved).unwrap(),
+        saved
+    );
+    for version in ["1.0", "1.1", "1.2"] {
+        saved["graph_schema_version"] = json!(version);
+        assert!(registry().validate(name, "transport", &saved).is_err());
+    }
+
+    let mut physical = json!({
+        "schema_version":"3.0","experiment_id":"run","snapshot_id":"snapshot",
+        "source":"ASSIGNMENT_CONTEXT","execution_mode":"hardware","circuit_id":"circuit",
+        "graph_schema_version":null,"assignment_id":"assignment"
+    });
+    assert_eq!(
+        registry().validate(name, "transport", &physical).unwrap(),
+        physical
+    );
+    physical["document_id"] = json!("private");
+    assert!(registry().validate(name, "transport", &physical).is_err());
+
+    let mut request = json!({"station_id":"lab","assignment_id":"assignment"});
+    let name = "PhysicalExperimentCreate";
+    assert_eq!(
+        registry().validate(name, "transport", &request).unwrap(),
+        request
+    );
+    request["circuit_document_id"] = json!("document");
+    assert!(registry().validate(name, "transport", &request).is_err());
+    request["circuit_revision"] = json!(1);
+    assert_eq!(
+        registry().validate(name, "transport", &request).unwrap(),
+        request
+    );
+}
+
+#[test]
 fn instrument_acknowledgements_match_conformance_corpus() {
     corpus("instrument-control-conformance.json", "");
 }
@@ -141,7 +180,7 @@ fn unknown_contract_and_profile_are_distinct_from_invalid_data() {
 }
 
 #[test]
-fn required_and_semantic_paths_escape_property_names() {
+fn required_field_path_names_missing_property() {
     issue(
         registry().validate(
             "DigitalObservation",
@@ -151,16 +190,6 @@ fn required_and_semantic_paths_escape_property_names() {
         "SCHEMA_REQUIRED",
         "/signal",
         "transport",
-    );
-    let module = json!({
-        "id":"CLK", "type":"CLOCK",
-        "signal_domains":{"version":"1.0","ports":{"A~/B":"CLOCK"}}
-    });
-    issue(
-        registry().validate("CircuitModule", "editor", &module),
-        "UNKNOWN_SIGNAL_PORT",
-        "/signal_domains/ports/A~0~1B",
-        "editor",
     );
 }
 
@@ -208,17 +237,19 @@ fn numeric_profiles_preserve_exact_values_and_reject_overflow() {
 
 #[test]
 fn schema_defaults_never_change_optional_presence() {
-    let absent = json!({"id":"CLK","type":"CLOCK"});
-    let explicit = json!({"id":"CLK","type":"CLOCK","properties":{}});
+    let absent =
+        json!({"version":1,"color":"#ff0000","routeMode":"FREE","controlPoints":[],"thickness":1});
+    let mut explicit = absent.clone();
+    explicit["layer"] = json!(0);
     assert_eq!(
         registry()
-            .validate("CircuitModule", "editor", &absent)
+            .validate("WireVisual", "editor", &absent)
             .unwrap(),
         absent
     );
     assert_eq!(
         registry()
-            .validate("CircuitModule", "editor", &explicit)
+            .validate("WireVisual", "editor", &explicit)
             .unwrap(),
         explicit
     );
@@ -245,8 +276,8 @@ fn bundle_relocates_relative_and_legacy_refs_without_mutating_source() {
         .schema_bundle(true, "transport", "#/$defs/")
         .unwrap();
     assert_eq!(
-        bundle["$defs"]["CircuitGraph"]["properties"]["modules"]["items"]["$ref"],
-        "#/$defs/CircuitModule"
+        bundle["$defs"]["CircuitGraphV13"]["properties"]["instances"]["items"]["$ref"],
+        "#/$defs/CircuitGraphV13Instance"
     );
     assert_eq!(
         bundle["$defs"]["ClockConfiguration"]["properties"]["period_ns"]["maximum"],
@@ -279,54 +310,6 @@ fn analog_capture_quality_paths_point_to_nested_ranges() {
         "/quality/invalid_ranges/0",
         "structural",
     );
-}
-
-#[test]
-fn reference_designs_match_rigid_flexible_and_sealed_fixture_corpora() {
-    for file in [
-        "contracts/design-models/fixtures/flexible-mounting-parity.json",
-        "tests/fixtures/design/rigid-leads-parity.json",
-        "tests/fixtures/design/sealed-package-parity.json",
-    ] {
-        let data: Value = serde_json::from_slice(&fs::read(root().join(file)).unwrap()).unwrap();
-        for case in data["cases"].as_array().unwrap() {
-            let id = case["id"].as_str().unwrap();
-            let value = json!({
-                "schema_version":"2.0",
-                "assignment_id":"reference",
-                "title":"Reference",
-                "lab_endpoints":[],
-                "assessment_policy":"FUNCTIONAL_ONLY",
-                "reference_design_graph":case["graph"],
-            });
-            let result = registry().validate("AssignmentDefinitionV2", "transport", &value);
-            if case["valid"] == true {
-                assert_eq!(
-                    result.unwrap_or_else(|error| panic!("{id}: {error}")),
-                    value,
-                    "{id}"
-                );
-            } else {
-                let ValidationError::Invalid(issue) = result.expect_err(id) else {
-                    panic!("{id}: expected validation issue");
-                };
-                assert!(
-                    issue.path.starts_with("/reference_design_graph"),
-                    "{id}: {issue:?}"
-                );
-                if let Some(reason) = case["reason"].as_str() {
-                    let (before, after) = reason.split_once(".*").unwrap();
-                    assert!(
-                        issue
-                            .message
-                            .split_once(before)
-                            .is_some_and(|(_, tail)| tail.contains(after)),
-                        "{id}: {issue:?}",
-                    );
-                }
-            }
-        }
-    }
 }
 
 #[test]
@@ -449,14 +432,13 @@ fn manifest_rejects_symlinked_schemas_outside_the_source_root() {
 
 #[test]
 fn overflowed_decimal_reports_the_escaped_nonfinite_path() {
-    let value: Value = serde_json::from_str(
-        r#"{"id":"CLK","type":"CLOCK","properties":{"a~/b":1e9999999999999999999999}}"#,
-    )
-    .unwrap();
+    let value: Value =
+        serde_json::from_str(r#"{"time_ns":0,"inputs":{"a~/b":1e9999999999999999999999}}"#)
+            .unwrap();
     issue(
-        registry().validate("CircuitModule", "structural", &value),
+        registry().validate("TestVector", "structural", &value),
         "NONFINITE_NUMBER",
-        "/properties/a~0~1b",
+        "/inputs/a~0~1b",
         "structural",
     );
 }
@@ -553,94 +535,6 @@ fn pattern_properties_adapt_end_anchors_without_rewriting_escaped_dollars() {
         registry
             .validate("Probe", "structural", &json!({"x\r\n":42}))
             .is_err()
-    );
-}
-
-fn reference_assignment(fixture: &str, id: &str) -> Value {
-    let fixtures: Value = serde_json::from_slice(&fs::read(root().join(fixture)).unwrap()).unwrap();
-    let graph = &fixtures["cases"]
-        .as_array()
-        .unwrap()
-        .iter()
-        .find(|case| case["id"] == id)
-        .unwrap()["graph"];
-    json!({
-        "schema_version":"2.0","assignment_id":"reference","title":"Reference",
-        "lab_endpoints":[],"assessment_policy":"FUNCTIONAL_ONLY","reference_design_graph":graph,
-    })
-}
-
-#[test]
-fn flexible_reference_design_rejects_out_of_range_world_pose() {
-    let huge: Value = serde_json::from_str(&format!("1{}", "0".repeat(400))).unwrap();
-    for (fixture, id) in [
-        (
-            "contracts/design-models/fixtures/flexible-mounting-parity.json",
-            "axial-horizontal",
-        ),
-        (
-            "tests/fixtures/design/sealed-package-parity.json",
-            "sealed-generic_resistor-11",
-        ),
-    ] {
-        for field in ["position", "rotation"] {
-            let mut value = reference_assignment(fixture, id);
-            let board = &mut value["reference_design_graph"]["modules"][0];
-            assert!(board["type"].as_str().unwrap().starts_with("BREADBOARD"));
-            if field == "position" {
-                board["position"]["x"] = huge.clone();
-            } else {
-                board["rotation"] = huge.clone();
-            }
-            let ValidationError::Invalid(issue) = registry()
-                .validate("AssignmentDefinitionV2", "transport", &value)
-                .expect_err(id)
-            else {
-                panic!("{id}: expected validation issue");
-            };
-            assert_eq!(issue.code, "INVALID_REFERENCE_DESIGN", "{id} {field}");
-            assert_eq!(issue.path, "/reference_design_graph", "{id} {field}");
-            assert_eq!(
-                issue.message, "Physical world pose is outside supported numerical bounds",
-                "{id} {field}"
-            );
-        }
-    }
-}
-
-#[test]
-fn rigid_reference_design_wraps_integer_yaw_before_float_conversion() {
-    let fixture = "tests/fixtures/design/rigid-leads-parity.json";
-    let id = "clear-current-dip";
-    let mut value = reference_assignment(fixture, id);
-    let modules = value["reference_design_graph"]["modules"]
-        .as_array_mut()
-        .unwrap();
-    let mounted = modules
-        .iter_mut()
-        .find(|module| module.get("mount").is_some())
-        .unwrap();
-    mounted["mount"]["pose"]["rotation"] = json!(3_600_000_000_000_000_360_u64);
-    assert_eq!(
-        registry()
-            .validate("AssignmentDefinitionV2", "transport", &value)
-            .unwrap(),
-        value
-    );
-    let mut value = reference_assignment(fixture, id);
-    let modules = value["reference_design_graph"]["modules"]
-        .as_array_mut()
-        .unwrap();
-    let board = modules
-        .iter_mut()
-        .find(|module| module["type"].as_str().unwrap().starts_with("BREADBOARD"))
-        .unwrap();
-    board["rotation"] = serde_json::from_str(&format!("1{}", "0".repeat(400))).unwrap();
-    assert_eq!(
-        registry()
-            .validate("AssignmentDefinitionV2", "transport", &value)
-            .unwrap(),
-        value
     );
 }
 

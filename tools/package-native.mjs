@@ -109,7 +109,7 @@ const resources = source.files.filter(({ path }) => {
   return /^(contracts|device-library)\//.test(path) && /\.(?:json|proto)$/.test(path) &&
     !relocated.has(path) &&
     !path.split('/').some(part => ['fixtures', 'examples', 'browser'].includes(part)) &&
-    path !== 'contracts/compatibility/2026-10-16/hardware/v2/rpc_v2.proto'
+    !path.startsWith('contracts/compatibility/')
 })
 for (const path of ['LICENSE', 'LICENSING.md', 'LICENSES/GPL-3.0.txt', 'LICENSES/Apache-2.0.txt']) {
   await include(join(root, ...path.split('/')), path)

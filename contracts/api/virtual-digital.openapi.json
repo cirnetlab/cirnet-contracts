@@ -262,6 +262,12 @@
           "assignment_id": {
             "type": "string",
             "pattern": "^[A-Za-z0-9_][A-Za-z0-9_.:-]*$"
+          },
+          "generator_config": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/GeneratorConfiguration"
+            }
           }
         },
         "x-cirnet-contract": {
@@ -1422,6 +1428,218 @@
           "uri": "https://cirnet.local/contracts/circuit/1.3/schema.json",
           "version": "1.3"
         }
+      },
+      "PhysicalExperimentCreate": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "station_id",
+          "assignment_id"
+        ],
+        "properties": {
+          "station_id": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "circuit_document_id": {
+            "maxLength": 128,
+            "minLength": 1,
+            "type": "string"
+          },
+          "circuit_revision": {
+            "maximum": 9007199254740991,
+            "minimum": 1,
+            "type": "integer"
+          },
+          "capture_config": {
+            "$ref": "#/components/schemas/CaptureConfiguration"
+          },
+          "clock_config": {
+            "anyOf": [
+              {
+                "additionalProperties": false,
+                "type": "object"
+              },
+              {
+                "$ref": "#/components/schemas/ClockConfiguration"
+              }
+            ]
+          },
+          "test_vectors": {
+            "items": {
+              "$ref": "#/components/schemas/TestVector"
+            },
+            "type": "array"
+          },
+          "assignment_id": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9_][A-Za-z0-9_.:-]*$"
+          },
+          "generator_config": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/GeneratorConfiguration"
+            }
+          }
+        },
+        "dependentRequired": {
+          "circuit_document_id": [
+            "circuit_revision"
+          ],
+          "circuit_revision": [
+            "circuit_document_id"
+          ]
+        },
+        "x-cirnet-contract": {
+          "id": "PhysicalExperimentCreate",
+          "uri": "https://cirnet.local/contracts/public/virtual-digital/3.0/schema.json#/$defs/PhysicalExperimentCreate",
+          "version": "3.0"
+        }
+      },
+      "VirtualExperimentDocumentReference": {
+        "type": "object",
+        "properties": {
+          "schema_version": {
+            "const": "3.0"
+          },
+          "experiment_id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+          },
+          "snapshot_id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+          },
+          "source": {
+            "enum": [
+              "SAVED_DOCUMENT",
+              "ASSIGNMENT_CONTEXT"
+            ]
+          },
+          "execution_mode": {
+            "enum": [
+              "simulation",
+              "hardware"
+            ]
+          },
+          "circuit_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "graph_schema_version": {
+            "anyOf": [
+              {
+                "const": "1.3"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "assignment_id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1
+          },
+          "document_id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+          },
+          "revision": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 9007199254740991
+          }
+        },
+        "required": [
+          "schema_version",
+          "experiment_id",
+          "snapshot_id",
+          "source",
+          "execution_mode",
+          "circuit_id",
+          "graph_schema_version",
+          "assignment_id"
+        ],
+        "additionalProperties": false,
+        "allOf": [
+          {
+            "if": {
+              "properties": {
+                "source": {
+                  "const": "SAVED_DOCUMENT"
+                }
+              },
+              "required": [
+                "source"
+              ]
+            },
+            "then": {
+              "required": [
+                "document_id",
+                "revision"
+              ]
+            },
+            "else": {
+              "not": {
+                "anyOf": [
+                  {
+                    "required": [
+                      "document_id"
+                    ]
+                  },
+                  {
+                    "required": [
+                      "revision"
+                    ]
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "source": {
+                  "const": "SAVED_DOCUMENT"
+                }
+              },
+              "required": [
+                "source"
+              ]
+            },
+            "then": {
+              "properties": {
+                "graph_schema_version": {
+                  "const": "1.3"
+                }
+              }
+            },
+            "else": {
+              "properties": {
+                "graph_schema_version": {
+                  "type": "null"
+                },
+                "execution_mode": {
+                  "const": "hardware"
+                },
+                "assignment_id": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        ],
+        "x-cirnet-contract": {
+          "id": "VirtualExperimentDocumentReference",
+          "uri": "https://cirnet.local/contracts/public/virtual-digital/3.0/schema.json#/$defs/VirtualExperimentDocumentReference",
+          "version": "3.0"
+        }
       }
     }
   },
@@ -2394,6 +2612,323 @@
           }
         ],
         "summary": "Create Experiment"
+      }
+    },
+    "/api/v3/experiments/{experiment_id}/document-reference": {
+      "get": {
+        "operationId": "getVirtualExperimentDocumentReference",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "experiment_id",
+            "required": true,
+            "schema": {
+              "title": "Experiment Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/VirtualExperimentDocumentReference"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Malformed request"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Authentication required"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Access denied"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Resource not found"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "State or operation conflict"
+          },
+          "412": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Revision precondition failed"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Contract or configuration validation failed"
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Admission limit exceeded"
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Unexpected service failure"
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Required service unavailable"
+          },
+          "504": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Gateway timeout"
+          }
+        },
+        "security": [
+          {
+            "ServerSession": []
+          }
+        ],
+        "summary": "Get immutable experiment circuit reference"
+      }
+    },
+    "/api/v3/physical-experiments": {
+      "post": {
+        "operationId": "createPhysicalExperiment",
+        "parameters": [
+          {
+            "in": "header",
+            "name": "Idempotency-Key",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "maxLength": 128,
+                  "minLength": 1,
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Idempotency-Key"
+            }
+          },
+          {
+            "description": "Exact configured HTTP origin. Browser fetch supplies this header; wildcard credentials are forbidden.",
+            "in": "header",
+            "name": "Origin",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PhysicalExperimentCreate"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ExperimentRecord"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Malformed request"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Authentication required"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Access denied"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Resource not found"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "State or operation conflict"
+          },
+          "412": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Revision precondition failed"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Contract or configuration validation failed"
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Admission limit exceeded"
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Unexpected service failure"
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Required service unavailable"
+          },
+          "504": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Gateway timeout"
+          }
+        },
+        "security": [
+          {
+            "CsrfToken": [],
+            "ServerSession": []
+          }
+        ],
+        "summary": "Create a physical experiment from a canonical assignment"
       }
     }
   }

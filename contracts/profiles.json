@@ -2,7 +2,7 @@
   "version": "1.0",
   "profiles": {
     "structural": {
-      "description": "Historical document shape without transport numeric restrictions; never coerces or normalizes stored data.",
+      "description": "Document shape without transport numeric restrictions. Preserves stored data.",
       "integer": null,
       "definitions": {}
     },
@@ -12,7 +12,7 @@
       "definitions": {}
     },
     "transport": {
-      "description": "Browser-safe Lab DTOs and protobuf v2 uint32 limits; intersect these bounds with historical schemas.",
+      "description": "Browser-safe Lab DTOs and protobuf v2 uint32 limits, applied alongside the schema constraints.",
       "integer": { "minimum": -9007199254740991, "maximum": 9007199254740991 },
       "definitions": {
         "LabEndpoint": { "properties": { "channel": { "maximum": 4294967295 } } },

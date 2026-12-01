@@ -11,7 +11,7 @@
       ],
       "properties": {
         "position": {
-          "$ref": "https://cirnet.local/contracts/circuit/1.x/module.schema.json#/$defs/point"
+          "$ref": "https://cirnet.local/contracts/design/placement-geometry/1.0/schema.json#/$defs/point"
         },
         "rotation": {
           "type": "object",
@@ -58,7 +58,7 @@
           "type": "array",
           "maxItems": 8,
           "items": {
-            "$ref": "https://cirnet.local/contracts/circuit/1.x/module.schema.json#/$defs/point"
+            "$ref": "https://cirnet.local/contracts/design/placement-geometry/1.0/schema.json#/$defs/point"
           }
         }
       },
@@ -128,7 +128,7 @@
           "minItems": 2,
           "maxItems": 2,
           "items": {
-            "$ref": "https://cirnet.local/contracts/circuit/1.x/module.schema.json#/$defs/pinContact"
+            "$ref": "https://cirnet.local/contracts/design/placement-geometry/1.0/schema.json#/$defs/pinContact"
           }
         },
         "leads": {
@@ -154,7 +154,7 @@
           "minLength": 1
         },
         "bodyExitMm": {
-          "$ref": "https://cirnet.local/contracts/circuit/1.x/module.schema.json#/$defs/point"
+          "$ref": "https://cirnet.local/contracts/design/placement-geometry/1.0/schema.json#/$defs/point"
         }
       },
       "additionalProperties": false

@@ -91,7 +91,7 @@
           "minItems": 2,
           "maxItems": 2,
           "items": {
-            "$ref": "https://cirnet.local/contracts/circuit/1.x/module.schema.json#/$defs/pinContact"
+            "$ref": "https://cirnet.local/contracts/design/placement-geometry/1.0/schema.json#/$defs/pinContact"
           }
         },
         "leads": {

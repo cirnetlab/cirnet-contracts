@@ -7,11 +7,6 @@ fn integral_token(number: &Number) -> bool {
     !number.as_str().contains(['.', 'e', 'E'])
 }
 
-pub(super) fn lexical_integer(value: &Value) -> Option<BigInt> {
-    let number = value.as_number()?;
-    integral_token(number).then(|| integer(number))
-}
-
 fn nonfinite(value: &Value) -> bool {
     value
         .as_number()

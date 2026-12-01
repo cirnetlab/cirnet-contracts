@@ -47,7 +47,8 @@ if (crate) {
 
 const paths = manifest.files.map(file => file.path)
 assert.deepEqual((await inventory(root)).sort(), [...paths, manifestName].sort())
-assert(!paths.includes('resources/contracts/compatibility/2026-10-16/hardware/v2/rpc_v2.proto'))
+assert(!paths.some(path => path.startsWith('resources/contracts/compatibility/')))
+assert(!paths.some(path => path.startsWith('resources/contracts/circuit/legacy/')))
 const licensing = ['LICENSE', 'LICENSING.md', 'LICENSES/GPL-3.0.txt', 'LICENSES/Apache-2.0.txt']
 for (const required of [binaryName, ...licensing, 'resources/contracts/manifest.json', 'resources/contracts/api/openapi.json', 'resources/contracts/profiles.json']) {
   assert(paths.includes(required), 'Missing packaged file: ' + required)
@@ -69,9 +70,20 @@ const invalid = spawnSync(binary, validate, { ...options, input: '{"status":fals
 assert.equal(invalid.status, 2, invalid.stderr)
 assert.equal(typeof JSON.parse(invalid.stderr), 'object')
 
-const graph = await readFile(new URL('../tests/fixtures/circuit/physical-hc08-led.json', import.meta.url), 'utf8')
-const validatedGraph = execFileSync(binary, ['validate', join(root, 'resources'), 'CircuitGraph', 'transport'], { ...options, input: graph })
-assert.equal(JSON.parse(validatedGraph).circuit_id, JSON.parse(graph).circuit_id)
+const graph = {
+  schema_version: '1.3', circuit_id: 'installed-canonical',
+  provenance: {
+    kind: 'native', project_id: 'installed', schematic_id: 'main',
+    manifest_sha256: 'a'.repeat(64), resources: [{id: 'main', kind: 'schematic', sha256: 'b'.repeat(64)}],
+  },
+  instances: [], nets: [],
+}
+const validateGraph = ['validate', join(root, 'resources'), 'CircuitGraphV13', 'transport']
+assert.deepEqual(JSON.parse(execFileSync(binary, validateGraph, { ...options, input: JSON.stringify(graph) })), graph)
+for (const version of ['1.0', '1.1', '1.2']) {
+  const input = JSON.stringify({ schema_version: version, circuit_id: graph.circuit_id, modules: [], connections: [] })
+  assert.equal(spawnSync(binary, validateGraph, { ...options, input }).status, 2, version)
+}
 
 const canonical = execFileSync(binary, ['descriptor'], options)
 assert(canonical.includes(Buffer.from('cirnet.hardware.v2')))

@@ -38,21 +38,6 @@
       }
     },
     {
-      "id": "graph-version-union",
-      "contract": "AnySupportedCircuitGraph",
-      "profile": "structural",
-      "value": {
-        "schema_version": "9.9",
-        "circuit_id": "future",
-        "modules": [],
-        "connections": []
-      },
-      "issue": {
-        "code": "SCHEMA_ONEOF",
-        "path": ""
-      }
-    },
-    {
       "id": "observation-large-integer",
       "contract": "DigitalObservation",
       "profile": "transport",
@@ -89,28 +74,6 @@
         "code": "DUPLICATE_ID",
         "path": "/nodes/1/node_id"
       }
-    },
-    {
-      "id": "future-document-metadata",
-      "contract": "AnySupportedCircuitGraph",
-      "profile": "structural",
-      "value": {
-        "schema_version": "1.2",
-        "circuit_id": "future",
-        "modules": [],
-        "connections": [],
-        "metadata": {
-          "future": {
-            "version": "99",
-            "payload": [
-              null,
-              false,
-              0
-            ]
-          }
-        }
-      },
-      "valid": true
     }
   ]
 }

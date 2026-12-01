@@ -293,11 +293,11 @@
     },
     {
       "id": "assignment-empty-endpoints",
-      "contract": "AssignmentDefinition",
+      "contract": "AssignmentDefinitionV3",
       "profile": "transport",
       "valid": true,
       "value": {
-        "schema_version": "1.0",
+        "schema_version": "3.0",
         "assignment_id": "a",
         "title": "A",
         "lab_endpoints": [],
@@ -306,11 +306,11 @@
     },
     {
       "id": "duplicate-assignment-endpoints",
-      "contract": "AssignmentDefinition",
+      "contract": "AssignmentDefinitionV3",
       "profile": "transport",
       "valid": false,
       "value": {
-        "schema_version": "1.0",
+        "schema_version": "3.0",
         "assignment_id": "a",
         "title": "A",
         "lab_endpoints": [

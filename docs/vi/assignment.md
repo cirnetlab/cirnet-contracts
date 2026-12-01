@@ -4,6 +4,6 @@
 
 [Mục lục tài liệu](index.md)
 
-[AssignmentDefinition 1.0](../../contracts/lab/assignment.schema.json) dùng JSON Schema 2020-12 và chia sẻ định nghĩa với [Physical Lab 1.0](../../contracts/lab/lab.schema.json). Trình kiểm tra ngữ nghĩa trong `contracts.validation` yêu cầu mỗi ID LabEndpoint là duy nhất. `HYBRID` là chế độ được khuyến nghị cho định nghĩa ban đầu. Dịch vụ Python dùng gói Contracts đã cài.
+[AssignmentDefinitionV3](../../contracts/api/assignments-v3.schema.json) dùng chung định nghĩa đầu cuối, cấu hình thiết bị và đánh giá với [Physical Lab 1.0](../../contracts/lab/lab.schema.json). Bộ kiểm tra yêu cầu ID LabEndpoint duy nhất và xác thực thiết kế tham chiếu tùy chọn theo CircuitGraph 1.3. Remote quản lý revision và quyền công bố, đồng thời lưu bản chụp bài tập khi tiếp nhận thí nghiệm.
 
-Định nghĩa cũ vẫn dùng được. [AssignmentDefinitionV2 2.0](../../contracts/api/assignments-v2.schema.json) bổ sung khả năng tham chiếu đồ thị CircuitGraph 1.2. Tham chiếu và đánh giá không quyết định an toàn. Phiên bản đồ thị, bài tập, Physical Lab và Hardware RPC độc lập với nhau. Xem [ghi chú bài tập gốc](../../contracts/assignment/README.md) và [lắp đặt và bài tập có phiên bản](../../contracts/design/flexible-placement.md).
+Phiên bản bài tập, Physical Lab và Hardware RPC độc lập với nhau. Revision Foundation đã đóng băng lưu các định nghĩa Assignment 1.0 và 2.0 đã ngừng sử dụng. Xem [baseline Foundation](foundation-baseline.md).

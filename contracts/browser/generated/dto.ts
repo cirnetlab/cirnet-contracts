@@ -2,38 +2,6 @@
 
 /**
  * This interface was referenced by `ContractMap`'s JSON-Schema
- * via the `definition` "CircuitModule".
- */
-export type CircuitModule = {
-  id: string
-  type: string
-  position?: {
-    x?: number
-    y?: number
-    z?: number
-  }
-  /**
-   * Optional editor yaw in degrees around world Y; no electrical meaning.
-   */
-  rotation?: number
-  properties?: {
-    [k: string]: unknown
-  }
-  mount?: MountBinding
-  [k: string]: unknown
-}
-export type ExpectedComponentSet = string[]
-export type InstructorPinProfiles = {
-  profile_id: string
-  component_type: string
-  pins: {
-    pin_id: string
-    role: string
-  }[]
-}[]
-export type LabEndpoints = LabEndpoint[]
-/**
- * This interface was referenced by `ContractMap`'s JSON-Schema
  * via the `definition` "WireRouteMode".
  */
 export type WireRouteMode = 'FREE' | 'ORTHOGONAL' | 'AUTO'
@@ -62,21 +30,6 @@ export type LeadSettings = {
   leadLengthMm?: number
   bodyLiftMm?: number
   [k: string]: unknown
-}
-/**
- * This interface was referenced by `ContractMap`'s JSON-Schema
- * via the `definition` "ExperimentCreate".
- */
-export type ExperimentCreate = {
-  station_id: string
-  assignment_id?: string
-  circuit_graph?: CircuitGraph
-  clock_config?: {} | ClockConfiguration
-  generator_config?: GeneratorConfiguration[]
-  capture_config?: CaptureConfiguration
-  test_vectors?: TestVector[]
-  circuit_document_id?: string
-  circuit_revision?: number
 }
 /**
  * This interface was referenced by `ContractMap`'s JSON-Schema
@@ -134,11 +87,6 @@ export type LegacyServerEvent =
     }
 /**
  * This interface was referenced by `ContractMap`'s JSON-Schema
- * via the `definition` "AssignmentView".
- */
-export type AssignmentView = StudentAssignmentView | InstructorAssignmentDocument
-/**
- * This interface was referenced by `ContractMap`'s JSON-Schema
  * via the `definition` "ProjectUpdate".
  */
 export type ProjectUpdate = ProjectUpdate1 & {
@@ -151,91 +99,9 @@ export type ProjectUpdate1 = {
 }
 /**
  * This interface was referenced by `ContractMap`'s JSON-Schema
- * via the `definition` "ExperimentDocumentReference".
- */
-export type ExperimentDocumentReference = {
-  schema_version: '1.0'
-  experiment_id: string
-  snapshot_id: string
-  source: 'INLINE_GRAPH' | 'SAVED_DOCUMENT' | 'ASSIGNMENT_CONTEXT'
-  execution_mode: 'simulation' | 'hardware'
-  circuit_id: string
-  graph_schema_version: ('1.0' | '1.1') | null
-  assignment_id?: string | null
-  document_id?: string
-  revision?: number
-}
-/**
- * This interface was referenced by `ContractMap`'s JSON-Schema
  * via the `definition` "SignalDomain".
  */
 export type SignalDomain = 'DIGITAL' | 'ANALOG' | 'POWER' | 'GROUND' | 'CLOCK' | 'MIXED'
-/**
- * This interface was referenced by `ContractMap`'s JSON-Schema
- * via the `definition` "CircuitModuleV12".
- */
-export type CircuitModuleV12 = {
-  id: string
-  type: string
-  position?: {
-    x?: number
-    y?: number
-    z?: number
-  }
-  rotation?: number
-  properties?: {
-    [k: string]: unknown
-  }
-  mount?: MountBinding | FlexibleMountV1 | FlexibleMountV2
-  physicalDescriptor?: PhysicalDescriptorV1
-  [k: string]: unknown
-}
-/**
- * This interface was referenced by `ContractMap`'s JSON-Schema
- * via the `definition` "AnySupportedCircuitGraph".
- */
-export type AnySupportedCircuitGraph = CircuitGraph | CircuitGraphV12
-/**
- * This interface was referenced by `ContractMap`'s JSON-Schema
- * via the `definition` "ExperimentDocumentReferenceV2".
- */
-export type ExperimentDocumentReferenceV2 = {
-  schema_version: '2.0'
-  experiment_id: string
-  snapshot_id: string
-  source: 'INLINE_GRAPH' | 'SAVED_DOCUMENT' | 'ASSIGNMENT_CONTEXT'
-  execution_mode: 'simulation' | 'hardware'
-  circuit_id: string
-  graph_schema_version: ('1.0' | '1.1' | '1.2') | null
-  assignment_id?: string | null
-  document_id?: string
-  revision?: number
-}
-/**
- * This interface was referenced by `ContractMap`'s JSON-Schema
- * via the `definition` "ExperimentCreateV2".
- */
-export type ExperimentCreateV2 = {
-  station_id: string
-  assignment_id?: string
-  circuit_graph?: AnySupportedCircuitGraph
-  clock_config?: {} | ClockConfiguration
-  generator_config?: GeneratorConfiguration[]
-  capture_config?: CaptureConfiguration
-  test_vectors?: TestVector[]
-  circuit_document_id?: string
-  circuit_revision?: number
-}
-/**
- * This interface was referenced by `ContractMap`'s JSON-Schema
- * via the `definition` "AnySupportedAssignmentDefinition".
- */
-export type AnySupportedAssignmentDefinition = AssignmentDefinition | AssignmentDefinitionV2
-/**
- * This interface was referenced by `ContractMap`'s JSON-Schema
- * via the `definition` "AssignmentViewV2".
- */
-export type AssignmentViewV2 = InstructorAssignmentDocumentV2 | StudentAssignmentViewV2
 /**
  * Versioned model geometry in centered body-local millimetres. Body envelope, contact tips, exits and the hidden interior embed remain distinct; no electrical or safety capability is implied.
  *
@@ -353,17 +219,29 @@ export type CircuitGraphV13PhysicalEndpoint =
  * via the `definition` "AssignmentViewV3".
  */
 export type AssignmentViewV3 = InstructorAssignmentDocumentV3 | StudentAssignmentViewV3
+/**
+ * This interface was referenced by `ContractMap`'s JSON-Schema
+ * via the `definition` "VirtualExperimentDocumentReference".
+ */
+export type VirtualExperimentDocumentReference = {
+  schema_version: '3.0'
+  experiment_id: string
+  snapshot_id: string
+  source: 'SAVED_DOCUMENT' | 'ASSIGNMENT_CONTEXT'
+  execution_mode: 'simulation' | 'hardware'
+  circuit_id: string
+  graph_schema_version: '1.3' | null
+  assignment_id: string | null
+  document_id?: string
+  revision?: number
+}
 
 export interface ContractMap {
-  CircuitGraph: CircuitGraph
-  CircuitModule: CircuitModule
   Point3: Point3
   PinContactBinding: PinContactBinding
   MountBinding: MountBinding
-  CircuitConnection: CircuitConnection
   MemoryImage: MemoryImage
   LabEndpoint: LabEndpoint
-  AssignmentDefinition: AssignmentDefinition
   DetectedNode: DetectedNode
   DetectedConnection: DetectedConnection
   ObservedPhysicalComponent: ObservedPhysicalComponent
@@ -409,7 +287,6 @@ export interface ContractMap {
   PhysicalPreviewResult: PhysicalPreviewResult
   PublicStationCapabilities: PublicStationCapabilities
   StationDescriptor: StationDescriptor
-  ExperimentCreate: ExperimentCreate
   TriggerConfiguration: TriggerConfiguration
   InstrumentConfigureRequest: InstrumentConfigureRequest
   InstrumentOperationResult: InstrumentOperationResult
@@ -433,30 +310,14 @@ export interface ContractMap {
   UserView: UserView
   UserCreate: UserCreate
   UserUpdate: UserUpdate
-  AssignmentPublication: AssignmentPublication
-  InstructorAssignmentDocument: InstructorAssignmentDocument
-  StudentAssignmentView: StudentAssignmentView
-  AssignmentView: AssignmentView
   Project: Project
   ProjectPage: ProjectPage
   ProjectCreate: ProjectCreate
   ProjectUpdate: ProjectUpdate
   ProjectDelete: ProjectDelete
   ProjectDeletion: ProjectDeletion
-  CircuitSummary: CircuitSummary
-  CircuitDocument: CircuitDocument
-  CircuitPage: CircuitPage
-  CircuitCreate: CircuitCreate
-  CircuitSave: CircuitSave
   CircuitDelete: CircuitDelete
   CircuitDeletion: CircuitDeletion
-  ExperimentDocumentReference: ExperimentDocumentReference
-  AssignmentAuthoringSummary: AssignmentAuthoringSummary
-  AssignmentAuthoringDocument: AssignmentAuthoringDocument
-  AssignmentAuthoringPage: AssignmentAuthoringPage
-  AssignmentAuthoringCreate: AssignmentAuthoringCreate
-  AssignmentAuthoringSave: AssignmentAuthoringSave
-  AssignmentAuthoringPublication: AssignmentAuthoringPublication
   ExperimentHistoryPage: ExperimentHistoryPage
   ExperimentActiveSnapshot: ExperimentActiveSnapshot
   InstrumentControlAccess: InstrumentControlAccess
@@ -466,7 +327,6 @@ export interface ContractMap {
   SignalPortDefinition: SignalPortDefinition
   SignalDomainNamespace: SignalDomainNamespace
   SimulationClassification: SimulationClassification
-  SimulationRequest: SimulationRequest
   SimulationCapture: SimulationCapture
   SimulationResult: SimulationResult
   SimulationErrorResult: SimulationErrorResult
@@ -484,29 +344,7 @@ export interface ContractMap {
   MechanicalAuthoringProfileV1: MechanicalAuthoringProfileV1
   ComponentDesignPropertiesV1: ComponentDesignPropertiesV1
   FlexibleMechanicsCatalog: FlexibleMechanicsCatalog
-  CircuitGraphV12: CircuitGraphV12
-  CircuitModuleV12: CircuitModuleV12
-  AnySupportedCircuitGraph: AnySupportedCircuitGraph
-  CircuitSummaryV2: CircuitSummaryV2
-  CircuitDocumentV2: CircuitDocumentV2
-  CircuitPageV2: CircuitPageV2
-  CircuitCreateV2: CircuitCreateV2
-  CircuitSaveV2: CircuitSaveV2
-  ExperimentDocumentReferenceV2: ExperimentDocumentReferenceV2
-  ExperimentCreateV2: ExperimentCreateV2
-  SimulationRequestV2: SimulationRequestV2
   MechanicalBodyExitV1: MechanicalBodyExitV1
-  AssignmentDefinitionV2: AssignmentDefinitionV2
-  AnySupportedAssignmentDefinition: AnySupportedAssignmentDefinition
-  AssignmentAuthoringSummaryV2: AssignmentAuthoringSummaryV2
-  AssignmentAuthoringDocumentV2: AssignmentAuthoringDocumentV2
-  AssignmentAuthoringPageV2: AssignmentAuthoringPageV2
-  AssignmentAuthoringCreateV2: AssignmentAuthoringCreateV2
-  AssignmentAuthoringSaveV2: AssignmentAuthoringSaveV2
-  AssignmentAuthoringPublicationV2: AssignmentAuthoringPublicationV2
-  InstructorAssignmentDocumentV2: InstructorAssignmentDocumentV2
-  StudentAssignmentViewV2: StudentAssignmentViewV2
-  AssignmentViewV2: AssignmentViewV2
   AutomaticRoutingIntentV1: AutomaticRoutingIntentV1
   FlexibleMountV2: FlexibleMountV2
   PhysicalDescriptorV1: PhysicalDescriptorV1
@@ -564,40 +402,8 @@ export interface ContractMap {
   InstructorAssignmentDocumentV3: InstructorAssignmentDocumentV3
   StudentAssignmentViewV3: StudentAssignmentViewV3
   AssignmentViewV3: AssignmentViewV3
-}
-/**
- * This interface was referenced by `ContractMap`'s JSON-Schema
- * via the `definition` "CircuitGraph".
- */
-export interface CircuitGraph {
-  schema_version: '1.0' | '1.1'
-  circuit_id: string
-  modules: CircuitModule[]
-  connections: CircuitConnection[]
-  metadata?: {
-    [k: string]: unknown
-  }
-}
-/**
- * This interface was referenced by `ContractMap`'s JSON-Schema
- * via the `definition` "MountBinding".
- */
-export interface MountBinding {
-  kind: 'breadboard'
-  version: 1
-  boardId: string
-  partId: string
-  partRevision: number
-  packageId: string
-  packageRevision: number
-  pose: {
-    position: Point3
-    rotation: number
-  }
-  /**
-   * @minItems 1
-   */
-  contacts: PinContactBinding[]
+  PhysicalExperimentCreate: PhysicalExperimentCreate
+  VirtualExperimentDocumentReference: VirtualExperimentDocumentReference
 }
 /**
  * This interface was referenced by `ContractMap`'s JSON-Schema
@@ -620,14 +426,24 @@ export interface PinContactBinding {
 }
 /**
  * This interface was referenced by `ContractMap`'s JSON-Schema
- * via the `definition` "CircuitConnection".
+ * via the `definition` "MountBinding".
  */
-export interface CircuitConnection {
-  source: string
-  destination: string
-  metadata?: {
-    [k: string]: unknown
+export interface MountBinding {
+  kind: 'breadboard'
+  version: 1
+  boardId: string
+  partId: string
+  partRevision: number
+  packageId: string
+  packageRevision: number
+  pose: {
+    position: Point3
+    rotation: number
   }
+  /**
+   * @minItems 1
+   */
+  contacts: PinContactBinding[]
 }
 /**
  * This interface was referenced by `ContractMap`'s JSON-Schema
@@ -659,38 +475,6 @@ export interface LabEndpoint {
   design_port?: string
   fixed_node_id?: string
   reference_node_id?: string
-}
-/**
- * This interface was referenced by `ContractMap`'s JSON-Schema
- * via the `definition` "AssignmentDefinition".
- */
-export interface AssignmentDefinition {
-  schema_version: '1.0'
-  assignment_id: string
-  title: string
-  reference_design_graph?: ReferenceDesignGraph
-  reference_topology_graph?: DetectedTopologyGraph
-  expected_component_set?: ExpectedComponentSet
-  instructor_pin_profiles?: InstructorPinProfiles
-  lab_endpoints: LabEndpoints
-  expected_behavior?: ExpectedBehavior
-  assessment_policy: 'STRICT_TOPOLOGY' | 'FUNCTIONAL_ONLY' | 'TOPOLOGY_AND_FUNCTION'
-  component_resolution_mode?: 'AUTO_DISCOVERY' | 'INSTRUCTOR_PROFILE' | 'HYBRID'
-}
-export interface ReferenceDesignGraph {
-  [k: string]: unknown
-}
-/**
- * This interface was referenced by `ContractMap`'s JSON-Schema
- * via the `definition` "DetectedTopologyGraph".
- */
-export interface DetectedTopologyGraph {
-  schema_version: '1.0'
-  scan_id: string
-  nodes: DetectedNode[]
-  connections: DetectedConnection[]
-  components: ObservedPhysicalComponent[]
-  ambiguities: string[]
 }
 /**
  * This interface was referenced by `ContractMap`'s JSON-Schema
@@ -736,21 +520,6 @@ export interface ObservedPinBinding {
   inferred_role?: string
   observations?: string[]
 }
-export interface ExpectedBehavior {
-  truth_table?: {
-    inputs: {
-      [k: string]: 0 | 1
-    }
-    outputs: {
-      [k: string]: 0 | 1
-    }
-  }[]
-  expected_signals?: {
-    signal: string
-    time_ns: number
-    value: 0 | 1
-  }[]
-}
 /**
  * This interface was referenced by `ContractMap`'s JSON-Schema
  * via the `definition` "OpaquePhysicalComponent".
@@ -763,6 +532,18 @@ export interface OpaquePhysicalComponent {
   package?: string
   observations?: string[]
   pins?: ObservedPinBinding[]
+}
+/**
+ * This interface was referenced by `ContractMap`'s JSON-Schema
+ * via the `definition` "DetectedTopologyGraph".
+ */
+export interface DetectedTopologyGraph {
+  schema_version: '1.0'
+  scan_id: string
+  nodes: DetectedNode[]
+  connections: DetectedConnection[]
+  components: ObservedPhysicalComponent[]
+  ambiguities: string[]
 }
 /**
  * This interface was referenced by `ContractMap`'s JSON-Schema
@@ -1539,54 +1320,6 @@ export interface UserUpdate {
 }
 /**
  * This interface was referenced by `ContractMap`'s JSON-Schema
- * via the `definition` "AssignmentPublication".
- */
-export interface AssignmentPublication {
-  published: boolean
-  feedback_policy?: 'observed_only' | 'detailed'
-}
-/**
- * This interface was referenced by `ContractMap`'s JSON-Schema
- * via the `definition` "InstructorAssignmentDocument".
- */
-export interface InstructorAssignmentDocument {
-  schema_version: '1.0'
-  assignment_id: string
-  title: string
-  reference_design_graph?: ReferenceDesignGraph
-  reference_topology_graph?: DetectedTopologyGraph
-  expected_component_set?: ExpectedComponentSet
-  instructor_pin_profiles?: InstructorPinProfiles
-  lab_endpoints: LabEndpoints
-  expected_behavior?: ExpectedBehavior
-  assessment_policy: 'STRICT_TOPOLOGY' | 'FUNCTIONAL_ONLY' | 'TOPOLOGY_AND_FUNCTION'
-  component_resolution_mode?: 'AUTO_DISCOVERY' | 'INSTRUCTOR_PROFILE' | 'HYBRID'
-  document_kind: 'instructor'
-  owner_id: string
-  published: boolean
-  feedback_policy: 'observed_only' | 'detailed'
-}
-/**
- * This interface was referenced by `ContractMap`'s JSON-Schema
- * via the `definition` "StudentAssignmentView".
- */
-export interface StudentAssignmentView {
-  schema_version: '1.0'
-  assignment_id: string
-  title: string
-  assessment_policy: 'STRICT_TOPOLOGY' | 'FUNCTIONAL_ONLY' | 'TOPOLOGY_AND_FUNCTION'
-  lab_endpoints: {
-    endpoint_id: string
-    role: 'INPUT_SOURCE' | 'OUTPUT_SENSE' | 'CLOCK' | 'VCC' | 'GND' | 'GENERATOR' | 'SCOPE' | 'LOGIC_ANALYZER'
-    channel?: number
-    required?: boolean
-  }[]
-  document_kind: 'student'
-  published: true
-  feedback_policy: 'observed_only' | 'detailed'
-}
-/**
- * This interface was referenced by `ContractMap`'s JSON-Schema
  * via the `definition` "Project".
  */
 export interface Project {
@@ -1639,66 +1372,6 @@ export interface ProjectDeletion {
 }
 /**
  * This interface was referenced by `ContractMap`'s JSON-Schema
- * via the `definition` "CircuitSummary".
- */
-export interface CircuitSummary {
-  schema_version: '1.0'
-  document_id: string
-  project_id: string
-  owner_id: string
-  name: string
-  graph_schema_version: '1.0' | '1.1'
-  revision: number
-  created_at: number
-  updated_at: number
-}
-/**
- * This interface was referenced by `ContractMap`'s JSON-Schema
- * via the `definition` "CircuitDocument".
- */
-export interface CircuitDocument {
-  schema_version: '1.0'
-  document_id: string
-  project_id: string
-  owner_id: string
-  name: string
-  graph_schema_version: '1.0' | '1.1'
-  revision: number
-  created_at: number
-  updated_at: number
-  graph: CircuitGraph
-}
-/**
- * This interface was referenced by `ContractMap`'s JSON-Schema
- * via the `definition` "CircuitPage".
- */
-export interface CircuitPage {
-  schema_version: '1.0'
-  /**
-   * @maxItems 100
-   */
-  items: CircuitSummary[]
-  next_cursor: string | null
-}
-/**
- * This interface was referenced by `ContractMap`'s JSON-Schema
- * via the `definition` "CircuitCreate".
- */
-export interface CircuitCreate {
-  name: string
-  graph: CircuitGraph
-}
-/**
- * This interface was referenced by `ContractMap`'s JSON-Schema
- * via the `definition` "CircuitSave".
- */
-export interface CircuitSave {
-  base_revision: number
-  name: string
-  graph: CircuitGraph
-}
-/**
- * This interface was referenced by `ContractMap`'s JSON-Schema
  * via the `definition` "CircuitDelete".
  */
 export interface CircuitDelete {
@@ -1713,72 +1386,6 @@ export interface CircuitDeletion {
   document_id: string
   deleted: true
   revision: number
-}
-/**
- * This interface was referenced by `ContractMap`'s JSON-Schema
- * via the `definition` "AssignmentAuthoringSummary".
- */
-export interface AssignmentAuthoringSummary {
-  schema_version: '1.0'
-  assignment_id: string
-  title: string
-  owner_id: string
-  revision: number
-  published: boolean
-  published_revision: number | null
-  feedback_policy: 'observed_only' | 'detailed'
-  created_at: number
-  updated_at: number
-}
-/**
- * This interface was referenced by `ContractMap`'s JSON-Schema
- * via the `definition` "AssignmentAuthoringDocument".
- */
-export interface AssignmentAuthoringDocument {
-  schema_version: '1.0'
-  assignment_id: string
-  title: string
-  owner_id: string
-  revision: number
-  published: boolean
-  published_revision: number | null
-  feedback_policy: 'observed_only' | 'detailed'
-  created_at: number
-  updated_at: number
-  definition: AssignmentDefinition
-}
-/**
- * This interface was referenced by `ContractMap`'s JSON-Schema
- * via the `definition` "AssignmentAuthoringPage".
- */
-export interface AssignmentAuthoringPage {
-  schema_version: '1.0'
-  items: AssignmentAuthoringSummary[]
-  next_cursor: string | null
-}
-/**
- * This interface was referenced by `ContractMap`'s JSON-Schema
- * via the `definition` "AssignmentAuthoringCreate".
- */
-export interface AssignmentAuthoringCreate {
-  definition: AssignmentDefinition
-}
-/**
- * This interface was referenced by `ContractMap`'s JSON-Schema
- * via the `definition` "AssignmentAuthoringSave".
- */
-export interface AssignmentAuthoringSave {
-  base_revision: number
-  definition: AssignmentDefinition
-}
-/**
- * This interface was referenced by `ContractMap`'s JSON-Schema
- * via the `definition` "AssignmentAuthoringPublication".
- */
-export interface AssignmentAuthoringPublication {
-  base_revision: number
-  published: boolean
-  feedback_policy?: 'observed_only' | 'detailed'
 }
 /**
  * This interface was referenced by `ContractMap`'s JSON-Schema
@@ -1879,24 +1486,6 @@ export interface SimulationClassification {
   kind: 'DIGITAL' | 'DC_DIGITAL' | 'ANALOG' | 'MIXED' | 'UNKNOWN'
   domains: SignalDomain[]
   unsupported_components: string[]
-}
-/**
- * This interface was referenced by `ContractMap`'s JSON-Schema
- * via the `definition` "SimulationRequest".
- */
-export interface SimulationRequest {
-  schema_version: '1.0'
-  graph: CircuitGraph
-  capture_config: CaptureConfiguration
-  test_vectors?: TestVector[]
-  clock_config?:
-    | {
-        [k: string]: unknown
-      }
-    | ClockConfiguration
-  inputs?: {
-    [k: string]: 0 | 1
-  }
 }
 /**
  * This interface was referenced by `ContractMap`'s JSON-Schema
@@ -2217,22 +1806,12 @@ export interface FlexibleMechanicsCatalog {
 }
 /**
  * This interface was referenced by `ContractMap`'s JSON-Schema
- * via the `definition` "CircuitGraphV12".
+ * via the `definition` "AutomaticRoutingIntentV1".
  */
-export interface CircuitGraphV12 {
-  schema_version: '1.2'
-  circuit_id: string
-  /**
-   * @maxItems 2000
-   */
-  modules: CircuitModuleV12[]
-  /**
-   * @maxItems 10000
-   */
-  connections: CircuitConnection[]
-  metadata?: {
-    [k: string]: unknown
-  }
+export interface AutomaticRoutingIntentV1 {
+  version: 1
+  mode: 'automatic'
+  template: 'axial-standing' | 'axial-horizontal' | 'radial-upright'
 }
 /**
  * Explicitly generated circular routing. Historical version 1 body poses and controls remain authoritative and are never inferred to be automatic.
@@ -2265,15 +1844,6 @@ export interface FlexibleMountV2 {
   routing: AutomaticRoutingIntentV1
 }
 /**
- * This interface was referenced by `ContractMap`'s JSON-Schema
- * via the `definition` "AutomaticRoutingIntentV1".
- */
-export interface AutomaticRoutingIntentV1 {
-  version: 1
-  mode: 'automatic'
-  template: 'axial-standing' | 'axial-horizontal' | 'radial-upright'
-}
-/**
  * Explicit descriptor identity for new unmounted physical parts; missing historical modules retain their original descriptor.
  *
  * This interface was referenced by `ContractMap`'s JSON-Schema
@@ -2285,207 +1855,6 @@ export interface PhysicalDescriptorV1 {
   partRevision: number
   packageId: string
   packageRevision: number
-}
-/**
- * This interface was referenced by `ContractMap`'s JSON-Schema
- * via the `definition` "CircuitSummaryV2".
- */
-export interface CircuitSummaryV2 {
-  schema_version: '2.0'
-  document_id: string
-  project_id: string
-  owner_id: string
-  name: string
-  graph_schema_version: '1.0' | '1.1' | '1.2'
-  revision: number
-  created_at: number
-  updated_at: number
-}
-/**
- * This interface was referenced by `ContractMap`'s JSON-Schema
- * via the `definition` "CircuitDocumentV2".
- */
-export interface CircuitDocumentV2 {
-  schema_version: '2.0'
-  document_id: string
-  project_id: string
-  owner_id: string
-  name: string
-  graph_schema_version: '1.0' | '1.1' | '1.2'
-  revision: number
-  created_at: number
-  updated_at: number
-  graph: AnySupportedCircuitGraph
-}
-/**
- * This interface was referenced by `ContractMap`'s JSON-Schema
- * via the `definition` "CircuitPageV2".
- */
-export interface CircuitPageV2 {
-  schema_version: '2.0'
-  /**
-   * @maxItems 100
-   */
-  items: CircuitSummaryV2[]
-  next_cursor: string | null
-}
-/**
- * This interface was referenced by `ContractMap`'s JSON-Schema
- * via the `definition` "CircuitCreateV2".
- */
-export interface CircuitCreateV2 {
-  name: string
-  graph: AnySupportedCircuitGraph
-}
-/**
- * This interface was referenced by `ContractMap`'s JSON-Schema
- * via the `definition` "CircuitSaveV2".
- */
-export interface CircuitSaveV2 {
-  base_revision: number
-  name: string
-  graph: AnySupportedCircuitGraph
-}
-/**
- * This interface was referenced by `ContractMap`'s JSON-Schema
- * via the `definition` "SimulationRequestV2".
- */
-export interface SimulationRequestV2 {
-  schema_version: '2.0'
-  graph: AnySupportedCircuitGraph
-  capture_config: CaptureConfiguration
-  test_vectors?: TestVector[]
-  clock_config?:
-    | {
-        [k: string]: unknown
-      }
-    | ClockConfiguration
-  inputs?: {
-    [k: string]: 0 | 1
-  }
-}
-/**
- * This interface was referenced by `ContractMap`'s JSON-Schema
- * via the `definition` "AssignmentDefinitionV2".
- */
-export interface AssignmentDefinitionV2 {
-  schema_version: '2.0'
-  assignment_id: string
-  title: string
-  reference_design_graph?: AnySupportedCircuitGraph
-  reference_topology_graph?: DetectedTopologyGraph
-  expected_component_set?: ExpectedComponentSet
-  instructor_pin_profiles?: InstructorPinProfiles
-  lab_endpoints: LabEndpoints
-  expected_behavior?: ExpectedBehavior
-  assessment_policy: 'STRICT_TOPOLOGY' | 'FUNCTIONAL_ONLY' | 'TOPOLOGY_AND_FUNCTION'
-  component_resolution_mode?: 'AUTO_DISCOVERY' | 'INSTRUCTOR_PROFILE' | 'HYBRID'
-}
-/**
- * This interface was referenced by `ContractMap`'s JSON-Schema
- * via the `definition` "AssignmentAuthoringSummaryV2".
- */
-export interface AssignmentAuthoringSummaryV2 {
-  schema_version: '2.0'
-  assignment_id: string
-  title: string
-  owner_id: string
-  revision: number
-  published: boolean
-  published_revision: number | null
-  feedback_policy: 'observed_only' | 'detailed'
-  created_at: number
-  updated_at: number
-}
-/**
- * This interface was referenced by `ContractMap`'s JSON-Schema
- * via the `definition` "AssignmentAuthoringDocumentV2".
- */
-export interface AssignmentAuthoringDocumentV2 {
-  schema_version: '2.0'
-  assignment_id: string
-  title: string
-  owner_id: string
-  revision: number
-  published: boolean
-  published_revision: number | null
-  feedback_policy: 'observed_only' | 'detailed'
-  created_at: number
-  updated_at: number
-  definition: AnySupportedAssignmentDefinition
-}
-/**
- * This interface was referenced by `ContractMap`'s JSON-Schema
- * via the `definition` "AssignmentAuthoringPageV2".
- */
-export interface AssignmentAuthoringPageV2 {
-  schema_version: '2.0'
-  items: AssignmentAuthoringSummaryV2[]
-  next_cursor: string | null
-}
-/**
- * This interface was referenced by `ContractMap`'s JSON-Schema
- * via the `definition` "AssignmentAuthoringCreateV2".
- */
-export interface AssignmentAuthoringCreateV2 {
-  definition: AnySupportedAssignmentDefinition
-}
-/**
- * This interface was referenced by `ContractMap`'s JSON-Schema
- * via the `definition` "AssignmentAuthoringSaveV2".
- */
-export interface AssignmentAuthoringSaveV2 {
-  base_revision: number
-  definition: AnySupportedAssignmentDefinition
-}
-/**
- * This interface was referenced by `ContractMap`'s JSON-Schema
- * via the `definition` "AssignmentAuthoringPublicationV2".
- */
-export interface AssignmentAuthoringPublicationV2 {
-  base_revision: number
-  published: boolean
-  feedback_policy?: 'observed_only' | 'detailed'
-}
-/**
- * This interface was referenced by `ContractMap`'s JSON-Schema
- * via the `definition` "InstructorAssignmentDocumentV2".
- */
-export interface InstructorAssignmentDocumentV2 {
-  schema_version: '1.0' | '2.0'
-  assignment_id: string
-  title: string
-  reference_design_graph?: AnySupportedCircuitGraph
-  reference_topology_graph?: DetectedTopologyGraph
-  expected_component_set?: ExpectedComponentSet
-  instructor_pin_profiles?: InstructorPinProfiles
-  lab_endpoints: LabEndpoints
-  expected_behavior?: ExpectedBehavior
-  assessment_policy: 'STRICT_TOPOLOGY' | 'FUNCTIONAL_ONLY' | 'TOPOLOGY_AND_FUNCTION'
-  component_resolution_mode?: 'AUTO_DISCOVERY' | 'INSTRUCTOR_PROFILE' | 'HYBRID'
-  document_kind: 'instructor'
-  owner_id: string
-  published: boolean
-  feedback_policy: 'observed_only' | 'detailed'
-}
-/**
- * This interface was referenced by `ContractMap`'s JSON-Schema
- * via the `definition` "StudentAssignmentViewV2".
- */
-export interface StudentAssignmentViewV2 {
-  schema_version: '1.0' | '2.0'
-  assignment_id: string
-  title: string
-  assessment_policy: 'STRICT_TOPOLOGY' | 'FUNCTIONAL_ONLY' | 'TOPOLOGY_AND_FUNCTION'
-  lab_endpoints: {
-    endpoint_id: string
-    role: 'INPUT_SOURCE' | 'OUTPUT_SENSE' | 'CLOCK' | 'VCC' | 'GND' | 'GENERATOR' | 'SCOPE' | 'LOGIC_ANALYZER'
-    channel?: number
-    required?: boolean
-  }[]
-  document_kind: 'student'
-  published: true
-  feedback_policy: 'observed_only' | 'detailed'
 }
 /**
  * This interface was referenced by `ContractMap`'s JSON-Schema
@@ -3061,6 +2430,7 @@ export interface VirtualExperimentCreate {
   clock_config?: {} | ClockConfiguration
   test_vectors?: TestVector[]
   assignment_id?: string
+  generator_config?: GeneratorConfiguration[]
 }
 /**
  * This interface was referenced by `ContractMap`'s JSON-Schema
@@ -3226,4 +2596,18 @@ export interface StudentAssignmentViewV3 {
   document_kind: 'student'
   published: true
   feedback_policy: 'observed_only' | 'detailed'
+}
+/**
+ * This interface was referenced by `ContractMap`'s JSON-Schema
+ * via the `definition` "PhysicalExperimentCreate".
+ */
+export interface PhysicalExperimentCreate {
+  station_id: string
+  circuit_document_id?: string
+  circuit_revision?: number
+  capture_config?: CaptureConfiguration
+  clock_config?: {} | ClockConfiguration
+  test_vectors?: TestVector[]
+  assignment_id: string
+  generator_config?: GeneratorConfiguration[]
 }

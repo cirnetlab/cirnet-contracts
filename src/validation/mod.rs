@@ -6,12 +6,11 @@ use std::{
     collections::{HashMap, HashSet},
     error::Error,
     fmt, fs,
-    path::{Component, Path, PathBuf},
+    path::{Component, Path},
     sync::OnceLock,
 };
 
 mod bundle;
-mod design;
 mod numeric;
 mod profile;
 mod schema_patterns;
@@ -148,12 +147,10 @@ pub struct Registry {
     names: HashMap<String, usize>,
     documents: HashMap<String, Value>,
     profiles: HashMap<String, ProfileRuntime>,
-    root: PathBuf,
-    design: OnceLock<Result<design::Catalogs, RegistryError>>,
 }
 
 impl Registry {
-    /// Read the canonical manifest, schemas, profiles and design catalogs from a source root.
+    /// Read the canonical manifest, schemas and profiles from a source root.
     pub fn load(root: &Path) -> Result<Self, RegistryError> {
         let root = &root
             .canonicalize()
@@ -230,8 +227,6 @@ impl Registry {
             names,
             documents,
             profiles,
-            root: root.to_owned(),
-            design: OnceLock::new(),
         })
     }
 
@@ -314,13 +309,6 @@ impl Registry {
         }
         self.semantics(name, profile, value, path)?;
         Ok(schema_value)
-    }
-
-    fn catalogs(&self) -> Result<&design::Catalogs, RegistryError> {
-        self.design
-            .get_or_init(|| design::Catalogs::load(&self.root))
-            .as_ref()
-            .map_err(Clone::clone)
     }
 
     fn compile(

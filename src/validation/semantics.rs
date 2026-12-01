@@ -25,15 +25,6 @@ impl Registry {
                     )
                 })?;
             }
-            "CircuitGraph"
-            | "CircuitGraphV12"
-            | "AnySupportedCircuitGraph"
-            | "CircuitModule"
-            | "CircuitModuleV12"
-            | "SimulationRequest"
-            | "SimulationRequestV2" => {
-                self.design_annotations(name, profile, value, path)?;
-            }
             "MemoryImage" => {
                 if count_differs(array(&value["data"]).len(), &value["depth"]) {
                     return Err(at
@@ -45,32 +36,14 @@ impl Registry {
                         .into());
                 }
             }
-            "AssignmentAuthoringCreate"
-            | "AssignmentAuthoringSave"
-            | "AssignmentAuthoringDocument"
-            | "AssignmentAuthoringCreateV2"
-            | "AssignmentAuthoringSaveV2"
-            | "AssignmentAuthoringDocumentV2"
-            | "AssignmentAuthoringCreateV3"
+            "AssignmentAuthoringCreateV3"
             | "AssignmentAuthoringSaveV3"
             | "AssignmentAuthoringDocumentV3"
-            | "AssignmentAuthoringSummary"
-            | "AssignmentAuthoringSummaryV2"
             | "AssignmentAuthoringSummaryV3" => {
-                let document = matches!(
-                    name,
-                    "AssignmentAuthoringDocument"
-                        | "AssignmentAuthoringDocumentV2"
-                        | "AssignmentAuthoringDocumentV3"
-                );
-                let summary = matches!(
-                    name,
-                    "AssignmentAuthoringSummary"
-                        | "AssignmentAuthoringSummaryV2"
-                        | "AssignmentAuthoringSummaryV3"
-                );
+                let document = name == "AssignmentAuthoringDocumentV3";
+                let summary = name == "AssignmentAuthoringSummaryV3";
                 if !summary {
-                    nested(assignment_definition(&value["definition"]), "definition")?;
+                    nested("AssignmentDefinitionV3", "definition")?;
                 }
                 if document || summary {
                     let selected = &value["published_revision"];
@@ -112,30 +85,22 @@ impl Registry {
                     }
                 }
             }
-            "AssignmentAuthoringPage"
-            | "AssignmentAuthoringPageV2"
-            | "AssignmentAuthoringPageV3" => {
-                let summary = match name {
-                    "AssignmentAuthoringPageV3" => "AssignmentAuthoringSummaryV3",
-                    "AssignmentAuthoringPageV2" => "AssignmentAuthoringSummaryV2",
-                    _ => "AssignmentAuthoringSummary",
-                };
+            "AssignmentAuthoringPageV3" => {
                 for (index, item) in array(&value["items"]).iter().enumerate() {
-                    self.semantics(summary, profile, item, &child(&child(path, "items"), index))?;
+                    self.semantics(
+                        "AssignmentAuthoringSummaryV3",
+                        profile,
+                        item,
+                        &child(&child(path, "items"), index),
+                    )?;
                 }
             }
-            "AnySupportedAssignmentDefinition" => {
-                self.semantics(assignment_definition(value), profile, value, path)?;
-            }
-            "AssignmentViewV2"
-            | "InstructorAssignmentDocumentV2"
-            | "AssignmentViewV3"
-            | "InstructorAssignmentDocumentV3"
+            "AssignmentViewV3" | "InstructorAssignmentDocumentV3"
                 if value["document_kind"] == "instructor" =>
             {
-                self.semantics(assignment_definition(value), profile, value, path)?;
+                self.semantics("AssignmentDefinitionV3", profile, value, path)?;
             }
-            "AssignmentDefinition" | "AssignmentDefinitionV2" | "AssignmentDefinitionV3" => {
+            "AssignmentDefinitionV3" => {
                 let endpoints = Check {
                     path: &child(at.path, "lab_endpoints"),
                     ..at
@@ -156,20 +121,7 @@ impl Registry {
                 }
                 if let Some(graph) = value.get("reference_design_graph") {
                     let location = child(path, "reference_design_graph");
-                    if name == "AssignmentDefinitionV3" {
-                        self.validate_at("CircuitGraphV13", profile, graph, &location)?;
-                    } else {
-                        if name == "AssignmentDefinition" {
-                            self.validate_at("CircuitGraph", profile, graph, &location)?;
-                        }
-                        self.validate_at(
-                            "AnySupportedCircuitGraph",
-                            "structural",
-                            graph,
-                            &location,
-                        )?;
-                        self.physical_design(graph, profile, &location)?;
-                    }
+                    self.validate_at("CircuitGraphV13", profile, graph, &location)?;
                 }
                 if let Some(profiles) = value.get("instructor_pin_profiles") {
                     let profiles_at = Check {
@@ -358,14 +310,6 @@ fn greater(left: &Value, right: &Value) -> bool {
 
 fn count_differs(count: usize, value: &Value) -> bool {
     numeric::compare_count(count, value) != Ordering::Equal
-}
-
-fn assignment_definition(value: &Value) -> &'static str {
-    match value["schema_version"].as_str() {
-        Some("3.0") => "AssignmentDefinitionV3",
-        Some("2.0") => "AssignmentDefinitionV2",
-        _ => "AssignmentDefinition",
-    }
 }
 
 fn unique(entries: &[Value], key: &str, at: Check<'_>) -> Result<(), ValidationIssue> {

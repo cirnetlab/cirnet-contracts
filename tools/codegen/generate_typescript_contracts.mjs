@@ -19,11 +19,11 @@ const names = Object.keys(schema.$defs)
 const circuitGraphSemantics = await readFile(new URL('./check_circuit_graph_v13.mjs',import.meta.url), 'utf8')
 // Synchronous document editing and authentication must not load complete API,
 // assignment, capture and realtime registries. Other workflows prepare a profile.
-const documentNames=['AnySupportedCircuitGraph','CircuitGraph','MemoryImage','LeadSettings','WireVisual','SignalDomainNamespace','LabelPropertiesV1','FlexibleMountV1','FlexibleMountV2']
+const documentNames=['MemoryImage','LeadSettings','WireVisual','SignalDomainNamespace','LabelPropertiesV1','FlexibleMountV1','FlexibleMountV2']
 const eagerNames={
   editor:documentNames,
-  structural:['AnySupportedCircuitGraph','SignalDomainNamespace','LabelPropertiesV1','ComponentDesignPropertiesV1'],
-  transport:['SignalDomainNamespace','LabelPropertiesV1','HealthResponse','SessionView','LoginRequest','LogoutRequest','GuestClaimRequest','UserView','UserCreate','UserUpdate','ErrorEnvelope','AnySupportedAssignmentDefinition','AssignmentDefinition','AssignmentDefinitionV2','DetectedTopologyGraph','CaptureConfiguration','ClockConfiguration','GeneratorConfiguration','TestVector','PublicStationCapabilities','ExperimentCreate'],
+  structural:['SignalDomainNamespace','LabelPropertiesV1','ComponentDesignPropertiesV1'],
+  transport:['SignalDomainNamespace','LabelPropertiesV1','HealthResponse','SessionView','LoginRequest','LogoutRequest','GuestClaimRequest','UserView','UserCreate','UserUpdate','ErrorEnvelope','DetectedTopologyGraph','CaptureConfiguration','ClockConfiguration','GeneratorConfiguration','TestVector','PublicStationCapabilities'],
 }
 await mkdir(output, { recursive: true })
 await writeFile(resolve(output,'publicContractNames.ts'),'// Generated public-only registry identity. DO NOT EDIT.\nexport const publicContractNames = '+JSON.stringify(names)+' as const\n','utf8')

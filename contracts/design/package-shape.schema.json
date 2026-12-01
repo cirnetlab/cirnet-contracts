@@ -49,10 +49,10 @@
           "minLength": 1
         },
         "positionMm": {
-          "$ref": "https://cirnet.local/contracts/circuit/1.x/module.schema.json#/$defs/point"
+          "$ref": "https://cirnet.local/contracts/design/placement-geometry/1.0/schema.json#/$defs/point"
         },
         "normal": {
-          "$ref": "https://cirnet.local/contracts/circuit/1.x/module.schema.json#/$defs/point"
+          "$ref": "https://cirnet.local/contracts/design/placement-geometry/1.0/schema.json#/$defs/point"
         }
       },
       "additionalProperties": false

@@ -2,54 +2,10 @@
   "manifest_version": "1.0",
   "contracts": [
     {
-      "id": "CircuitGraph",
-      "kind": "schema",
-      "path": "contracts/circuit/legacy/circuit.schema.json",
-      "uri": "https://cirnet.local/contracts/circuit/1.x/circuit.schema.json",
-      "pointer": "",
-      "version": "1.0|1.1",
-      "visibility": "public",
-      "producer": "canonical JSON Schema",
-      "consumers": [
-        "api",
-        "hardware-service",
-        "simulator",
-        "web"
-      ],
-      "validator_profile": "structural",
-      "generated_artifacts": [
-        "contracts/browser/generated/dto.ts",
-        "contracts/browser/generated/validators.js"
-      ],
-      "compatibility_policy": "Preserve supported documents; breaking changes require a new version and explicit migration."
-    },
-    {
-      "id": "CircuitModule",
-      "kind": "schema",
-      "path": "contracts/circuit/legacy/module.schema.json",
-      "uri": "https://cirnet.local/contracts/circuit/1.x/module.schema.json",
-      "pointer": "",
-      "version": "1.0|1.1",
-      "visibility": "public",
-      "producer": "canonical JSON Schema",
-      "consumers": [
-        "api",
-        "hardware-service",
-        "simulator",
-        "web"
-      ],
-      "validator_profile": "structural",
-      "generated_artifacts": [
-        "contracts/browser/generated/dto.ts",
-        "contracts/browser/generated/validators.js"
-      ],
-      "compatibility_policy": "Preserve supported documents; breaking changes require a new version and explicit migration."
-    },
-    {
       "id": "Point3",
       "kind": "schema",
-      "path": "contracts/circuit/legacy/module.schema.json",
-      "uri": "https://cirnet.local/contracts/circuit/1.x/module.schema.json",
+      "path": "contracts/design/placement-geometry.schema.json",
+      "uri": "https://cirnet.local/contracts/design/placement-geometry/1.0/schema.json",
       "pointer": "/$defs/point",
       "version": "1.0",
       "visibility": "public",
@@ -70,8 +26,8 @@
     {
       "id": "PinContactBinding",
       "kind": "schema",
-      "path": "contracts/circuit/legacy/module.schema.json",
-      "uri": "https://cirnet.local/contracts/circuit/1.x/module.schema.json",
+      "path": "contracts/design/placement-geometry.schema.json",
+      "uri": "https://cirnet.local/contracts/design/placement-geometry/1.0/schema.json",
       "pointer": "/$defs/pinContact",
       "version": "1.0",
       "visibility": "public",
@@ -92,32 +48,10 @@
     {
       "id": "MountBinding",
       "kind": "schema",
-      "path": "contracts/circuit/legacy/module.schema.json",
-      "uri": "https://cirnet.local/contracts/circuit/1.x/module.schema.json",
+      "path": "contracts/design/placement-geometry.schema.json",
+      "uri": "https://cirnet.local/contracts/design/placement-geometry/1.0/schema.json",
       "pointer": "/$defs/mount",
       "version": "1.0",
-      "visibility": "public",
-      "producer": "canonical JSON Schema",
-      "consumers": [
-        "api",
-        "hardware-service",
-        "simulator",
-        "web"
-      ],
-      "validator_profile": "structural",
-      "generated_artifacts": [
-        "contracts/browser/generated/dto.ts",
-        "contracts/browser/generated/validators.js"
-      ],
-      "compatibility_policy": "Preserve supported documents; breaking changes require a new version and explicit migration."
-    },
-    {
-      "id": "CircuitConnection",
-      "kind": "schema",
-      "path": "contracts/circuit/legacy/connection.schema.json",
-      "uri": "https://cirnet.local/contracts/circuit/1.x/connection.schema.json",
-      "pointer": "",
-      "version": "1.0|1.1",
       "visibility": "public",
       "producer": "canonical JSON Schema",
       "consumers": [
@@ -161,28 +95,6 @@
       "path": "contracts/lab/lab.schema.json",
       "uri": "https://cirnet.local/contracts/physical-lab/1.0/lab.schema.json",
       "pointer": "/$defs/LabEndpoint",
-      "version": "1.0",
-      "visibility": "public",
-      "producer": "canonical JSON Schema",
-      "consumers": [
-        "api",
-        "hardware-service",
-        "simulator",
-        "web"
-      ],
-      "validator_profile": "transport",
-      "generated_artifacts": [
-        "contracts/browser/generated/dto.ts",
-        "contracts/browser/generated/validators.js"
-      ],
-      "compatibility_policy": "Preserve supported documents; breaking changes require a new version and explicit migration."
-    },
-    {
-      "id": "AssignmentDefinition",
-      "kind": "schema",
-      "path": "contracts/lab/lab.schema.json",
-      "uri": "https://cirnet.local/contracts/physical-lab/1.0/lab.schema.json",
-      "pointer": "/$defs/AssignmentDefinition",
       "version": "1.0",
       "visibility": "public",
       "producer": "canonical JSON Schema",
@@ -963,24 +875,6 @@
       "compatibility_policy": "Preserve supported documents; breaking changes require a new version and explicit migration."
     },
     {
-      "id": "AssignmentAlias",
-      "kind": "schema",
-      "path": "contracts/lab/assignment.schema.json",
-      "uri": "https://cirnet.local/contracts/assignment/1.0/assignment.schema.json",
-      "pointer": "",
-      "version": "1.0",
-      "visibility": "internal",
-      "producer": "canonical JSON Schema",
-      "consumers": [
-        "api",
-        "hardware-service",
-        "simulator"
-      ],
-      "validator_profile": "structural",
-      "generated_artifacts": [],
-      "compatibility_policy": "Preserve supported documents; breaking changes require a new version and explicit migration."
-    },
-    {
       "id": "FpgaControlScaffold",
       "kind": "schema",
       "path": "contracts/hardware/fpga/control.schema.json",
@@ -1320,28 +1214,6 @@
       "path": "contracts/api/api.schema.json",
       "uri": "https://cirnet.local/contracts/public/api/1.0/schema.json",
       "pointer": "/$defs/StationDescriptor",
-      "version": "1.0",
-      "visibility": "public",
-      "producer": "api",
-      "consumers": [
-        "api",
-        "web"
-      ],
-      "validator_profile": "transport",
-      "generated_artifacts": [
-        "contracts/browser/generated/dto.ts",
-        "contracts/browser/generated/validators.js",
-        "contracts/api/openapi.json",
-        "contracts/browser/generated/operations.ts"
-      ],
-      "compatibility_policy": "Versioned public application DTO; additive optional fields remain readable, breaking changes require explicit migration."
-    },
-    {
-      "id": "ExperimentCreate",
-      "kind": "schema",
-      "path": "contracts/api/api.schema.json",
-      "uri": "https://cirnet.local/contracts/public/api/1.0/schema.json",
-      "pointer": "/$defs/ExperimentCreate",
       "version": "1.0",
       "visibility": "public",
       "producer": "api",
@@ -1847,94 +1719,6 @@
       "compatibility_policy": "Additive fields require compatible client handling; breaking changes require a new version."
     },
     {
-      "id": "AssignmentPublication",
-      "kind": "schema",
-      "path": "contracts/api/auth.schema.json",
-      "uri": "https://cirnet.local/contracts/public/auth/1.0/schema.json",
-      "pointer": "/$defs/AssignmentPublication",
-      "version": "1.0",
-      "visibility": "public",
-      "producer": "API authentication and scoped assignment routes",
-      "consumers": [
-        "api",
-        "web"
-      ],
-      "validator_profile": "transport",
-      "generated_artifacts": [
-        "contracts/browser/generated/dto.ts",
-        "contracts/browser/generated/validators.js",
-        "contracts/api/openapi.json",
-        "contracts/browser/generated/operations.ts"
-      ],
-      "compatibility_policy": "Additive fields require compatible client handling; breaking changes require a new version."
-    },
-    {
-      "id": "InstructorAssignmentDocument",
-      "kind": "schema",
-      "path": "contracts/api/auth.schema.json",
-      "uri": "https://cirnet.local/contracts/public/auth/1.0/schema.json",
-      "pointer": "/$defs/InstructorAssignmentDocument",
-      "version": "1.0",
-      "visibility": "public",
-      "producer": "API authentication and scoped assignment routes",
-      "consumers": [
-        "api",
-        "web"
-      ],
-      "validator_profile": "transport",
-      "generated_artifacts": [
-        "contracts/browser/generated/dto.ts",
-        "contracts/browser/generated/validators.js",
-        "contracts/api/openapi.json",
-        "contracts/browser/generated/operations.ts"
-      ],
-      "compatibility_policy": "Additive fields require compatible client handling; breaking changes require a new version."
-    },
-    {
-      "id": "StudentAssignmentView",
-      "kind": "schema",
-      "path": "contracts/api/auth.schema.json",
-      "uri": "https://cirnet.local/contracts/public/auth/1.0/schema.json",
-      "pointer": "/$defs/StudentAssignmentView",
-      "version": "1.0",
-      "visibility": "public",
-      "producer": "API authentication and scoped assignment routes",
-      "consumers": [
-        "api",
-        "web"
-      ],
-      "validator_profile": "transport",
-      "generated_artifacts": [
-        "contracts/browser/generated/dto.ts",
-        "contracts/browser/generated/validators.js",
-        "contracts/api/openapi.json",
-        "contracts/browser/generated/operations.ts"
-      ],
-      "compatibility_policy": "Additive fields require compatible client handling; breaking changes require a new version."
-    },
-    {
-      "id": "AssignmentView",
-      "kind": "schema",
-      "path": "contracts/api/auth.schema.json",
-      "uri": "https://cirnet.local/contracts/public/auth/1.0/schema.json",
-      "pointer": "/$defs/AssignmentView",
-      "version": "1.0",
-      "visibility": "public",
-      "producer": "API authentication and scoped assignment routes",
-      "consumers": [
-        "api",
-        "web"
-      ],
-      "validator_profile": "transport",
-      "generated_artifacts": [
-        "contracts/browser/generated/dto.ts",
-        "contracts/browser/generated/validators.js",
-        "contracts/api/openapi.json",
-        "contracts/browser/generated/operations.ts"
-      ],
-      "compatibility_policy": "Additive fields require compatible client handling; breaking changes require a new version."
-    },
-    {
       "id": "Project",
       "kind": "schema",
       "path": "contracts/api/projects.schema.json",
@@ -2067,116 +1851,6 @@
       "compatibility_policy": "Server document identity is independent of embedded graph identity. Preserve graph 1.0/1.1 and supported metadata exactly; saves require a matching base revision."
     },
     {
-      "id": "CircuitSummary",
-      "kind": "schema",
-      "path": "contracts/api/projects.schema.json",
-      "uri": "https://cirnet.local/contracts/public/projects/1.0/schema.json",
-      "pointer": "/$defs/CircuitSummary",
-      "version": "1.0",
-      "visibility": "public",
-      "producer": "API project document service",
-      "consumers": [
-        "api",
-        "web"
-      ],
-      "validator_profile": "structural",
-      "generated_artifacts": [
-        "contracts/browser/generated/dto.ts",
-        "contracts/browser/generated/validators.js",
-        "contracts/api/openapi.json",
-        "contracts/browser/generated/operations.ts"
-      ],
-      "compatibility_policy": "Server document identity is independent of embedded graph identity. Preserve graph 1.0/1.1 and supported metadata exactly; saves require a matching base revision."
-    },
-    {
-      "id": "CircuitDocument",
-      "kind": "schema",
-      "path": "contracts/api/projects.schema.json",
-      "uri": "https://cirnet.local/contracts/public/projects/1.0/schema.json",
-      "pointer": "/$defs/CircuitDocument",
-      "version": "1.0",
-      "visibility": "public",
-      "producer": "API project document service",
-      "consumers": [
-        "api",
-        "web"
-      ],
-      "validator_profile": "structural",
-      "generated_artifacts": [
-        "contracts/browser/generated/dto.ts",
-        "contracts/browser/generated/validators.js",
-        "contracts/api/openapi.json",
-        "contracts/browser/generated/operations.ts"
-      ],
-      "compatibility_policy": "Server document identity is independent of embedded graph identity. Preserve graph 1.0/1.1 and supported metadata exactly; saves require a matching base revision."
-    },
-    {
-      "id": "CircuitPage",
-      "kind": "schema",
-      "path": "contracts/api/projects.schema.json",
-      "uri": "https://cirnet.local/contracts/public/projects/1.0/schema.json",
-      "pointer": "/$defs/CircuitPage",
-      "version": "1.0",
-      "visibility": "public",
-      "producer": "API project document service",
-      "consumers": [
-        "api",
-        "web"
-      ],
-      "validator_profile": "structural",
-      "generated_artifacts": [
-        "contracts/browser/generated/dto.ts",
-        "contracts/browser/generated/validators.js",
-        "contracts/api/openapi.json",
-        "contracts/browser/generated/operations.ts"
-      ],
-      "compatibility_policy": "Server document identity is independent of embedded graph identity. Preserve graph 1.0/1.1 and supported metadata exactly; saves require a matching base revision."
-    },
-    {
-      "id": "CircuitCreate",
-      "kind": "schema",
-      "path": "contracts/api/projects.schema.json",
-      "uri": "https://cirnet.local/contracts/public/projects/1.0/schema.json",
-      "pointer": "/$defs/CircuitCreate",
-      "version": "1.0",
-      "visibility": "public",
-      "producer": "API project document service",
-      "consumers": [
-        "api",
-        "web"
-      ],
-      "validator_profile": "structural",
-      "generated_artifacts": [
-        "contracts/browser/generated/dto.ts",
-        "contracts/browser/generated/validators.js",
-        "contracts/api/openapi.json",
-        "contracts/browser/generated/operations.ts"
-      ],
-      "compatibility_policy": "Server document identity is independent of embedded graph identity. Preserve graph 1.0/1.1 and supported metadata exactly; saves require a matching base revision."
-    },
-    {
-      "id": "CircuitSave",
-      "kind": "schema",
-      "path": "contracts/api/projects.schema.json",
-      "uri": "https://cirnet.local/contracts/public/projects/1.0/schema.json",
-      "pointer": "/$defs/CircuitSave",
-      "version": "1.0",
-      "visibility": "public",
-      "producer": "API project document service",
-      "consumers": [
-        "api",
-        "web"
-      ],
-      "validator_profile": "structural",
-      "generated_artifacts": [
-        "contracts/browser/generated/dto.ts",
-        "contracts/browser/generated/validators.js",
-        "contracts/api/openapi.json",
-        "contracts/browser/generated/operations.ts"
-      ],
-      "compatibility_policy": "Server document identity is independent of embedded graph identity. Preserve graph 1.0/1.1 and supported metadata exactly; saves require a matching base revision."
-    },
-    {
       "id": "CircuitDelete",
       "kind": "schema",
       "path": "contracts/api/projects.schema.json",
@@ -2219,160 +1893,6 @@
         "contracts/browser/generated/operations.ts"
       ],
       "compatibility_policy": "Server document identity is independent of embedded graph identity. Preserve graph 1.0/1.1 and supported metadata exactly; saves require a matching base revision."
-    },
-    {
-      "id": "ExperimentDocumentReference",
-      "kind": "schema",
-      "path": "contracts/api/projects.schema.json",
-      "uri": "https://cirnet.local/contracts/public/projects/1.0/schema.json",
-      "pointer": "/$defs/ExperimentDocumentReference",
-      "version": "1.0",
-      "visibility": "public",
-      "producer": "API project document service",
-      "consumers": [
-        "api",
-        "web"
-      ],
-      "validator_profile": "structural",
-      "generated_artifacts": [
-        "contracts/browser/generated/dto.ts",
-        "contracts/browser/generated/validators.js",
-        "contracts/api/openapi.json",
-        "contracts/browser/generated/operations.ts"
-      ],
-      "compatibility_policy": "Server document identity is independent of embedded graph identity. Preserve graph 1.0/1.1 and supported metadata exactly; saves require a matching base revision."
-    },
-    {
-      "id": "AssignmentAuthoringSummary",
-      "kind": "schema",
-      "path": "contracts/api/assignments.schema.json",
-      "uri": "https://cirnet.local/contracts/public/assignments/1.0/schema.json",
-      "pointer": "/$defs/AssignmentAuthoringSummary",
-      "version": "1.0",
-      "visibility": "public",
-      "producer": "API assignment authoring service",
-      "consumers": [
-        "api",
-        "web"
-      ],
-      "validator_profile": "structural",
-      "generated_artifacts": [
-        "contracts/browser/generated/dto.ts",
-        "contracts/browser/generated/validators.js",
-        "contracts/api/openapi.json",
-        "contracts/browser/generated/operations.ts"
-      ],
-      "compatibility_policy": "Legacy AssignmentView 1.0 GET shapes remain unchanged. Versioned authoring wraps the canonical definition; CAS edits retain published content until explicit publication."
-    },
-    {
-      "id": "AssignmentAuthoringDocument",
-      "kind": "schema",
-      "path": "contracts/api/assignments.schema.json",
-      "uri": "https://cirnet.local/contracts/public/assignments/1.0/schema.json",
-      "pointer": "/$defs/AssignmentAuthoringDocument",
-      "version": "1.0",
-      "visibility": "public",
-      "producer": "API assignment authoring service",
-      "consumers": [
-        "api",
-        "web"
-      ],
-      "validator_profile": "structural",
-      "generated_artifacts": [
-        "contracts/browser/generated/dto.ts",
-        "contracts/browser/generated/validators.js",
-        "contracts/api/openapi.json",
-        "contracts/browser/generated/operations.ts"
-      ],
-      "compatibility_policy": "Legacy AssignmentView 1.0 GET shapes remain unchanged. Versioned authoring wraps the canonical definition; CAS edits retain published content until explicit publication."
-    },
-    {
-      "id": "AssignmentAuthoringPage",
-      "kind": "schema",
-      "path": "contracts/api/assignments.schema.json",
-      "uri": "https://cirnet.local/contracts/public/assignments/1.0/schema.json",
-      "pointer": "/$defs/AssignmentAuthoringPage",
-      "version": "1.0",
-      "visibility": "public",
-      "producer": "API assignment authoring service",
-      "consumers": [
-        "api",
-        "web"
-      ],
-      "validator_profile": "structural",
-      "generated_artifacts": [
-        "contracts/browser/generated/dto.ts",
-        "contracts/browser/generated/validators.js",
-        "contracts/api/openapi.json",
-        "contracts/browser/generated/operations.ts"
-      ],
-      "compatibility_policy": "Legacy AssignmentView 1.0 GET shapes remain unchanged. Versioned authoring wraps the canonical definition; CAS edits retain published content until explicit publication."
-    },
-    {
-      "id": "AssignmentAuthoringCreate",
-      "kind": "schema",
-      "path": "contracts/api/assignments.schema.json",
-      "uri": "https://cirnet.local/contracts/public/assignments/1.0/schema.json",
-      "pointer": "/$defs/AssignmentAuthoringCreate",
-      "version": "1.0",
-      "visibility": "public",
-      "producer": "API assignment authoring service",
-      "consumers": [
-        "api",
-        "web"
-      ],
-      "validator_profile": "structural",
-      "generated_artifacts": [
-        "contracts/browser/generated/dto.ts",
-        "contracts/browser/generated/validators.js",
-        "contracts/api/openapi.json",
-        "contracts/browser/generated/operations.ts"
-      ],
-      "compatibility_policy": "Legacy AssignmentView 1.0 GET shapes remain unchanged. Versioned authoring wraps the canonical definition; CAS edits retain published content until explicit publication."
-    },
-    {
-      "id": "AssignmentAuthoringSave",
-      "kind": "schema",
-      "path": "contracts/api/assignments.schema.json",
-      "uri": "https://cirnet.local/contracts/public/assignments/1.0/schema.json",
-      "pointer": "/$defs/AssignmentAuthoringSave",
-      "version": "1.0",
-      "visibility": "public",
-      "producer": "API assignment authoring service",
-      "consumers": [
-        "api",
-        "web"
-      ],
-      "validator_profile": "structural",
-      "generated_artifacts": [
-        "contracts/browser/generated/dto.ts",
-        "contracts/browser/generated/validators.js",
-        "contracts/api/openapi.json",
-        "contracts/browser/generated/operations.ts"
-      ],
-      "compatibility_policy": "Legacy AssignmentView 1.0 GET shapes remain unchanged. Versioned authoring wraps the canonical definition; CAS edits retain published content until explicit publication."
-    },
-    {
-      "id": "AssignmentAuthoringPublication",
-      "kind": "schema",
-      "path": "contracts/api/assignments.schema.json",
-      "uri": "https://cirnet.local/contracts/public/assignments/1.0/schema.json",
-      "pointer": "/$defs/AssignmentAuthoringPublication",
-      "version": "1.0",
-      "visibility": "public",
-      "producer": "API assignment authoring service",
-      "consumers": [
-        "api",
-        "web"
-      ],
-      "validator_profile": "structural",
-      "generated_artifacts": [
-        "contracts/browser/generated/dto.ts",
-        "contracts/browser/generated/validators.js",
-        "contracts/api/openapi.json",
-        "contracts/browser/generated/operations.ts"
-      ],
-      "compatibility_policy": "Legacy AssignmentView 1.0 GET shapes remain unchanged. Versioned authoring wraps the canonical definition; CAS edits retain published content until explicit publication."
     },
     {
       "id": "ExperimentHistoryPage",
@@ -2562,30 +2082,6 @@
       "path": "contracts/design/signal-domains.schema.json",
       "uri": "https://cirnet.local/contracts/design/signal-domains/1.0/schema.json",
       "pointer": "/$defs/SimulationClassification",
-      "version": "1.0",
-      "visibility": "public",
-      "producer": "Canonical component port catalog and typed simulation dispatch adapters",
-      "consumers": [
-        "simulator",
-        "hardware-service",
-        "api",
-        "web"
-      ],
-      "validator_profile": "transport",
-      "generated_artifacts": [
-        "contracts/browser/generated/dto.ts",
-        "contracts/browser/generated/validators.js",
-        "contracts/api/openapi.json",
-        "contracts/browser/generated/operations.ts"
-      ],
-      "compatibility_policy": "Opt-in signal_domains namespace preserves graph 1.0/1.1; unknown versions remain storable but unavailable for execution. New domain enums do not install analog or mixed engines."
-    },
-    {
-      "id": "SimulationRequest",
-      "kind": "schema",
-      "path": "contracts/design/signal-domains.schema.json",
-      "uri": "https://cirnet.local/contracts/design/signal-domains/1.0/schema.json",
-      "pointer": "/$defs/SimulationRequest",
       "version": "1.0",
       "visibility": "public",
       "producer": "Canonical component port catalog and typed simulation dispatch adapters",
@@ -2908,23 +2404,6 @@
       "compatibility_policy": "Preserve supported NCAP v1 bytes and NCAP v2 sampled layout; incompatible byte changes require a new binary version."
     },
     {
-      "id": "PublicWireBaseline",
-      "kind": "data",
-      "path": "contracts/compatibility/2026-10-16/public-wire-baseline.json",
-      "uri": "https://cirnet.local/contracts/compatibility/2026-10-16/public-wire-baseline.json",
-      "pointer": "",
-      "version": "1.0",
-      "visibility": "internal",
-      "producer": "Supported unpublished post-W7 wire snapshot; not a release",
-      "consumers": [
-        "CI",
-        "compatibility-checker"
-      ],
-      "validator_profile": "specialized",
-      "generated_artifacts": [],
-      "compatibility_policy": "Immutable supported wire anchors; new endpoints/versions may be added while retained anchors must remain compatible."
-    },
-    {
       "id": "BodyPose3D",
       "kind": "schema",
       "path": "contracts/design/flexible-mount.schema.json",
@@ -3057,72 +2536,6 @@
       "compatibility_policy": "Additive placement version; preserve legacy graph 1.0/1.1 and rigid mount v1 without silent migration."
     },
     {
-      "id": "CircuitGraphV12",
-      "kind": "schema",
-      "path": "contracts/circuit/legacy/circuit-v1.2.schema.json",
-      "uri": "https://cirnet.local/contracts/circuit/1.2/schema.json",
-      "pointer": "",
-      "version": "1.2",
-      "visibility": "public",
-      "producer": "Versioned component placement contract",
-      "consumers": [
-        "api",
-        "web",
-        "simulator",
-        "hardware-service"
-      ],
-      "validator_profile": "structural",
-      "generated_artifacts": [
-        "contracts/browser/generated/dto.ts",
-        "contracts/browser/generated/validators.js"
-      ],
-      "compatibility_policy": "Additive placement version; preserve legacy graph 1.0/1.1 and rigid mount v1 without silent migration."
-    },
-    {
-      "id": "CircuitModuleV12",
-      "kind": "schema",
-      "path": "contracts/circuit/legacy/circuit-v1.2.schema.json",
-      "uri": "https://cirnet.local/contracts/circuit/1.2/schema.json",
-      "pointer": "/$defs/CircuitModuleV12",
-      "version": "1.2",
-      "visibility": "public",
-      "producer": "Versioned component placement contract",
-      "consumers": [
-        "api",
-        "web",
-        "simulator",
-        "hardware-service"
-      ],
-      "validator_profile": "structural",
-      "generated_artifacts": [
-        "contracts/browser/generated/dto.ts",
-        "contracts/browser/generated/validators.js"
-      ],
-      "compatibility_policy": "Additive placement version; preserve legacy graph 1.0/1.1 and rigid mount v1 without silent migration."
-    },
-    {
-      "id": "AnySupportedCircuitGraph",
-      "kind": "schema",
-      "path": "contracts/circuit/legacy/circuit-v1.2.schema.json",
-      "uri": "https://cirnet.local/contracts/circuit/1.2/schema.json",
-      "pointer": "/$defs/AnySupportedCircuitGraph",
-      "version": "1.2",
-      "visibility": "public",
-      "producer": "Versioned component placement contract",
-      "consumers": [
-        "api",
-        "web",
-        "simulator",
-        "hardware-service"
-      ],
-      "validator_profile": "structural",
-      "generated_artifacts": [
-        "contracts/browser/generated/dto.ts",
-        "contracts/browser/generated/validators.js"
-      ],
-      "compatibility_policy": "Additive placement version; preserve legacy graph 1.0/1.1 and rigid mount v1 without silent migration."
-    },
-    {
       "id": "FlexibleMechanicsData",
       "kind": "data",
       "path": "contracts/catalog/mechanics/flexible-mechanics.json",
@@ -3140,174 +2553,6 @@
       "validator_profile": "specialized",
       "generated_artifacts": [],
       "compatibility_policy": "Additive placement version; preserve legacy graph 1.0/1.1 and rigid mount v1 without silent migration."
-    },
-    {
-      "id": "CircuitSummaryV2",
-      "kind": "schema",
-      "path": "contracts/api/placement.schema.json",
-      "uri": "https://cirnet.local/contracts/public/placement/2.0/schema.json",
-      "pointer": "/$defs/CircuitSummaryV2",
-      "version": "2.0",
-      "visibility": "public",
-      "producer": "Explicit graph 1.2 application boundary",
-      "consumers": [
-        "api",
-        "web",
-        "simulator"
-      ],
-      "validator_profile": "structural",
-      "generated_artifacts": [
-        "contracts/browser/generated/dto.ts",
-        "contracts/browser/generated/validators.js"
-      ],
-      "compatibility_policy": "Opt-in new routes; legacy 1.0/1.1 wire shapes remain unchanged."
-    },
-    {
-      "id": "CircuitDocumentV2",
-      "kind": "schema",
-      "path": "contracts/api/placement.schema.json",
-      "uri": "https://cirnet.local/contracts/public/placement/2.0/schema.json",
-      "pointer": "/$defs/CircuitDocumentV2",
-      "version": "2.0",
-      "visibility": "public",
-      "producer": "Explicit graph 1.2 application boundary",
-      "consumers": [
-        "api",
-        "web",
-        "simulator"
-      ],
-      "validator_profile": "structural",
-      "generated_artifacts": [
-        "contracts/browser/generated/dto.ts",
-        "contracts/browser/generated/validators.js"
-      ],
-      "compatibility_policy": "Opt-in new routes; legacy 1.0/1.1 wire shapes remain unchanged."
-    },
-    {
-      "id": "CircuitPageV2",
-      "kind": "schema",
-      "path": "contracts/api/placement.schema.json",
-      "uri": "https://cirnet.local/contracts/public/placement/2.0/schema.json",
-      "pointer": "/$defs/CircuitPageV2",
-      "version": "2.0",
-      "visibility": "public",
-      "producer": "Explicit graph 1.2 application boundary",
-      "consumers": [
-        "api",
-        "web",
-        "simulator"
-      ],
-      "validator_profile": "structural",
-      "generated_artifacts": [
-        "contracts/browser/generated/dto.ts",
-        "contracts/browser/generated/validators.js"
-      ],
-      "compatibility_policy": "Opt-in new routes; legacy 1.0/1.1 wire shapes remain unchanged."
-    },
-    {
-      "id": "CircuitCreateV2",
-      "kind": "schema",
-      "path": "contracts/api/placement.schema.json",
-      "uri": "https://cirnet.local/contracts/public/placement/2.0/schema.json",
-      "pointer": "/$defs/CircuitCreateV2",
-      "version": "2.0",
-      "visibility": "public",
-      "producer": "Explicit graph 1.2 application boundary",
-      "consumers": [
-        "api",
-        "web",
-        "simulator"
-      ],
-      "validator_profile": "structural",
-      "generated_artifacts": [
-        "contracts/browser/generated/dto.ts",
-        "contracts/browser/generated/validators.js"
-      ],
-      "compatibility_policy": "Opt-in new routes; legacy 1.0/1.1 wire shapes remain unchanged."
-    },
-    {
-      "id": "CircuitSaveV2",
-      "kind": "schema",
-      "path": "contracts/api/placement.schema.json",
-      "uri": "https://cirnet.local/contracts/public/placement/2.0/schema.json",
-      "pointer": "/$defs/CircuitSaveV2",
-      "version": "2.0",
-      "visibility": "public",
-      "producer": "Explicit graph 1.2 application boundary",
-      "consumers": [
-        "api",
-        "web",
-        "simulator"
-      ],
-      "validator_profile": "structural",
-      "generated_artifacts": [
-        "contracts/browser/generated/dto.ts",
-        "contracts/browser/generated/validators.js"
-      ],
-      "compatibility_policy": "Opt-in new routes; legacy 1.0/1.1 wire shapes remain unchanged."
-    },
-    {
-      "id": "ExperimentDocumentReferenceV2",
-      "kind": "schema",
-      "path": "contracts/api/placement.schema.json",
-      "uri": "https://cirnet.local/contracts/public/placement/2.0/schema.json",
-      "pointer": "/$defs/ExperimentDocumentReferenceV2",
-      "version": "2.0",
-      "visibility": "public",
-      "producer": "Explicit graph 1.2 application boundary",
-      "consumers": [
-        "api",
-        "web",
-        "simulator"
-      ],
-      "validator_profile": "structural",
-      "generated_artifacts": [
-        "contracts/browser/generated/dto.ts",
-        "contracts/browser/generated/validators.js"
-      ],
-      "compatibility_policy": "Opt-in new routes; legacy 1.0/1.1 wire shapes remain unchanged."
-    },
-    {
-      "id": "ExperimentCreateV2",
-      "kind": "schema",
-      "path": "contracts/api/placement.schema.json",
-      "uri": "https://cirnet.local/contracts/public/placement/2.0/schema.json",
-      "pointer": "/$defs/ExperimentCreateV2",
-      "version": "2.0",
-      "visibility": "public",
-      "producer": "Explicit graph 1.2 application boundary",
-      "consumers": [
-        "api",
-        "web",
-        "simulator"
-      ],
-      "validator_profile": "structural",
-      "generated_artifacts": [
-        "contracts/browser/generated/dto.ts",
-        "contracts/browser/generated/validators.js"
-      ],
-      "compatibility_policy": "Opt-in new routes; legacy 1.0/1.1 wire shapes remain unchanged."
-    },
-    {
-      "id": "SimulationRequestV2",
-      "kind": "schema",
-      "path": "contracts/api/placement.schema.json",
-      "uri": "https://cirnet.local/contracts/public/placement/2.0/schema.json",
-      "pointer": "/$defs/SimulationRequestV2",
-      "version": "2.0",
-      "visibility": "public",
-      "producer": "Explicit graph 1.2 application boundary",
-      "consumers": [
-        "api",
-        "web",
-        "simulator"
-      ],
-      "validator_profile": "structural",
-      "generated_artifacts": [
-        "contracts/browser/generated/dto.ts",
-        "contracts/browser/generated/validators.js"
-      ],
-      "compatibility_policy": "Opt-in new routes; legacy 1.0/1.1 wire shapes remain unchanged."
     },
     {
       "id": "MechanicalBodyExitV1",
@@ -3347,265 +2592,6 @@
       "validator_profile": "specialized",
       "generated_artifacts": [],
       "compatibility_policy": "Additive version; retain legacy data and explicit migration."
-    },
-    {
-      "id": "AssignmentDefinitionV2",
-      "kind": "schema",
-      "path": "contracts/api/assignments-v2.schema.json",
-      "uri": "https://cirnet.local/contracts/public/assignments/2.0/schema.json",
-      "pointer": "/$defs/AssignmentDefinitionV2",
-      "version": "2.0",
-      "visibility": "public",
-      "producer": "API assignment authoring service",
-      "consumers": [
-        "api",
-        "web"
-      ],
-      "validator_profile": "structural",
-      "generated_artifacts": [
-        "contracts/browser/generated/dto.ts",
-        "contracts/browser/generated/validators.js",
-        "contracts/api/openapi.json",
-        "contracts/browser/generated/operations.ts"
-      ],
-      "compatibility_policy": "Opt-in assignment reference 2.0 accepts CircuitGraph 1.2. Legacy assignment wires remain unchanged; immutable revisions, publication and disclosure authority are shared."
-    },
-    {
-      "id": "AnySupportedAssignmentDefinition",
-      "kind": "schema",
-      "path": "contracts/api/assignments-v2.schema.json",
-      "uri": "https://cirnet.local/contracts/public/assignments/2.0/schema.json",
-      "pointer": "/$defs/AnySupportedAssignmentDefinition",
-      "version": "2.0",
-      "visibility": "public",
-      "producer": "API assignment authoring service",
-      "consumers": [
-        "api",
-        "web"
-      ],
-      "validator_profile": "structural",
-      "generated_artifacts": [
-        "contracts/browser/generated/dto.ts",
-        "contracts/browser/generated/validators.js",
-        "contracts/api/openapi.json",
-        "contracts/browser/generated/operations.ts"
-      ],
-      "compatibility_policy": "Opt-in assignment reference 2.0 accepts CircuitGraph 1.2. Legacy assignment wires remain unchanged; immutable revisions, publication and disclosure authority are shared."
-    },
-    {
-      "id": "AssignmentAuthoringSummaryV2",
-      "kind": "schema",
-      "path": "contracts/api/assignments-v2.schema.json",
-      "uri": "https://cirnet.local/contracts/public/assignments/2.0/schema.json",
-      "pointer": "/$defs/AssignmentAuthoringSummaryV2",
-      "version": "2.0",
-      "visibility": "public",
-      "producer": "API assignment authoring service",
-      "consumers": [
-        "api",
-        "web"
-      ],
-      "validator_profile": "structural",
-      "generated_artifacts": [
-        "contracts/browser/generated/dto.ts",
-        "contracts/browser/generated/validators.js",
-        "contracts/api/openapi.json",
-        "contracts/browser/generated/operations.ts"
-      ],
-      "compatibility_policy": "Opt-in assignment reference 2.0 accepts CircuitGraph 1.2. Legacy assignment wires remain unchanged; immutable revisions, publication and disclosure authority are shared."
-    },
-    {
-      "id": "AssignmentAuthoringDocumentV2",
-      "kind": "schema",
-      "path": "contracts/api/assignments-v2.schema.json",
-      "uri": "https://cirnet.local/contracts/public/assignments/2.0/schema.json",
-      "pointer": "/$defs/AssignmentAuthoringDocumentV2",
-      "version": "2.0",
-      "visibility": "public",
-      "producer": "API assignment authoring service",
-      "consumers": [
-        "api",
-        "web"
-      ],
-      "validator_profile": "structural",
-      "generated_artifacts": [
-        "contracts/browser/generated/dto.ts",
-        "contracts/browser/generated/validators.js",
-        "contracts/api/openapi.json",
-        "contracts/browser/generated/operations.ts"
-      ],
-      "compatibility_policy": "Opt-in assignment reference 2.0 accepts CircuitGraph 1.2. Legacy assignment wires remain unchanged; immutable revisions, publication and disclosure authority are shared."
-    },
-    {
-      "id": "AssignmentAuthoringPageV2",
-      "kind": "schema",
-      "path": "contracts/api/assignments-v2.schema.json",
-      "uri": "https://cirnet.local/contracts/public/assignments/2.0/schema.json",
-      "pointer": "/$defs/AssignmentAuthoringPageV2",
-      "version": "2.0",
-      "visibility": "public",
-      "producer": "API assignment authoring service",
-      "consumers": [
-        "api",
-        "web"
-      ],
-      "validator_profile": "structural",
-      "generated_artifacts": [
-        "contracts/browser/generated/dto.ts",
-        "contracts/browser/generated/validators.js",
-        "contracts/api/openapi.json",
-        "contracts/browser/generated/operations.ts"
-      ],
-      "compatibility_policy": "Opt-in assignment reference 2.0 accepts CircuitGraph 1.2. Legacy assignment wires remain unchanged; immutable revisions, publication and disclosure authority are shared."
-    },
-    {
-      "id": "AssignmentAuthoringCreateV2",
-      "kind": "schema",
-      "path": "contracts/api/assignments-v2.schema.json",
-      "uri": "https://cirnet.local/contracts/public/assignments/2.0/schema.json",
-      "pointer": "/$defs/AssignmentAuthoringCreateV2",
-      "version": "2.0",
-      "visibility": "public",
-      "producer": "API assignment authoring service",
-      "consumers": [
-        "api",
-        "web"
-      ],
-      "validator_profile": "structural",
-      "generated_artifacts": [
-        "contracts/browser/generated/dto.ts",
-        "contracts/browser/generated/validators.js",
-        "contracts/api/openapi.json",
-        "contracts/browser/generated/operations.ts"
-      ],
-      "compatibility_policy": "Opt-in assignment reference 2.0 accepts CircuitGraph 1.2. Legacy assignment wires remain unchanged; immutable revisions, publication and disclosure authority are shared."
-    },
-    {
-      "id": "AssignmentAuthoringSaveV2",
-      "kind": "schema",
-      "path": "contracts/api/assignments-v2.schema.json",
-      "uri": "https://cirnet.local/contracts/public/assignments/2.0/schema.json",
-      "pointer": "/$defs/AssignmentAuthoringSaveV2",
-      "version": "2.0",
-      "visibility": "public",
-      "producer": "API assignment authoring service",
-      "consumers": [
-        "api",
-        "web"
-      ],
-      "validator_profile": "structural",
-      "generated_artifacts": [
-        "contracts/browser/generated/dto.ts",
-        "contracts/browser/generated/validators.js",
-        "contracts/api/openapi.json",
-        "contracts/browser/generated/operations.ts"
-      ],
-      "compatibility_policy": "Opt-in assignment reference 2.0 accepts CircuitGraph 1.2. Legacy assignment wires remain unchanged; immutable revisions, publication and disclosure authority are shared."
-    },
-    {
-      "id": "AssignmentAuthoringPublicationV2",
-      "kind": "schema",
-      "path": "contracts/api/assignments-v2.schema.json",
-      "uri": "https://cirnet.local/contracts/public/assignments/2.0/schema.json",
-      "pointer": "/$defs/AssignmentAuthoringPublicationV2",
-      "version": "2.0",
-      "visibility": "public",
-      "producer": "API assignment authoring service",
-      "consumers": [
-        "api",
-        "web"
-      ],
-      "validator_profile": "structural",
-      "generated_artifacts": [
-        "contracts/browser/generated/dto.ts",
-        "contracts/browser/generated/validators.js",
-        "contracts/api/openapi.json",
-        "contracts/browser/generated/operations.ts"
-      ],
-      "compatibility_policy": "Opt-in assignment reference 2.0 accepts CircuitGraph 1.2. Legacy assignment wires remain unchanged; immutable revisions, publication and disclosure authority are shared."
-    },
-    {
-      "id": "InstructorAssignmentDocumentV2",
-      "kind": "schema",
-      "path": "contracts/api/assignments-v2.schema.json",
-      "uri": "https://cirnet.local/contracts/public/assignments/2.0/schema.json",
-      "pointer": "/$defs/InstructorAssignmentDocumentV2",
-      "version": "2.0",
-      "visibility": "public",
-      "producer": "API assignment authoring service",
-      "consumers": [
-        "api",
-        "web"
-      ],
-      "validator_profile": "structural",
-      "generated_artifacts": [
-        "contracts/browser/generated/dto.ts",
-        "contracts/browser/generated/validators.js",
-        "contracts/api/openapi.json",
-        "contracts/browser/generated/operations.ts"
-      ],
-      "compatibility_policy": "Opt-in assignment reference 2.0 accepts CircuitGraph 1.2. Legacy assignment wires remain unchanged; immutable revisions, publication and disclosure authority are shared."
-    },
-    {
-      "id": "StudentAssignmentViewV2",
-      "kind": "schema",
-      "path": "contracts/api/assignments-v2.schema.json",
-      "uri": "https://cirnet.local/contracts/public/assignments/2.0/schema.json",
-      "pointer": "/$defs/StudentAssignmentViewV2",
-      "version": "2.0",
-      "visibility": "public",
-      "producer": "API assignment authoring service",
-      "consumers": [
-        "api",
-        "web"
-      ],
-      "validator_profile": "structural",
-      "generated_artifacts": [
-        "contracts/browser/generated/dto.ts",
-        "contracts/browser/generated/validators.js",
-        "contracts/api/openapi.json",
-        "contracts/browser/generated/operations.ts"
-      ],
-      "compatibility_policy": "Opt-in assignment reference 2.0 accepts CircuitGraph 1.2. Legacy assignment wires remain unchanged; immutable revisions, publication and disclosure authority are shared."
-    },
-    {
-      "id": "AssignmentViewV2",
-      "kind": "schema",
-      "path": "contracts/api/assignments-v2.schema.json",
-      "uri": "https://cirnet.local/contracts/public/assignments/2.0/schema.json",
-      "pointer": "/$defs/AssignmentViewV2",
-      "version": "2.0",
-      "visibility": "public",
-      "producer": "API assignment authoring service",
-      "consumers": [
-        "api",
-        "web"
-      ],
-      "validator_profile": "structural",
-      "generated_artifacts": [
-        "contracts/browser/generated/dto.ts",
-        "contracts/browser/generated/validators.js",
-        "contracts/api/openapi.json",
-        "contracts/browser/generated/operations.ts"
-      ],
-      "compatibility_policy": "Opt-in assignment reference 2.0 accepts CircuitGraph 1.2. Legacy assignment wires remain unchanged; immutable revisions, publication and disclosure authority are shared."
-    },
-    {
-      "id": "AssignmentV2Conformance",
-      "kind": "data",
-      "path": "contracts/fixtures/assignment-v2-conformance.json",
-      "uri": "https://cirnet.local/contracts/public/assignments/2.0/conformance.json",
-      "pointer": "",
-      "version": "2.0",
-      "visibility": "public",
-      "producer": "Versioned assignment authoring",
-      "consumers": [
-        "api",
-        "web"
-      ],
-      "validator_profile": "specialized",
-      "generated_artifacts": [],
-      "compatibility_policy": "Shared positive and negative versioned reference/disclosure invariants; legacy definitions remain unchanged."
     },
     {
       "id": "AutomaticRoutingIntentV1",
@@ -4760,6 +3746,46 @@
         "contracts/browser/generated/operations.ts"
       ],
       "compatibility_policy": "Canonical assignment references use CircuitGraph 1.3. Revision and disclosure authority remain with Remote."
+    },
+    {
+      "id": "PhysicalExperimentCreate",
+      "kind": "schema",
+      "path": "contracts/api/virtual-digital.schema.json",
+      "uri": "https://cirnet.local/contracts/public/virtual-digital/3.0/schema.json",
+      "pointer": "/$defs/PhysicalExperimentCreate",
+      "version": "3.0",
+      "visibility": "public",
+      "producer": "Virtual Digital application profile",
+      "consumers": [
+        "api",
+        "web"
+      ],
+      "validator_profile": "structural",
+      "generated_artifacts": [
+        "contracts/browser/generated/dto.ts",
+        "contracts/browser/generated/validators.js"
+      ],
+      "compatibility_policy": "Canonical experiment admission and immutable reference provenance."
+    },
+    {
+      "id": "VirtualExperimentDocumentReference",
+      "kind": "schema",
+      "path": "contracts/api/virtual-digital.schema.json",
+      "uri": "https://cirnet.local/contracts/public/virtual-digital/3.0/schema.json",
+      "pointer": "/$defs/VirtualExperimentDocumentReference",
+      "version": "3.0",
+      "visibility": "public",
+      "producer": "Virtual Digital application profile",
+      "consumers": [
+        "api",
+        "web"
+      ],
+      "validator_profile": "structural",
+      "generated_artifacts": [
+        "contracts/browser/generated/dto.ts",
+        "contracts/browser/generated/validators.js"
+      ],
+      "compatibility_policy": "Canonical experiment admission and immutable reference provenance."
     }
   ]
 }
