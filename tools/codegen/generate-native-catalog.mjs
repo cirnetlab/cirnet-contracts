@@ -115,7 +115,8 @@ for (const entry of signalCatalog.components) {
   if (pinIds.length && (['DIGITAL', 'DC_DIGITAL'].includes(entry.execution) || part && entry.execution === 'UNAVAILABLE')) {
     bindings.push({
       component: { component_id: component, revision: componentRevision, variant: variantId },
-      model: entry.type,
+      // Use the axial model's authored resistance parameter without changing the catalog part.
+      model: entry.type === 'GENERIC_RESISTOR' && component === 'GENERIC-RESISTOR-AXIAL' ? 'RESISTOR_AXIAL' : entry.type,
       ports: Object.fromEntries(pinIds.map(pin => [pin, pin])),
     })
   }

@@ -4,6 +4,8 @@
 
 Crate `cirnet-contracts-native` 0.3.0-dev.1 cung cấp trình xác thực ngoại tuyến, codec NCAP1 và NCAP2, kiểu dữ liệu và descriptor Hardware RPC chuẩn, cùng bộ sinh SDK TypeScript. Tệp thực thi có tên `cirnet-contracts`. Manifest, profile schema, thư viện thiết bị, bố cục capture, proto RPC và OpenAPI đã chốt là đầu vào dùng chung. [Tra cứu hợp đồng dữ liệu](contract-reference.md)
 
+Danh mục chuẩn ánh xạ `GENERIC-RESISTOR-AXIAL` sang `RESISTOR_AXIAL` để mô phỏng DC có nguồn. Linh kiện native và hai chân A, B vẫn gắn với đúng revision của thư viện. Mô hình đọc tham số `resistance` đã lưu theo đơn vị ôm.
+
 ## Build và chạy
 
 Môi trường phát triển dùng toolchain Rust và Cargo đã ghim ở phiên bản 1.99.1 cùng lockfile của kho mã. Crate khai báo Rust 1.90 là phiên bản trình biên dịch tối thiểu được hỗ trợ. [Bản ghim toolchain](../../rust-toolchain.toml) · [Manifest Cargo](../../Cargo.toml) · [Lockfile Cargo](../../Cargo.lock)

@@ -4,6 +4,8 @@ English · [Tiếng Việt](../vi/native.md) · [Documentation index](index.md)
 
 The `cirnet-contracts-native` 0.3.0-dev.1 crate provides an offline validator, NCAP1 and NCAP2 codecs, canonical Hardware RPC types and descriptor, and a generator for the TypeScript SDK. Its binary is `cirnet-contracts`. The manifest, schema profiles, device library, capture layout, RPC proto and frozen OpenAPI handoff are shared inputs. [Contract reference](contract-reference.md)
 
+The generated standard catalog binds `GENERIC-RESISTOR-AXIAL` to `RESISTOR_AXIAL` for powered/DC execution. Its native identity and A and B terminals stay tied to the exact library revision. The simulation model reads the authored `resistance` parameter in ohms.
+
 ## Build and run
 
 Development uses the pinned Rust and Cargo 1.99.1 toolchain with the committed lockfile. The crate declares Rust 1.90 as its minimum supported compiler version. [Toolchain pin](../../rust-toolchain.toml) · [Cargo manifest](../../Cargo.toml) · [Cargo lockfile](../../Cargo.lock)
