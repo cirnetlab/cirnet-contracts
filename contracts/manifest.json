@@ -4550,6 +4550,216 @@
         "contracts/browser/generated/validators.js"
       ],
       "compatibility_policy": "Additive Virtual Digital v3 profile with explicit persisted graph revisions. Retain existing HTTP profiles."
+    },
+    {
+      "id": "AssignmentDefinitionV3",
+      "kind": "schema",
+      "path": "contracts/api/assignments-v3.schema.json",
+      "uri": "https://cirnet.local/contracts/public/assignments/3.0/schema.json",
+      "pointer": "/$defs/AssignmentDefinitionV3",
+      "version": "3.0",
+      "visibility": "public",
+      "producer": "API assignment authoring service",
+      "consumers": [
+        "api",
+        "web"
+      ],
+      "validator_profile": "structural",
+      "generated_artifacts": [
+        "contracts/browser/generated/dto.ts",
+        "contracts/browser/generated/validators.js",
+        "contracts/browser/generated/operations.ts"
+      ],
+      "compatibility_policy": "Canonical assignment references use CircuitGraph 1.3. Revision and disclosure authority remain with Remote."
+    },
+    {
+      "id": "AssignmentAuthoringSummaryV3",
+      "kind": "schema",
+      "path": "contracts/api/assignments-v3.schema.json",
+      "uri": "https://cirnet.local/contracts/public/assignments/3.0/schema.json",
+      "pointer": "/$defs/AssignmentAuthoringSummaryV3",
+      "version": "3.0",
+      "visibility": "public",
+      "producer": "API assignment authoring service",
+      "consumers": [
+        "api",
+        "web"
+      ],
+      "validator_profile": "structural",
+      "generated_artifacts": [
+        "contracts/browser/generated/dto.ts",
+        "contracts/browser/generated/validators.js",
+        "contracts/browser/generated/operations.ts"
+      ],
+      "compatibility_policy": "Canonical assignment references use CircuitGraph 1.3. Revision and disclosure authority remain with Remote."
+    },
+    {
+      "id": "AssignmentAuthoringDocumentV3",
+      "kind": "schema",
+      "path": "contracts/api/assignments-v3.schema.json",
+      "uri": "https://cirnet.local/contracts/public/assignments/3.0/schema.json",
+      "pointer": "/$defs/AssignmentAuthoringDocumentV3",
+      "version": "3.0",
+      "visibility": "public",
+      "producer": "API assignment authoring service",
+      "consumers": [
+        "api",
+        "web"
+      ],
+      "validator_profile": "structural",
+      "generated_artifacts": [
+        "contracts/browser/generated/dto.ts",
+        "contracts/browser/generated/validators.js",
+        "contracts/browser/generated/operations.ts"
+      ],
+      "compatibility_policy": "Canonical assignment references use CircuitGraph 1.3. Revision and disclosure authority remain with Remote."
+    },
+    {
+      "id": "AssignmentAuthoringPageV3",
+      "kind": "schema",
+      "path": "contracts/api/assignments-v3.schema.json",
+      "uri": "https://cirnet.local/contracts/public/assignments/3.0/schema.json",
+      "pointer": "/$defs/AssignmentAuthoringPageV3",
+      "version": "3.0",
+      "visibility": "public",
+      "producer": "API assignment authoring service",
+      "consumers": [
+        "api",
+        "web"
+      ],
+      "validator_profile": "structural",
+      "generated_artifacts": [
+        "contracts/browser/generated/dto.ts",
+        "contracts/browser/generated/validators.js",
+        "contracts/browser/generated/operations.ts"
+      ],
+      "compatibility_policy": "Canonical assignment references use CircuitGraph 1.3. Revision and disclosure authority remain with Remote."
+    },
+    {
+      "id": "AssignmentAuthoringCreateV3",
+      "kind": "schema",
+      "path": "contracts/api/assignments-v3.schema.json",
+      "uri": "https://cirnet.local/contracts/public/assignments/3.0/schema.json",
+      "pointer": "/$defs/AssignmentAuthoringCreateV3",
+      "version": "3.0",
+      "visibility": "public",
+      "producer": "API assignment authoring service",
+      "consumers": [
+        "api",
+        "web"
+      ],
+      "validator_profile": "structural",
+      "generated_artifacts": [
+        "contracts/browser/generated/dto.ts",
+        "contracts/browser/generated/validators.js",
+        "contracts/browser/generated/operations.ts"
+      ],
+      "compatibility_policy": "Canonical assignment references use CircuitGraph 1.3. Revision and disclosure authority remain with Remote."
+    },
+    {
+      "id": "AssignmentAuthoringSaveV3",
+      "kind": "schema",
+      "path": "contracts/api/assignments-v3.schema.json",
+      "uri": "https://cirnet.local/contracts/public/assignments/3.0/schema.json",
+      "pointer": "/$defs/AssignmentAuthoringSaveV3",
+      "version": "3.0",
+      "visibility": "public",
+      "producer": "API assignment authoring service",
+      "consumers": [
+        "api",
+        "web"
+      ],
+      "validator_profile": "structural",
+      "generated_artifacts": [
+        "contracts/browser/generated/dto.ts",
+        "contracts/browser/generated/validators.js",
+        "contracts/browser/generated/operations.ts"
+      ],
+      "compatibility_policy": "Canonical assignment references use CircuitGraph 1.3. Revision and disclosure authority remain with Remote."
+    },
+    {
+      "id": "AssignmentAuthoringPublicationV3",
+      "kind": "schema",
+      "path": "contracts/api/assignments-v3.schema.json",
+      "uri": "https://cirnet.local/contracts/public/assignments/3.0/schema.json",
+      "pointer": "/$defs/AssignmentAuthoringPublicationV3",
+      "version": "3.0",
+      "visibility": "public",
+      "producer": "API assignment authoring service",
+      "consumers": [
+        "api",
+        "web"
+      ],
+      "validator_profile": "structural",
+      "generated_artifacts": [
+        "contracts/browser/generated/dto.ts",
+        "contracts/browser/generated/validators.js",
+        "contracts/browser/generated/operations.ts"
+      ],
+      "compatibility_policy": "Canonical assignment references use CircuitGraph 1.3. Revision and disclosure authority remain with Remote."
+    },
+    {
+      "id": "InstructorAssignmentDocumentV3",
+      "kind": "schema",
+      "path": "contracts/api/assignments-v3.schema.json",
+      "uri": "https://cirnet.local/contracts/public/assignments/3.0/schema.json",
+      "pointer": "/$defs/InstructorAssignmentDocumentV3",
+      "version": "3.0",
+      "visibility": "public",
+      "producer": "API assignment authoring service",
+      "consumers": [
+        "api",
+        "web"
+      ],
+      "validator_profile": "structural",
+      "generated_artifacts": [
+        "contracts/browser/generated/dto.ts",
+        "contracts/browser/generated/validators.js",
+        "contracts/browser/generated/operations.ts"
+      ],
+      "compatibility_policy": "Canonical assignment references use CircuitGraph 1.3. Revision and disclosure authority remain with Remote."
+    },
+    {
+      "id": "StudentAssignmentViewV3",
+      "kind": "schema",
+      "path": "contracts/api/assignments-v3.schema.json",
+      "uri": "https://cirnet.local/contracts/public/assignments/3.0/schema.json",
+      "pointer": "/$defs/StudentAssignmentViewV3",
+      "version": "3.0",
+      "visibility": "public",
+      "producer": "API assignment authoring service",
+      "consumers": [
+        "api",
+        "web"
+      ],
+      "validator_profile": "structural",
+      "generated_artifacts": [
+        "contracts/browser/generated/dto.ts",
+        "contracts/browser/generated/validators.js",
+        "contracts/browser/generated/operations.ts"
+      ],
+      "compatibility_policy": "Canonical assignment references use CircuitGraph 1.3. Revision and disclosure authority remain with Remote."
+    },
+    {
+      "id": "AssignmentViewV3",
+      "kind": "schema",
+      "path": "contracts/api/assignments-v3.schema.json",
+      "uri": "https://cirnet.local/contracts/public/assignments/3.0/schema.json",
+      "pointer": "/$defs/AssignmentViewV3",
+      "version": "3.0",
+      "visibility": "public",
+      "producer": "API assignment authoring service",
+      "consumers": [
+        "api",
+        "web"
+      ],
+      "validator_profile": "structural",
+      "generated_artifacts": [
+        "contracts/browser/generated/dto.ts",
+        "contracts/browser/generated/validators.js",
+        "contracts/browser/generated/operations.ts"
+      ],
+      "compatibility_policy": "Canonical assignment references use CircuitGraph 1.3. Revision and disclosure authority remain with Remote."
     }
   ]
 }

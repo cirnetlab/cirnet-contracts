@@ -201,3 +201,13 @@ export const VirtualCircuitSummary: Validator<ContractMap['VirtualCircuitSummary
 export const VirtualCircuitDocument: Validator<ContractMap['VirtualCircuitDocument']>
 export const VirtualCircuitPage: Validator<ContractMap['VirtualCircuitPage']>
 export const VirtualExperimentCreate: Validator<ContractMap['VirtualExperimentCreate']>
+export const AssignmentDefinitionV3: Validator<ContractMap['AssignmentDefinitionV3']>
+export const AssignmentAuthoringSummaryV3: Validator<ContractMap['AssignmentAuthoringSummaryV3']>
+export const AssignmentAuthoringDocumentV3: Validator<ContractMap['AssignmentAuthoringDocumentV3']>
+export const AssignmentAuthoringPageV3: Validator<ContractMap['AssignmentAuthoringPageV3']>
+export const AssignmentAuthoringCreateV3: Validator<ContractMap['AssignmentAuthoringCreateV3']>
+export const AssignmentAuthoringSaveV3: Validator<ContractMap['AssignmentAuthoringSaveV3']>
+export const AssignmentAuthoringPublicationV3: Validator<ContractMap['AssignmentAuthoringPublicationV3']>
+export const InstructorAssignmentDocumentV3: Validator<ContractMap['InstructorAssignmentDocumentV3']>
+export const StudentAssignmentViewV3: Validator<ContractMap['StudentAssignmentViewV3']>
+export const AssignmentViewV3: Validator<ContractMap['AssignmentViewV3']>

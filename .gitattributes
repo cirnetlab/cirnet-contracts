@@ -2,6 +2,7 @@ contracts/compatibility/** text eol=lf
 contracts/api/openapi.json text eol=lf
 contracts/api/virtual-digital.*.json text eol=lf
 contracts/api/canonical-physical-preview.openapi.json text eol=lf
+contracts/api/canonical-assignments.openapi.json text eol=lf
 contracts/browser/** text eol=lf
 packages/public-sdk/** text eol=lf
 contracts/fingerprints.json text eol=lf

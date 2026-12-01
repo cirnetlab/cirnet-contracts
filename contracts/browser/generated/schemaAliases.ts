@@ -26,7 +26,8 @@ export const schemaUriAliases: Readonly<Record<string, string>> = {
   "https://netcircuit.local/contracts/design/board-insertion/1.0/schema.json": "https://cirnet.local/contracts/design/board-insertion/1.0/schema.json",
   "https://netcircuit.local/contracts/design/breadboard-mechanics/1.0/schema.json": "https://cirnet.local/contracts/design/breadboard-mechanics/1.0/schema.json",
   "https://netcircuit.local/contracts/circuit/1.3/schema.json": "https://cirnet.local/contracts/circuit/1.3/schema.json",
-  "https://netcircuit.local/contracts/public/virtual-digital/3.0/schema.json": "https://cirnet.local/contracts/public/virtual-digital/3.0/schema.json"
+  "https://netcircuit.local/contracts/public/virtual-digital/3.0/schema.json": "https://cirnet.local/contracts/public/virtual-digital/3.0/schema.json",
+  "https://netcircuit.local/contracts/public/assignments/3.0/schema.json": "https://cirnet.local/contracts/public/assignments/3.0/schema.json"
 }
 export function canonicalSchemaUri(uri: string): string {
   const index = uri.indexOf('#')

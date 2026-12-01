@@ -1,6 +1,6 @@
 {
   "canonical_source_profile": "native-v1",
-  "canonical_source_sha256": "752ce3cdb0554a795ad6a1cf3b02ce9195fd1980e063efeb1684906ebf11f4ee",
-  "public_schema_sha256": "7884d72ba36ccd0deab05e9d4f843f7e2f190e0cab23fb919c36b096a56594da",
+  "canonical_source_sha256": "cdf8a2aa31b76832322aa41b369d3b1d0c0c226071e1ed6e1bcd2d9b01f2b777",
+  "public_schema_sha256": "a2509346550d1cbd42f546230c2f4ea79f75ddc23a40fc53d5f781cda5def8a0",
   "openapi_sha256": "dc39c874386eba2b58f8b5c631cbee0d63ded86cf287aea63f54e4a237ff8f08"
 }

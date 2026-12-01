@@ -258,6 +258,10 @@
               "$ref": "#/components/schemas/TestVector"
             },
             "type": "array"
+          },
+          "assignment_id": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9_][A-Za-z0-9_.:-]*$"
           }
         },
         "x-cirnet-contract": {

@@ -1,12 +1,4 @@
-use cirnet_contracts_native::{
-    circuit_graph::{
-        Board, CircuitGraphV13, Contact, LegacyBoard, LegacyCatalogSelection, LegacyComponent,
-        LegacyContext, LegacyFrame, LegacyPackage, LegacyParameter, MigrationError,
-        MigrationStatus, Package, PhysicalInstance, legacy_native_id, migrate_legacy,
-        migrate_legacy_with_context,
-    },
-    validation::Registry,
-};
+use cirnet_contracts_native::{circuit_graph::CircuitGraphV13, validation::Registry};
 use serde_json::json;
 use std::path::Path;
 
@@ -105,225 +97,58 @@ fn physical_links_bind_exact_assembly_ports_and_board_contacts() {
 }
 
 #[test]
-fn historical_versions_preserve_fanout_authored_memory_and_lossless_metadata() {
-    let registry = Registry::load(Path::new(env!("CARGO_MANIFEST_DIR"))).unwrap();
-    let mut prior = None;
-    for version in ["1.0", "1.1", "1.2"] {
-        let source = format!(
-            r#"{{"schema_version":"{version}","circuit_id":"old",
-            "modules":[{{"id":"Nguồn / A","type":"HISTORICAL","properties":{{"state":null,
-            "memory":{{"version":"1.0","word_bits":8,"depth":2,"data":[1,255]}},
-            "precision":90071992547409931234567890}}}},
-            {{"id":"B","type":"UNKNOWN"}},{{"id":"C","type":"UNKNOWN"}}],
-            "connections":[{{"source":"Nguồn / A.io","destination":"C.io"}},
-            {{"source":"Nguồn / A.io","destination":"B.io","metadata":{{"bend":0.01234567890123456789}}}}]}}"#
-        );
-        let migrated = migrate_legacy(&registry, source.as_bytes()).unwrap();
-        assert_eq!(migrated.original, source.as_bytes());
-        assert_eq!(migrated.status, MigrationStatus::RequiresContext);
-        assert_eq!(migrated.graph.nets[0].terminals.len(), 3);
-        assert_eq!(
-            migrated.graph.nets[0]
-                .directed_edges
-                .as_ref()
-                .unwrap()
-                .len(),
-            2
-        );
-        assert_eq!(
-            migrated.graph.memory.as_ref().unwrap()[0]
-                .words
-                .as_ref()
-                .unwrap(),
-            &["1", "ff"]
-        );
-        let opaque = migrated.graph.instances[2]
-            .properties_json
-            .as_ref()
-            .unwrap();
-        assert!(opaque.contains("90071992547409931234567890"));
-        assert!(opaque.contains("\"state\":null"));
-        if let Some(nets) = &prior {
-            assert_eq!(&migrated.graph.nets, nets);
-        }
-        prior = Some(migrated.graph.nets);
-    }
-    assert_ne!(
-        legacy_native_id("é").unwrap(),
-        legacy_native_id("c3a9").unwrap()
+fn canonical_fanout_memory_and_opaque_metadata_round_trip_without_precision_loss() {
+    let provenance = json!({
+        "kind": "native",
+        "project_id": "project",
+        "schematic_id": "design",
+        "manifest_sha256": "a".repeat(64),
+        "resources": [
+            {"id": "design", "kind": "schematic", "sha256": "b".repeat(64)},
+            {"id": "library", "kind": "library", "sha256": "c".repeat(64)}
+        ]
+    });
+    let properties = r#"{"precision":90071992547409931234567890,"state":null}"#;
+    let edge_metadata = r#"{"bend":0.01234567890123456789}"#;
+    let component = json!({
+        "component_id": "buffer", "revision": "r1", "variant": "logical",
+        "library": {"id": "library", "version": "1", "sha256": "c".repeat(64)}
+    });
+    let terminal = |id: &str| json!({"instance": id, "port": "io"});
+    let graph = json!({
+        "schema_version": "1.3", "circuit_id": "memory", "provenance": provenance,
+        "instances": [
+            {"id": "source", "component": component, "ports": [{"id": "io"}], "properties_json": properties},
+            {"id": "out-a", "component": component, "ports": [{"id": "io"}]},
+            {"id": "out-b", "component": component, "ports": [{"id": "io"}]}
+        ],
+        "nets": [{
+            "id": "fanout",
+            "terminals": [terminal("source"), terminal("out-a"), terminal("out-b")],
+            "directed_edges": [
+                {"source": terminal("source"), "destination": terminal("out-a")},
+                {"source": terminal("source"), "destination": terminal("out-b"), "metadata_json": edge_metadata}
+            ]
+        }],
+        "memory": [{"instance": "source", "slot": "data", "word_bits": 8, "depth": 2, "words": ["1", "ff"]}]
+    });
+    let parsed = CircuitGraphV13::from_value(graph.clone()).unwrap();
+    let output = serde_json::from_slice::<serde_json::Value>(&parsed.to_bytes().unwrap()).unwrap();
+    assert_eq!(output, graph);
+    assert_eq!(parsed.nets[0].terminals.len(), 3);
+    let mut invalid = graph;
+    invalid["memory"][0]["words"][1] = json!("100");
+    assert_eq!(
+        CircuitGraphV13::from_value(invalid).unwrap_err().path,
+        "/memory/words"
     );
-    assert!(legacy_native_id(&"a".repeat(63)).is_err());
-    assert!(matches!(
-        migrate_legacy(&registry, br#"{"schema_version":"1.2"}"#),
-        Err(MigrationError::Invalid(_))
-    ));
-    let frame = LegacyFrame::three_js_board();
-    let inches = frame.point_mm([0.13, 0.26, 0.39], true);
-    for (actual, expected) in inches.into_iter().zip([2.54, -7.62, 5.08]) {
-        assert!((actual - expected).abs() < 1e-10);
-    }
-    let rotation = frame.rotation_xyzw([0.0, 90.0, 0.0]);
-    assert!((rotation[2] - std::f64::consts::FRAC_1_SQRT_2).abs() < 1e-10);
 }
 
 #[test]
-fn exact_context_maps_rigid_and_flexible_mounts_and_parameter_precedence() {
-    let registry = Registry::load(Path::new(env!("CARGO_MANIFEST_DIR"))).unwrap();
-    let catalog_digest = "a".repeat(64);
-    for flexible in [false, true] {
-        let mut mount = json!({
-            "kind":"breadboard", "version":1, "boardId":"bench", "partId":"part",
-            "partRevision":1, "packageId":"radial", "packageRevision":2,
-            "contacts":[{"kind":"pin-contact","version":1,"pinId":"lead1","contactId":"A1"},
-                        {"kind":"pin-contact","version":1,"pinId":"lead2","contactId":"A2"}]
-        });
-        if flexible {
-            mount["kind"] = json!("breadboard-flexible");
-            mount["mechanicalProfileId"] = json!("bend");
-            mount["mechanicalProfileRevision"] = json!(3);
-            mount["geometryRevision"] = json!(1);
-            mount["bodyPose"] =
-                json!({"position":{"x":0.13,"y":0.26,"z":0.13},"rotation":{"x":90,"y":90,"z":0}});
-            mount["leads"] = json!([{"pinId":"lead1","controlPoints":[{"x":0,"y":0.13,"z":0}]},
-                 {"pinId":"lead2","controlPoints":[]}]);
-        } else {
-            mount["pose"] = json!({"position":{"x":0.13,"y":0.26,"z":0.13},"rotation":90});
-        }
-        let mut source = json!({
-            "schema_version":if flexible {"1.2"} else {"1.1"}, "circuit_id":"bench",
-            "modules":[{"id":"bench","type":"BOARD_ALIAS"},{"id":"component","type":"PART_ALIAS","mount":mount,
-            "properties":{"state":true,"resistanceOhms":33,"resistance_ohm":22}}], "connections":[]
-        });
-        let mut context = LegacyContext {
-            frame: Some(LegacyFrame::three_js_board()),
-            ..LegacyContext::default()
-        };
-        context.catalog_selection = Some(LegacyCatalogSelection {
-            id: "historic",
-            revision: "r1",
-            sha256: &catalog_digest,
-            historical_default: true,
-        });
-        context.catalog.insert(
-            "BOARD_ALIAS",
-            LegacyComponent {
-                canonical_type: "board",
-                ports: vec![],
-                control_properties: Default::default(),
-                parameters: vec![],
-            },
-        );
-        context.catalog.insert(
-            "PART_ALIAS",
-            LegacyComponent {
-                canonical_type: "part",
-                ports: vec![],
-                control_properties: [("state", "power")].into(),
-                parameters: vec![LegacyParameter {
-                    id: "resistance",
-                    unit: "ohm",
-                    properties: &["resistanceOhms", "resistance_ohm"],
-                }],
-            },
-        );
-        context.boards.insert(
-            "bench",
-            LegacyBoard {
-                definition: Board {
-                    instance: "bench".into(),
-                    id: "board".into(),
-                    revision: "r1".into(),
-                    contacts: ["A1", "A2"]
-                        .iter()
-                        .map(|id| Contact {
-                            id: (*id).into(),
-                            position_mm: [0.0; 3],
-                            node: None,
-                        })
-                        .collect(),
-                    library: None,
-                    model: None,
-                    insertion: None,
-                },
-                placement: PhysicalInstance {
-                    id: "bench".into(),
-                    translation_mm: [0.0; 3],
-                    rotation_xyzw: [0.0, 0.0, 0.0, 1.0],
-                    scale: [1.0; 3],
-                    parent: None,
-                    schematic_instance: Some("bench".into()),
-                    model: None,
-                    package: None,
-                    component: None,
-                    terminal_ports: None,
-                },
-            },
-        );
-        context.packages.insert(
-            "component",
-            LegacyPackage {
-                part_id: "part",
-                part_revision: "1",
-                package: Package {
-                    id: "radial".into(),
-                    revision: "2".into(),
-                    profile: flexible.then(|| "bend".into()),
-                    profile_revision: flexible.then(|| "3".into()),
-                    geometry_revision: flexible.then(|| "1".into()),
-                    geometry: None,
-                    profile_geometry: None,
-                },
-            },
-        );
-        let bytes = serde_json::to_vec(&source).unwrap();
-        let migrated = migrate_legacy_with_context(&registry, &bytes, &context).unwrap();
-        assert_eq!(
-            migrated.status,
-            MigrationStatus::Complete,
-            "{:?}",
-            migrated.issues
-        );
-        assert_eq!(migrated.graph.controls.unwrap()[0].id, "power");
-        assert_eq!(
-            migrated.graph.instances[1].parameters.as_ref().unwrap()[0].value,
-            "33"
-        );
-        let physical = migrated.graph.physical.unwrap();
-        assert_eq!(physical.instances[1].parent.as_deref(), Some("bench"));
-        assert_eq!(
-            physical.mounts[0].mode,
-            if flexible { "flexible" } else { "rigid" }
-        );
-        for (actual, expected) in physical.instances[1]
-            .translation_mm
-            .into_iter()
-            .zip([2.54, -2.54, 5.08])
-        {
-            assert!((actual - expected).abs() < 1e-10);
-        }
-        if flexible {
-            assert_eq!(
-                physical.mounts[0].leads.as_ref().unwrap()[0]
-                    .points_mm
-                    .len(),
-                1
-            );
-            let rotation = physical.instances[1].rotation_xyzw;
-            for (actual, expected) in rotation.into_iter().zip([0.5, 0.5, 0.5, 0.5]) {
-                assert!((actual - expected).abs() < 1e-10);
-            }
-        }
-        source["modules"][1]["mount"]["contacts"][0]["contactId"] = json!("missing");
-        let bytes = serde_json::to_vec(&source).unwrap();
-        let partial = migrate_legacy_with_context(&registry, &bytes, &context).unwrap();
-        assert_eq!(partial.status, MigrationStatus::RequiresContext);
-        assert!(
-            partial
-                .issues
-                .iter()
-                .any(|issue| issue.code == "MOUNT_CONTEXT_MISMATCH")
-        );
-        assert_eq!(partial.original, bytes);
+fn canonical_exchange_rejects_previous_graph_shapes() {
+    for version in ["1.0", "1.1", "1.2"] {
+        let graph = json!({"schema_version": version, "circuit_id": "old", "modules": [], "connections": []});
+        assert!(CircuitGraphV13::from_value(graph).is_err(), "{version}");
     }
 }
 

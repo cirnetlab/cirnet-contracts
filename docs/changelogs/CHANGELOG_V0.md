@@ -4,6 +4,8 @@
 
 ## Unreleased
 
+- Add Assignment authoring 3.0 with CircuitGraph 1.3 references. Remove the current CLI and Rust legacy graph migrator. Retain the previous candidate for offline recovery.
+
 - Add explicit component-to-contact and component-to-component physical links to the evolving CircuitGraph 1.3 profile and the Format Core projection adapter.
 
 ### Added

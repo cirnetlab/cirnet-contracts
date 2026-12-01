@@ -348,6 +348,11 @@ export type CircuitGraphV13PhysicalEndpoint =
       instance: string
       port: string
     }
+/**
+ * This interface was referenced by `ContractMap`'s JSON-Schema
+ * via the `definition` "AssignmentViewV3".
+ */
+export type AssignmentViewV3 = InstructorAssignmentDocumentV3 | StudentAssignmentViewV3
 
 export interface ContractMap {
   CircuitGraph: CircuitGraph
@@ -549,6 +554,16 @@ export interface ContractMap {
   VirtualCircuitDocument: VirtualCircuitDocument
   VirtualCircuitPage: VirtualCircuitPage
   VirtualExperimentCreate: VirtualExperimentCreate
+  AssignmentDefinitionV3: AssignmentDefinitionV3
+  AssignmentAuthoringSummaryV3: AssignmentAuthoringSummaryV3
+  AssignmentAuthoringDocumentV3: AssignmentAuthoringDocumentV3
+  AssignmentAuthoringPageV3: AssignmentAuthoringPageV3
+  AssignmentAuthoringCreateV3: AssignmentAuthoringCreateV3
+  AssignmentAuthoringSaveV3: AssignmentAuthoringSaveV3
+  AssignmentAuthoringPublicationV3: AssignmentAuthoringPublicationV3
+  InstructorAssignmentDocumentV3: InstructorAssignmentDocumentV3
+  StudentAssignmentViewV3: StudentAssignmentViewV3
+  AssignmentViewV3: AssignmentViewV3
 }
 /**
  * This interface was referenced by `ContractMap`'s JSON-Schema
@@ -3045,4 +3060,170 @@ export interface VirtualExperimentCreate {
   capture_config?: CaptureConfiguration
   clock_config?: {} | ClockConfiguration
   test_vectors?: TestVector[]
+  assignment_id?: string
+}
+/**
+ * This interface was referenced by `ContractMap`'s JSON-Schema
+ * via the `definition` "AssignmentDefinitionV3".
+ */
+export interface AssignmentDefinitionV3 {
+  schema_version: '3.0'
+  assignment_id: string
+  title: string
+  reference_design_graph?: CircuitGraphV13
+  reference_topology_graph?: DetectedTopologyGraph
+  expected_component_set?: string[]
+  instructor_pin_profiles?: {
+    profile_id: string
+    component_type: string
+    pins: {
+      pin_id: string
+      role: string
+    }[]
+  }[]
+  lab_endpoints: LabEndpoint[]
+  expected_behavior?: {
+    truth_table?: {
+      inputs: {
+        [k: string]: 0 | 1
+      }
+      outputs: {
+        [k: string]: 0 | 1
+      }
+    }[]
+    expected_signals?: {
+      signal: string
+      time_ns: number
+      value: 0 | 1
+    }[]
+  }
+  assessment_policy: 'STRICT_TOPOLOGY' | 'FUNCTIONAL_ONLY' | 'TOPOLOGY_AND_FUNCTION'
+  component_resolution_mode?: 'AUTO_DISCOVERY' | 'INSTRUCTOR_PROFILE' | 'HYBRID'
+}
+/**
+ * This interface was referenced by `ContractMap`'s JSON-Schema
+ * via the `definition` "AssignmentAuthoringSummaryV3".
+ */
+export interface AssignmentAuthoringSummaryV3 {
+  schema_version: '3.0'
+  assignment_id: string
+  title: string
+  owner_id: string
+  revision: number
+  published: boolean
+  published_revision: number | null
+  feedback_policy: 'observed_only' | 'detailed'
+  created_at: number
+  updated_at: number
+}
+/**
+ * This interface was referenced by `ContractMap`'s JSON-Schema
+ * via the `definition` "AssignmentAuthoringDocumentV3".
+ */
+export interface AssignmentAuthoringDocumentV3 {
+  schema_version: '3.0'
+  assignment_id: string
+  title: string
+  owner_id: string
+  revision: number
+  published: boolean
+  published_revision: number | null
+  feedback_policy: 'observed_only' | 'detailed'
+  created_at: number
+  updated_at: number
+  definition: AssignmentDefinitionV3
+}
+/**
+ * This interface was referenced by `ContractMap`'s JSON-Schema
+ * via the `definition` "AssignmentAuthoringPageV3".
+ */
+export interface AssignmentAuthoringPageV3 {
+  schema_version: '3.0'
+  items: AssignmentAuthoringSummaryV3[]
+  next_cursor: string | null
+}
+/**
+ * This interface was referenced by `ContractMap`'s JSON-Schema
+ * via the `definition` "AssignmentAuthoringCreateV3".
+ */
+export interface AssignmentAuthoringCreateV3 {
+  definition: AssignmentDefinitionV3
+}
+/**
+ * This interface was referenced by `ContractMap`'s JSON-Schema
+ * via the `definition` "AssignmentAuthoringSaveV3".
+ */
+export interface AssignmentAuthoringSaveV3 {
+  base_revision: number
+  definition: AssignmentDefinitionV3
+}
+/**
+ * This interface was referenced by `ContractMap`'s JSON-Schema
+ * via the `definition` "AssignmentAuthoringPublicationV3".
+ */
+export interface AssignmentAuthoringPublicationV3 {
+  base_revision: number
+  published: boolean
+  feedback_policy?: 'observed_only' | 'detailed'
+}
+/**
+ * This interface was referenced by `ContractMap`'s JSON-Schema
+ * via the `definition` "InstructorAssignmentDocumentV3".
+ */
+export interface InstructorAssignmentDocumentV3 {
+  schema_version: '3.0'
+  assignment_id: string
+  title: string
+  reference_design_graph?: CircuitGraphV13
+  reference_topology_graph?: DetectedTopologyGraph
+  expected_component_set?: string[]
+  instructor_pin_profiles?: {
+    profile_id: string
+    component_type: string
+    pins: {
+      pin_id: string
+      role: string
+    }[]
+  }[]
+  lab_endpoints: LabEndpoint[]
+  expected_behavior?: {
+    truth_table?: {
+      inputs: {
+        [k: string]: 0 | 1
+      }
+      outputs: {
+        [k: string]: 0 | 1
+      }
+    }[]
+    expected_signals?: {
+      signal: string
+      time_ns: number
+      value: 0 | 1
+    }[]
+  }
+  assessment_policy: 'STRICT_TOPOLOGY' | 'FUNCTIONAL_ONLY' | 'TOPOLOGY_AND_FUNCTION'
+  component_resolution_mode?: 'AUTO_DISCOVERY' | 'INSTRUCTOR_PROFILE' | 'HYBRID'
+  document_kind: 'instructor'
+  owner_id: string
+  published: boolean
+  feedback_policy: 'observed_only' | 'detailed'
+}
+/**
+ * This interface was referenced by `ContractMap`'s JSON-Schema
+ * via the `definition` "StudentAssignmentViewV3".
+ */
+export interface StudentAssignmentViewV3 {
+  schema_version: '3.0'
+  assignment_id: string
+  title: string
+  assessment_policy: 'STRICT_TOPOLOGY' | 'FUNCTIONAL_ONLY' | 'TOPOLOGY_AND_FUNCTION'
+  lab_endpoints: {
+    endpoint_id: string
+    role: 'INPUT_SOURCE' | 'OUTPUT_SENSE' | 'CLOCK' | 'VCC' | 'GND' | 'GENERATOR' | 'SCOPE' | 'LOGIC_ANALYZER'
+    channel?: number
+    required?: boolean
+  }[]
+  document_kind: 'student'
+  published: true
+  feedback_policy: 'observed_only' | 'detailed'
 }

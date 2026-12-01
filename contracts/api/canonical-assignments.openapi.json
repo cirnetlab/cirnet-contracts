@@ -1,0 +1,1583 @@
+{
+  "paths": {
+    "/api/v3/assignment-documents": {
+      "get": {
+        "operationId": "listAssignmentDocumentsV3",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "limit",
+            "required": false,
+            "schema": {
+              "default": 50,
+              "maximum": 100,
+              "minimum": 1,
+              "title": "Limit",
+              "type": "integer"
+            }
+          },
+          {
+            "in": "query",
+            "name": "cursor",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "maxLength": 256,
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Cursor"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AssignmentAuthoringPageV3"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Malformed request"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Authentication required"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Access denied"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Resource not found"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "State or operation conflict"
+          },
+          "412": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Revision precondition failed"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Contract or configuration validation failed"
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Admission limit exceeded"
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Unexpected service failure"
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Required service unavailable"
+          },
+          "504": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Gateway timeout"
+          }
+        },
+        "security": [
+          {
+            "ServerSession": []
+          }
+        ],
+        "summary": "List Documents V2"
+      },
+      "post": {
+        "operationId": "createAssignmentDocumentV3",
+        "parameters": [
+          {
+            "description": "Exact configured HTTP origin. Browser fetch supplies this header; wildcard credentials are forbidden.",
+            "in": "header",
+            "name": "Origin",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AssignmentAuthoringCreateV3"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AssignmentAuthoringDocumentV3"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Malformed request"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Authentication required"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Access denied"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Resource not found"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "State or operation conflict"
+          },
+          "412": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Revision precondition failed"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Contract or configuration validation failed"
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Admission limit exceeded"
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Unexpected service failure"
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Required service unavailable"
+          },
+          "504": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Gateway timeout"
+          }
+        },
+        "security": [
+          {
+            "CsrfToken": [],
+            "ServerSession": []
+          }
+        ],
+        "summary": "Create Document V2"
+      }
+    },
+    "/api/v3/assignment-documents/{assignment_id}": {
+      "get": {
+        "operationId": "getAssignmentDocumentV3",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "assignment_id",
+            "required": true,
+            "schema": {
+              "title": "Assignment Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AssignmentAuthoringDocumentV3"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Malformed request"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Authentication required"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Access denied"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Resource not found"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "State or operation conflict"
+          },
+          "412": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Revision precondition failed"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Contract or configuration validation failed"
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Admission limit exceeded"
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Unexpected service failure"
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Required service unavailable"
+          },
+          "504": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Gateway timeout"
+          }
+        },
+        "security": [
+          {
+            "ServerSession": []
+          }
+        ],
+        "summary": "Get Document V2"
+      },
+      "put": {
+        "operationId": "saveAssignmentDocumentV3",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "assignment_id",
+            "required": true,
+            "schema": {
+              "title": "Assignment Id",
+              "type": "string"
+            }
+          },
+          {
+            "description": "Exact configured HTTP origin. Browser fetch supplies this header; wildcard credentials are forbidden.",
+            "in": "header",
+            "name": "Origin",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AssignmentAuthoringSaveV3"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AssignmentAuthoringDocumentV3"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Malformed request"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Authentication required"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Access denied"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Resource not found"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "State or operation conflict"
+          },
+          "412": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Revision precondition failed"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Contract or configuration validation failed"
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Admission limit exceeded"
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Unexpected service failure"
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Required service unavailable"
+          },
+          "504": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Gateway timeout"
+          }
+        },
+        "security": [
+          {
+            "CsrfToken": [],
+            "ServerSession": []
+          }
+        ],
+        "summary": "Save Document V2"
+      }
+    },
+    "/api/v3/assignment-documents/{assignment_id}/publication": {
+      "patch": {
+        "operationId": "publishAssignmentDocumentV3",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "assignment_id",
+            "required": true,
+            "schema": {
+              "title": "Assignment Id",
+              "type": "string"
+            }
+          },
+          {
+            "description": "Exact configured HTTP origin. Browser fetch supplies this header; wildcard credentials are forbidden.",
+            "in": "header",
+            "name": "Origin",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AssignmentAuthoringPublicationV3"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AssignmentAuthoringDocumentV3"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Malformed request"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Authentication required"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Access denied"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Resource not found"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "State or operation conflict"
+          },
+          "412": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Revision precondition failed"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Contract or configuration validation failed"
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Admission limit exceeded"
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Unexpected service failure"
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Required service unavailable"
+          },
+          "504": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Gateway timeout"
+          }
+        },
+        "security": [
+          {
+            "CsrfToken": [],
+            "ServerSession": []
+          }
+        ],
+        "summary": "Publish Document V2"
+      }
+    },
+    "/api/v3/assignments": {
+      "get": {
+        "operationId": "listAssignmentsV3",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/AssignmentViewV3"
+                  },
+                  "title": "Response Listassignmentsv2",
+                  "type": "array"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Malformed request"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Authentication required"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Access denied"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Resource not found"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "State or operation conflict"
+          },
+          "412": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Revision precondition failed"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Contract or configuration validation failed"
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Admission limit exceeded"
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Unexpected service failure"
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Required service unavailable"
+          },
+          "504": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Gateway timeout"
+          }
+        },
+        "security": [
+          {
+            "ServerSession": []
+          }
+        ],
+        "summary": "List Assignments V2"
+      }
+    },
+    "/api/v3/assignments/{assignment_id}": {
+      "get": {
+        "operationId": "getAssignmentV3",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "assignment_id",
+            "required": true,
+            "schema": {
+              "title": "Assignment Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AssignmentViewV3"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Malformed request"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Authentication required"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Access denied"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Resource not found"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "State or operation conflict"
+          },
+          "412": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Revision precondition failed"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Contract or configuration validation failed"
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Admission limit exceeded"
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Unexpected service failure"
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Required service unavailable"
+          },
+          "504": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Gateway timeout"
+          }
+        },
+        "security": [
+          {
+            "ServerSession": []
+          }
+        ],
+        "summary": "Get Assignment V2"
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "AssignmentDefinitionV3": {
+        "additionalProperties": false,
+        "properties": {
+          "assessment_policy": {
+            "$ref": "#/components/schemas/AssignmentDefinition/properties/assessment_policy"
+          },
+          "assignment_id": {
+            "$ref": "#/components/schemas/AssignmentDefinition/properties/assignment_id"
+          },
+          "component_resolution_mode": {
+            "$ref": "#/components/schemas/AssignmentDefinition/properties/component_resolution_mode"
+          },
+          "expected_behavior": {
+            "$ref": "#/components/schemas/AssignmentDefinition/properties/expected_behavior"
+          },
+          "expected_component_set": {
+            "$ref": "#/components/schemas/AssignmentDefinition/properties/expected_component_set"
+          },
+          "instructor_pin_profiles": {
+            "$ref": "#/components/schemas/AssignmentDefinition/properties/instructor_pin_profiles"
+          },
+          "lab_endpoints": {
+            "$ref": "#/components/schemas/AssignmentDefinition/properties/lab_endpoints"
+          },
+          "reference_design_graph": {
+            "$ref": "#/components/schemas/CircuitGraphV13"
+          },
+          "reference_topology_graph": {
+            "$ref": "#/components/schemas/AssignmentDefinition/properties/reference_topology_graph"
+          },
+          "schema_version": {
+            "type": "string",
+            "const": "3.0"
+          },
+          "title": {
+            "$ref": "#/components/schemas/AssignmentDefinition/properties/title"
+          }
+        },
+        "required": [
+          "schema_version",
+          "assignment_id",
+          "title",
+          "lab_endpoints",
+          "assessment_policy"
+        ],
+        "type": "object",
+        "x-cirnet-contract": {
+          "profile": "structural",
+          "uri": "https://cirnet.local/contracts/public/assignments/3.0/schema.json#/$defs/AssignmentDefinitionV3",
+          "version": "3.0"
+        },
+        "x-netcircuit-contract": {
+          "profile": "structural",
+          "uri": "https://netcircuit.local/contracts/public/assignments/3.0/schema.json#/$defs/AssignmentDefinitionV3",
+          "version": "3.0"
+        }
+      },
+      "AssignmentAuthoringSummaryV3": {
+        "additionalProperties": false,
+        "properties": {
+          "assignment_id": {
+            "$ref": "#/components/schemas/AssignmentDefinition/properties/assignment_id"
+          },
+          "created_at": {
+            "minimum": 0,
+            "type": "number"
+          },
+          "feedback_policy": {
+            "enum": [
+              "observed_only",
+              "detailed"
+            ]
+          },
+          "owner_id": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "published": {
+            "type": "boolean"
+          },
+          "published_revision": {
+            "anyOf": [
+              {
+                "maximum": 9007199254740991,
+                "minimum": 1,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "revision": {
+            "maximum": 9007199254740991,
+            "minimum": 1,
+            "type": "integer"
+          },
+          "schema_version": {
+            "type": "string",
+            "const": "3.0"
+          },
+          "title": {
+            "$ref": "#/components/schemas/AssignmentDefinition/properties/title"
+          },
+          "updated_at": {
+            "minimum": 0,
+            "type": "number"
+          }
+        },
+        "required": [
+          "schema_version",
+          "assignment_id",
+          "title",
+          "owner_id",
+          "revision",
+          "published",
+          "published_revision",
+          "feedback_policy",
+          "created_at",
+          "updated_at"
+        ],
+        "type": "object",
+        "x-cirnet-contract": {
+          "profile": "structural",
+          "uri": "https://cirnet.local/contracts/public/assignments/3.0/schema.json#/$defs/AssignmentAuthoringSummaryV3",
+          "version": "3.0"
+        },
+        "x-netcircuit-contract": {
+          "profile": "structural",
+          "uri": "https://netcircuit.local/contracts/public/assignments/3.0/schema.json#/$defs/AssignmentAuthoringSummaryV3",
+          "version": "3.0"
+        }
+      },
+      "AssignmentAuthoringDocumentV3": {
+        "additionalProperties": false,
+        "properties": {
+          "assignment_id": {
+            "$ref": "#/components/schemas/AssignmentDefinition/properties/assignment_id"
+          },
+          "created_at": {
+            "minimum": 0,
+            "type": "number"
+          },
+          "definition": {
+            "$ref": "#/components/schemas/AssignmentDefinitionV3"
+          },
+          "feedback_policy": {
+            "enum": [
+              "observed_only",
+              "detailed"
+            ]
+          },
+          "owner_id": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "published": {
+            "type": "boolean"
+          },
+          "published_revision": {
+            "anyOf": [
+              {
+                "maximum": 9007199254740991,
+                "minimum": 1,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "revision": {
+            "maximum": 9007199254740991,
+            "minimum": 1,
+            "type": "integer"
+          },
+          "schema_version": {
+            "type": "string",
+            "const": "3.0"
+          },
+          "title": {
+            "$ref": "#/components/schemas/AssignmentDefinition/properties/title"
+          },
+          "updated_at": {
+            "minimum": 0,
+            "type": "number"
+          }
+        },
+        "required": [
+          "schema_version",
+          "assignment_id",
+          "title",
+          "owner_id",
+          "revision",
+          "published",
+          "published_revision",
+          "feedback_policy",
+          "created_at",
+          "updated_at",
+          "definition"
+        ],
+        "type": "object",
+        "x-cirnet-contract": {
+          "profile": "structural",
+          "uri": "https://cirnet.local/contracts/public/assignments/3.0/schema.json#/$defs/AssignmentAuthoringDocumentV3",
+          "version": "3.0"
+        },
+        "x-netcircuit-contract": {
+          "profile": "structural",
+          "uri": "https://netcircuit.local/contracts/public/assignments/3.0/schema.json#/$defs/AssignmentAuthoringDocumentV3",
+          "version": "3.0"
+        }
+      },
+      "AssignmentAuthoringPageV3": {
+        "additionalProperties": false,
+        "properties": {
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/AssignmentAuthoringSummaryV3"
+            },
+            "type": "array"
+          },
+          "next_cursor": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "schema_version": {
+            "type": "string",
+            "const": "3.0"
+          }
+        },
+        "required": [
+          "schema_version",
+          "items",
+          "next_cursor"
+        ],
+        "type": "object",
+        "x-cirnet-contract": {
+          "profile": "structural",
+          "uri": "https://cirnet.local/contracts/public/assignments/3.0/schema.json#/$defs/AssignmentAuthoringPageV3",
+          "version": "3.0"
+        },
+        "x-netcircuit-contract": {
+          "profile": "structural",
+          "uri": "https://netcircuit.local/contracts/public/assignments/3.0/schema.json#/$defs/AssignmentAuthoringPageV3",
+          "version": "3.0"
+        }
+      },
+      "AssignmentAuthoringCreateV3": {
+        "additionalProperties": false,
+        "properties": {
+          "definition": {
+            "$ref": "#/components/schemas/AssignmentDefinitionV3"
+          }
+        },
+        "required": [
+          "definition"
+        ],
+        "type": "object",
+        "x-cirnet-contract": {
+          "profile": "structural",
+          "uri": "https://cirnet.local/contracts/public/assignments/3.0/schema.json#/$defs/AssignmentAuthoringCreateV3",
+          "version": "3.0"
+        },
+        "x-netcircuit-contract": {
+          "profile": "structural",
+          "uri": "https://netcircuit.local/contracts/public/assignments/3.0/schema.json#/$defs/AssignmentAuthoringCreateV3",
+          "version": "3.0"
+        }
+      },
+      "AssignmentAuthoringSaveV3": {
+        "additionalProperties": false,
+        "properties": {
+          "base_revision": {
+            "maximum": 9007199254740991,
+            "minimum": 1,
+            "type": "integer"
+          },
+          "definition": {
+            "$ref": "#/components/schemas/AssignmentDefinitionV3"
+          }
+        },
+        "required": [
+          "base_revision",
+          "definition"
+        ],
+        "type": "object",
+        "x-cirnet-contract": {
+          "profile": "structural",
+          "uri": "https://cirnet.local/contracts/public/assignments/3.0/schema.json#/$defs/AssignmentAuthoringSaveV3",
+          "version": "3.0"
+        },
+        "x-netcircuit-contract": {
+          "profile": "structural",
+          "uri": "https://netcircuit.local/contracts/public/assignments/3.0/schema.json#/$defs/AssignmentAuthoringSaveV3",
+          "version": "3.0"
+        }
+      },
+      "AssignmentAuthoringPublicationV3": {
+        "additionalProperties": false,
+        "properties": {
+          "base_revision": {
+            "maximum": 9007199254740991,
+            "minimum": 1,
+            "type": "integer"
+          },
+          "feedback_policy": {
+            "enum": [
+              "observed_only",
+              "detailed"
+            ]
+          },
+          "published": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "base_revision",
+          "published"
+        ],
+        "type": "object",
+        "x-cirnet-contract": {
+          "profile": "structural",
+          "uri": "https://cirnet.local/contracts/public/assignments/3.0/schema.json#/$defs/AssignmentAuthoringPublicationV3",
+          "version": "3.0"
+        },
+        "x-netcircuit-contract": {
+          "profile": "structural",
+          "uri": "https://netcircuit.local/contracts/public/assignments/3.0/schema.json#/$defs/AssignmentAuthoringPublicationV3",
+          "version": "3.0"
+        }
+      },
+      "InstructorAssignmentDocumentV3": {
+        "additionalProperties": false,
+        "properties": {
+          "assessment_policy": {
+            "$ref": "#/components/schemas/AssignmentDefinition/properties/assessment_policy"
+          },
+          "assignment_id": {
+            "$ref": "#/components/schemas/AssignmentDefinition/properties/assignment_id"
+          },
+          "component_resolution_mode": {
+            "$ref": "#/components/schemas/AssignmentDefinition/properties/component_resolution_mode"
+          },
+          "document_kind": {
+            "const": "instructor"
+          },
+          "expected_behavior": {
+            "$ref": "#/components/schemas/AssignmentDefinition/properties/expected_behavior"
+          },
+          "expected_component_set": {
+            "$ref": "#/components/schemas/AssignmentDefinition/properties/expected_component_set"
+          },
+          "feedback_policy": {
+            "enum": [
+              "observed_only",
+              "detailed"
+            ]
+          },
+          "instructor_pin_profiles": {
+            "$ref": "#/components/schemas/AssignmentDefinition/properties/instructor_pin_profiles"
+          },
+          "lab_endpoints": {
+            "$ref": "#/components/schemas/AssignmentDefinition/properties/lab_endpoints"
+          },
+          "owner_id": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "published": {
+            "type": "boolean"
+          },
+          "reference_design_graph": {
+            "$ref": "#/components/schemas/CircuitGraphV13"
+          },
+          "reference_topology_graph": {
+            "$ref": "#/components/schemas/AssignmentDefinition/properties/reference_topology_graph"
+          },
+          "schema_version": {
+            "type": "string",
+            "const": "3.0"
+          },
+          "title": {
+            "$ref": "#/components/schemas/AssignmentDefinition/properties/title"
+          }
+        },
+        "required": [
+          "schema_version",
+          "assignment_id",
+          "title",
+          "lab_endpoints",
+          "assessment_policy",
+          "document_kind",
+          "owner_id",
+          "published",
+          "feedback_policy"
+        ],
+        "type": "object",
+        "x-cirnet-contract": {
+          "profile": "structural",
+          "uri": "https://cirnet.local/contracts/public/assignments/3.0/schema.json#/$defs/InstructorAssignmentDocumentV3",
+          "version": "3.0"
+        },
+        "x-netcircuit-contract": {
+          "profile": "structural",
+          "uri": "https://netcircuit.local/contracts/public/assignments/3.0/schema.json#/$defs/InstructorAssignmentDocumentV3",
+          "version": "3.0"
+        }
+      },
+      "StudentAssignmentViewV3": {
+        "additionalProperties": false,
+        "properties": {
+          "assessment_policy": {
+            "$ref": "#/components/schemas/AssignmentDefinition/properties/assessment_policy"
+          },
+          "assignment_id": {
+            "$ref": "#/components/schemas/AssignmentDefinition/properties/assignment_id"
+          },
+          "document_kind": {
+            "const": "student"
+          },
+          "feedback_policy": {
+            "enum": [
+              "observed_only",
+              "detailed"
+            ]
+          },
+          "lab_endpoints": {
+            "items": {
+              "additionalProperties": false,
+              "properties": {
+                "channel": {
+                  "$ref": "#/components/schemas/LabEndpoint/properties/channel"
+                },
+                "endpoint_id": {
+                  "$ref": "#/components/schemas/LabEndpoint/properties/endpoint_id"
+                },
+                "required": {
+                  "$ref": "#/components/schemas/LabEndpoint/properties/required"
+                },
+                "role": {
+                  "$ref": "#/components/schemas/LabEndpoint/properties/role"
+                }
+              },
+              "required": [
+                "endpoint_id",
+                "role"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          },
+          "published": {
+            "const": true
+          },
+          "schema_version": {
+            "type": "string",
+            "const": "3.0"
+          },
+          "title": {
+            "$ref": "#/components/schemas/AssignmentDefinition/properties/title"
+          }
+        },
+        "required": [
+          "schema_version",
+          "assignment_id",
+          "title",
+          "assessment_policy",
+          "lab_endpoints",
+          "document_kind",
+          "published",
+          "feedback_policy"
+        ],
+        "type": "object",
+        "x-cirnet-contract": {
+          "profile": "structural",
+          "uri": "https://cirnet.local/contracts/public/assignments/3.0/schema.json#/$defs/StudentAssignmentViewV3",
+          "version": "3.0"
+        },
+        "x-netcircuit-contract": {
+          "profile": "structural",
+          "uri": "https://netcircuit.local/contracts/public/assignments/3.0/schema.json#/$defs/StudentAssignmentViewV3",
+          "version": "3.0"
+        }
+      },
+      "AssignmentViewV3": {
+        "oneOf": [
+          {
+            "$ref": "#/components/schemas/InstructorAssignmentDocumentV3"
+          },
+          {
+            "$ref": "#/components/schemas/StudentAssignmentViewV3"
+          }
+        ],
+        "x-cirnet-contract": {
+          "profile": "structural",
+          "uri": "https://cirnet.local/contracts/public/assignments/3.0/schema.json#/$defs/AssignmentViewV3",
+          "version": "3.0"
+        },
+        "x-netcircuit-contract": {
+          "profile": "structural",
+          "uri": "https://netcircuit.local/contracts/public/assignments/3.0/schema.json#/$defs/AssignmentViewV3",
+          "version": "3.0"
+        }
+      }
+    }
+  }
+}

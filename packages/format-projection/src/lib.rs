@@ -6,7 +6,7 @@ use cirnet_format_project::{
     Digest, DocumentEntry, Limits, Manifest, Relationship, Resource, ResourceGraph, ResourceOwner,
     engineering as native,
 };
-use serde::Deserialize;
+use serde::{Deserialize, Serialize};
 use serde_json::json;
 use std::collections::{BTreeMap, BTreeSet, HashMap};
 
@@ -40,7 +40,14 @@ pub struct ProjectionInput<'a> {
 #[derive(Debug)]
 pub struct ProjectedGraph {
     pub graph: CircuitGraphV13,
-    pub issues: Vec<MigrationIssue>,
+    pub issues: Vec<ProjectionIssue>,
+}
+
+#[derive(Clone, Debug, Eq, PartialEq, Serialize)]
+pub struct ProjectionIssue {
+    pub code: &'static str,
+    pub path: String,
+    pub message: &'static str,
 }
 
 /// Produce a canonical exchange graph from a single validated project selection.
@@ -68,7 +75,7 @@ pub fn project(input: ProjectionInput<'_>) -> Result<ProjectedGraph, GraphError>
             UnboundChildPort(id) => ("UNBOUND_SHEET_PORT", id),
             OpenEndpoint(id) => ("OPEN_ENDPOINT", id),
         };
-        issues.push(MigrationIssue {
+        issues.push(ProjectionIssue {
             code,
             path: format!("/connection_points/{id}"),
             message: "native schematic records an incomplete endpoint",
@@ -478,7 +485,7 @@ fn physical(
     document: &native::EngineeringDocument,
     catalog: &Catalog<'_>,
     schematic: &str,
-    issues: &mut Vec<MigrationIssue>,
+    issues: &mut Vec<ProjectionIssue>,
 ) -> Result<Physical, GraphError> {
     let (assembly, authored) = match document {
         native::EngineeringDocument::Assembly(value) => (value, None),
@@ -499,7 +506,7 @@ fn physical(
             .iter()
             .any(|row| row.anchors.is_some() || row.extensions.is_some())
     {
-        issues.push(MigrationIssue {
+        issues.push(ProjectionIssue {
             code: "ASSEMBLY_DETAILS_OUTSIDE_PROFILE", path: "/physical".into(),
             message: "assembly constraints, joints, configurations, anchors and authored extensions remain in the pinned source",
         });

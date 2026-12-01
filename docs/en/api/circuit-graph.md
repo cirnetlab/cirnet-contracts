@@ -53,35 +53,13 @@ against the coherent projected resource set before using them. Writers that
 emit links require a reader that supports this extension. Older strict readers
 reject the extra field.
 
-### Historical migration
+### Offline recovery
 
-Run the native command with the original JSON on standard input.
-
-~~~sh
-cirnet-contracts migrate-circuit CONTRACTS_ROOT < legacy.json > exchange.json
-cirnet-contracts validate CONTRACTS_ROOT CircuitGraphV13 structural < exchange.json
-~~~
-
-The migrator validates the selected 1.0, 1.1 or 1.2 source profile before
-grouping edges into nets. The CLI emits the graph to standard output and
-reports structured status on standard error. The Rust migration result
-borrows the exact source bytes and records their SHA-256. It distinguishes
-complete, context-required and preserved conversions. Invalid input,
-unsupported versions and ambiguous identities or endpoints return typed
-errors. Retain the source file if the original spelling or byte identity
-matters.
-
-Supply `LegacyContext` to resolve a selected catalog revision, aliases,
-authoring defaults, parameter precedence and persistent controls. Unknown
-values and explicit nulls remain in the opaque authored properties. Port
-width and direction require evidence from the selected catalog. Select the
-historical board coordinate convention explicitly to apply 2.54 mm per
-0.13 world units. Its right-handed basis maps `[x,y,z]` to `[x,-z,y]`, and
-flexible-body Euler angles compose in YXZ order. A mounted part additionally
-requires exact board contacts and part, package and profile revisions.
-Unresolved or nonrepresentable geometry keeps its source data and a diagnostic.
-`legacy_native_id` uses reversible UTF-8 hex for portable IDs up to 62 bytes.
-Supply explicit, injective bindings for longer identities.
+The current native CLI validates CircuitGraph 1.3. To recover Graph 1.0–1.2,
+use the retained compatible candidate, its exact input files and the
+previously verified offline conversion instructions. For conversion, select
+the original library, identity, layout and physical contact bindings.
+[Historical migration instructions](https://github.com/cirnetlab/cirnet-contracts/blob/602b6b29c73d7d384386f2e3a8248c766bf3f3fd/docs/en/api/circuit-graph.md#historical-migration)
 
 ### Project interoperability
 
@@ -96,10 +74,9 @@ and configuration-specific placements remain in the pinned native assembly
 and produce a diagnostic when present.
 
 `plan_schematic_import` accepts a caller-provided authored schematic layout.
-It maps supported nets, memory and persistent settings, verifies exact
-component revisions for native inputs, and requires explicit instance
-bindings for historical inputs. It yields Format-validated bytes and retains
-the original exchange source. Apply the plan through the project's validated
+It maps supported nets, memory and persistent settings and verifies exact
+component revisions and native provenance. It yields Format-validated bytes
+and retains the original exchange source. Apply the plan through the project's validated
 transaction so dependent assemblies and current revision tokens are checked.
 Placement changes, physical modeling and opaque extensions require a domain
 edit. [Standalone qualification consumer](../../../tests/foundation_consumer/tests/integration.rs)

@@ -1,7 +1,6 @@
 use super::*;
 
-/// Caller-approved mapping from legacy IDs to a supplied native authored layout.
-/// An explicitly bound instance attests its catalog selection.
+/// Explicit exchange identities for the selected native authored layout.
 #[derive(Default)]
 pub struct ImportBindings<'a> {
     pub instances: BTreeMap<&'a str, &'a str>,
@@ -12,7 +11,7 @@ pub struct ImportBindings<'a> {
 pub struct SchematicImportPlan<'a> {
     pub bytes: Vec<u8>,
     pub original: &'a [u8],
-    pub issues: Vec<MigrationIssue>,
+    pub issues: Vec<ProjectionIssue>,
 }
 
 /// Derive an authored schematic replacement using a caller-selected layout.
@@ -36,8 +35,13 @@ pub fn plan_schematic_import<'a>(
             "an authored schematic 1.1 layout is required",
         ));
     };
-    let legacy = matches!(graph.provenance, Provenance::Legacy { .. });
-    let instance_ids = validate_instances(&graph, &document.schematic, bindings, legacy)?;
+    if !matches!(graph.provenance, Provenance::Native { .. }) {
+        return Err(GraphError::new(
+            "/provenance",
+            "native project provenance is required",
+        ));
+    }
+    let instance_ids = validate_instances(&graph, &document.schematic, bindings)?;
     let mut points_by_pin = HashMap::new();
     let points: HashMap<_, _> = document
         .schematic
@@ -63,16 +67,16 @@ pub fn plan_schematic_import<'a>(
         || graph.buses.is_some()
         || graph.sheets.is_some()
     {
-        issues.push(MigrationIssue {
+        issues.push(ProjectionIssue {
             code: "LAYOUT_RETAINED", path: "/schematic".into(),
             message: "layout, physical, parameter and opaque metadata changes require an explicit design edit",
         });
     }
     if graph.nets.iter().any(|row| row.directed_edges.is_some()) {
-        issues.push(MigrationIssue {
+        issues.push(ProjectionIssue {
             code: "DIRECTED_EDGES_PRESERVED",
             path: "/nets".into(),
-            message: "legacy directed edges and edge metadata remain in the exchange source",
+            message: "directed edges and edge metadata remain in the exchange source",
         });
     }
     let mut nets = Vec::new();
@@ -86,7 +90,6 @@ pub fn plan_schematic_import<'a>(
     for net in &graph.nets {
         let native_id = match bindings.nets.get(net.id.as_str()) {
             Some(value) => native_id(value)?,
-            None if legacy => native_id(&legacy_native_id(&net.id)?)?,
             None => native_id(&net.id)?,
         };
         let mut terminals = BTreeSet::new();
@@ -239,7 +242,6 @@ fn validate_instances<'a>(
     graph: &'a CircuitGraphV13,
     layout: &native::Schematic,
     bindings: &ImportBindings<'a>,
-    legacy: bool,
 ) -> Result<HashMap<&'a str, &'a str>, GraphError> {
     let mut used = BTreeSet::new();
     let existing: HashMap<_, _> = layout
@@ -251,12 +253,6 @@ fn validate_instances<'a>(
     for instance in &graph.instances {
         let exchange_id = instance.id.as_str();
         let selected = bindings.instances.get(exchange_id).copied();
-        if legacy && selected.is_none() {
-            return Err(GraphError::new(
-                "/instances",
-                "legacy component requires an explicit native layout binding",
-            ));
-        }
         let selected = selected.unwrap_or(exchange_id);
         if !used.insert(selected) {
             return Err(GraphError::new(
@@ -265,22 +261,20 @@ fn validate_instances<'a>(
             ));
         }
         let row = existing.get(selected).ok_or_else(|| missing(selected))?;
-        if !legacy {
-            let pinned = &row.component;
-            let exact = instance.component.library.as_ref().is_some_and(|library| {
-                library.id == pinned.library.library.resource.as_str()
-                    && library.version == pinned.library.version.as_str()
-                    && library.sha256 == pinned.library.library.sha256.as_str()
-            }) && instance.component.component_id.as_deref()
-                == Some(pinned.component.as_str())
-                && instance.component.revision.as_deref() == Some(pinned.revision.as_str())
-                && instance.component.variant.as_deref() == Some(pinned.variant.as_str());
-            if !exact {
-                return Err(GraphError::new(
-                    "/instances",
-                    "native layout component revision differs from exchange",
-                ));
-            }
+        let pinned = &row.component;
+        let exact = instance.component.library.as_ref().is_some_and(|library| {
+            library.id == pinned.library.library.resource.as_str()
+                && library.version == pinned.library.version.as_str()
+                && library.sha256 == pinned.library.library.sha256.as_str()
+        }) && instance.component.component_id.as_deref()
+            == Some(pinned.component.as_str())
+            && instance.component.revision.as_deref() == Some(pinned.revision.as_str())
+            && instance.component.variant.as_deref() == Some(pinned.variant.as_str());
+        if !exact {
+            return Err(GraphError::new(
+                "/instances",
+                "native layout component revision differs from exchange",
+            ));
         }
         ids.insert(exchange_id, selected);
     }

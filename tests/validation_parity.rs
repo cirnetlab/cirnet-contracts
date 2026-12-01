@@ -63,6 +63,62 @@ fn authoring_and_reference_design_match_conformance_corpus() {
 }
 
 #[test]
+fn canonical_assignment_validates_references_without_admitting_historical_graphs() {
+    let request = json!({
+        "definition": {
+            "schema_version": "3.0",
+            "assignment_id": "native-reference",
+            "title": "Native reference",
+            "lab_endpoints": [],
+            "assessment_policy": "FUNCTIONAL_ONLY",
+            "reference_design_graph": {
+                "schema_version": "1.3",
+                "circuit_id": "reference",
+                "provenance": {
+                    "kind": "native", "project_id": "project", "schematic_id": "reference",
+                    "manifest_sha256": "a".repeat(64),
+                    "resources": [
+                        {"id": "reference", "kind": "schematic", "sha256": "b".repeat(64)},
+                        {"id": "library", "kind": "library", "sha256": "c".repeat(64)}
+                    ]
+                },
+                "instances": [{"id": "source", "component": {
+                    "component_id": "switch", "revision": "r1", "variant": "logical",
+                    "library": {"id": "library", "version": "1", "sha256": "c".repeat(64)}
+                }, "ports": [{"id": "OUT"}]}],
+                "nets": [{"id": "signal", "terminals": [{"instance": "source", "port": "OUT"}]}]
+            }
+        }
+    });
+    let name = "AssignmentAuthoringCreateV3";
+    assert_eq!(
+        registry().validate(name, "structural", &request).unwrap(),
+        request
+    );
+
+    let mut invalid = request.clone();
+    invalid["definition"]["reference_design_graph"]["nets"][0]["terminals"][0]["port"] =
+        json!("missing");
+    issue(
+        registry().validate(name, "structural", &invalid),
+        "CIRCUIT_GRAPH_INVARIANT",
+        "/definition/reference_design_graph/nets/terminals",
+        "structural",
+    );
+
+    for version in ["1.0", "1.1", "1.2"] {
+        let mut invalid = request.clone();
+        invalid["definition"]["reference_design_graph"] = json!({
+            "schema_version": version, "circuit_id": "reference", "modules": [], "connections": []
+        });
+        assert!(
+            registry().validate(name, "structural", &invalid).is_err(),
+            "{version}"
+        );
+    }
+}
+
+#[test]
 fn instrument_acknowledgements_match_conformance_corpus() {
     corpus("instrument-control-conformance.json", "");
 }

@@ -9261,8 +9261,665 @@
             "$ref": "#/$defs/TestVector"
           },
           "type": "array"
+        },
+        "assignment_id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_][A-Za-z0-9_.:-]*$"
         }
       }
+    },
+    "AssignmentDefinitionV3": {
+      "type": "object",
+      "properties": {
+        "schema_version": {
+          "const": "3.0"
+        },
+        "assignment_id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_][A-Za-z0-9_.:-]*$"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1
+        },
+        "reference_design_graph": {
+          "$ref": "#/$defs/CircuitGraphV13"
+        },
+        "reference_topology_graph": {
+          "$ref": "#/$defs/DetectedTopologyGraph"
+        },
+        "expected_component_set": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "instructor_pin_profiles": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "profile_id": {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9_][A-Za-z0-9_.:-]*$"
+              },
+              "component_type": {
+                "type": "string",
+                "minLength": 1
+              },
+              "pins": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "pin_id": {
+                      "type": "string",
+                      "pattern": "^[A-Za-z0-9_][A-Za-z0-9_.:-]*$"
+                    },
+                    "role": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  },
+                  "required": [
+                    "pin_id",
+                    "role"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            },
+            "required": [
+              "profile_id",
+              "component_type",
+              "pins"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "lab_endpoints": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/LabEndpoint"
+          }
+        },
+        "expected_behavior": {
+          "type": "object",
+          "properties": {
+            "truth_table": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "inputs": {
+                    "type": "object",
+                    "additionalProperties": {
+                      "enum": [
+                        0,
+                        1
+                      ]
+                    }
+                  },
+                  "outputs": {
+                    "type": "object",
+                    "additionalProperties": {
+                      "enum": [
+                        0,
+                        1
+                      ]
+                    }
+                  }
+                },
+                "required": [
+                  "inputs",
+                  "outputs"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "expected_signals": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "signal": {
+                    "type": "string",
+                    "pattern": "^[A-Za-z0-9_][A-Za-z0-9_.:-]*$"
+                  },
+                  "time_ns": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 9007199254740991
+                  },
+                  "value": {
+                    "enum": [
+                      0,
+                      1
+                    ]
+                  }
+                },
+                "required": [
+                  "signal",
+                  "time_ns",
+                  "value"
+                ],
+                "additionalProperties": false
+              }
+            }
+          },
+          "required": [],
+          "additionalProperties": false
+        },
+        "assessment_policy": {
+          "enum": [
+            "STRICT_TOPOLOGY",
+            "FUNCTIONAL_ONLY",
+            "TOPOLOGY_AND_FUNCTION"
+          ]
+        },
+        "component_resolution_mode": {
+          "enum": [
+            "AUTO_DISCOVERY",
+            "INSTRUCTOR_PROFILE",
+            "HYBRID"
+          ]
+        }
+      },
+      "required": [
+        "schema_version",
+        "assignment_id",
+        "title",
+        "lab_endpoints",
+        "assessment_policy"
+      ],
+      "additionalProperties": false
+    },
+    "AssignmentAuthoringSummaryV3": {
+      "type": "object",
+      "properties": {
+        "schema_version": {
+          "const": "3.0"
+        },
+        "assignment_id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_][A-Za-z0-9_.:-]*$"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1
+        },
+        "owner_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "revision": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9007199254740991
+        },
+        "published": {
+          "type": "boolean"
+        },
+        "published_revision": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 9007199254740991
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "feedback_policy": {
+          "enum": [
+            "observed_only",
+            "detailed"
+          ]
+        },
+        "created_at": {
+          "type": "number",
+          "minimum": 0
+        },
+        "updated_at": {
+          "type": "number",
+          "minimum": 0
+        }
+      },
+      "required": [
+        "schema_version",
+        "assignment_id",
+        "title",
+        "owner_id",
+        "revision",
+        "published",
+        "published_revision",
+        "feedback_policy",
+        "created_at",
+        "updated_at"
+      ],
+      "additionalProperties": false
+    },
+    "AssignmentAuthoringDocumentV3": {
+      "type": "object",
+      "properties": {
+        "schema_version": {
+          "const": "3.0"
+        },
+        "assignment_id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_][A-Za-z0-9_.:-]*$"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1
+        },
+        "owner_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "revision": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9007199254740991
+        },
+        "published": {
+          "type": "boolean"
+        },
+        "published_revision": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 9007199254740991
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "feedback_policy": {
+          "enum": [
+            "observed_only",
+            "detailed"
+          ]
+        },
+        "created_at": {
+          "type": "number",
+          "minimum": 0
+        },
+        "updated_at": {
+          "type": "number",
+          "minimum": 0
+        },
+        "definition": {
+          "$ref": "#/$defs/AssignmentDefinitionV3"
+        }
+      },
+      "required": [
+        "schema_version",
+        "assignment_id",
+        "title",
+        "owner_id",
+        "revision",
+        "published",
+        "published_revision",
+        "feedback_policy",
+        "created_at",
+        "updated_at",
+        "definition"
+      ],
+      "additionalProperties": false
+    },
+    "AssignmentAuthoringPageV3": {
+      "type": "object",
+      "properties": {
+        "schema_version": {
+          "const": "3.0"
+        },
+        "items": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/AssignmentAuthoringSummaryV3"
+          }
+        },
+        "next_cursor": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "schema_version",
+        "items",
+        "next_cursor"
+      ],
+      "additionalProperties": false
+    },
+    "AssignmentAuthoringCreateV3": {
+      "type": "object",
+      "properties": {
+        "definition": {
+          "$ref": "#/$defs/AssignmentDefinitionV3"
+        }
+      },
+      "required": [
+        "definition"
+      ],
+      "additionalProperties": false
+    },
+    "AssignmentAuthoringSaveV3": {
+      "type": "object",
+      "properties": {
+        "base_revision": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9007199254740991
+        },
+        "definition": {
+          "$ref": "#/$defs/AssignmentDefinitionV3"
+        }
+      },
+      "required": [
+        "base_revision",
+        "definition"
+      ],
+      "additionalProperties": false
+    },
+    "AssignmentAuthoringPublicationV3": {
+      "type": "object",
+      "properties": {
+        "base_revision": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9007199254740991
+        },
+        "published": {
+          "type": "boolean"
+        },
+        "feedback_policy": {
+          "enum": [
+            "observed_only",
+            "detailed"
+          ]
+        }
+      },
+      "required": [
+        "base_revision",
+        "published"
+      ],
+      "additionalProperties": false
+    },
+    "InstructorAssignmentDocumentV3": {
+      "type": "object",
+      "properties": {
+        "schema_version": {
+          "const": "3.0"
+        },
+        "assignment_id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_][A-Za-z0-9_.:-]*$"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1
+        },
+        "reference_design_graph": {
+          "$ref": "#/$defs/CircuitGraphV13"
+        },
+        "reference_topology_graph": {
+          "$ref": "#/$defs/DetectedTopologyGraph"
+        },
+        "expected_component_set": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "instructor_pin_profiles": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "profile_id": {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9_][A-Za-z0-9_.:-]*$"
+              },
+              "component_type": {
+                "type": "string",
+                "minLength": 1
+              },
+              "pins": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "pin_id": {
+                      "type": "string",
+                      "pattern": "^[A-Za-z0-9_][A-Za-z0-9_.:-]*$"
+                    },
+                    "role": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  },
+                  "required": [
+                    "pin_id",
+                    "role"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            },
+            "required": [
+              "profile_id",
+              "component_type",
+              "pins"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "lab_endpoints": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/LabEndpoint"
+          }
+        },
+        "expected_behavior": {
+          "type": "object",
+          "properties": {
+            "truth_table": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "inputs": {
+                    "type": "object",
+                    "additionalProperties": {
+                      "enum": [
+                        0,
+                        1
+                      ]
+                    }
+                  },
+                  "outputs": {
+                    "type": "object",
+                    "additionalProperties": {
+                      "enum": [
+                        0,
+                        1
+                      ]
+                    }
+                  }
+                },
+                "required": [
+                  "inputs",
+                  "outputs"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "expected_signals": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "signal": {
+                    "type": "string",
+                    "pattern": "^[A-Za-z0-9_][A-Za-z0-9_.:-]*$"
+                  },
+                  "time_ns": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 9007199254740991
+                  },
+                  "value": {
+                    "enum": [
+                      0,
+                      1
+                    ]
+                  }
+                },
+                "required": [
+                  "signal",
+                  "time_ns",
+                  "value"
+                ],
+                "additionalProperties": false
+              }
+            }
+          },
+          "required": [],
+          "additionalProperties": false
+        },
+        "assessment_policy": {
+          "enum": [
+            "STRICT_TOPOLOGY",
+            "FUNCTIONAL_ONLY",
+            "TOPOLOGY_AND_FUNCTION"
+          ]
+        },
+        "component_resolution_mode": {
+          "enum": [
+            "AUTO_DISCOVERY",
+            "INSTRUCTOR_PROFILE",
+            "HYBRID"
+          ]
+        },
+        "document_kind": {
+          "const": "instructor"
+        },
+        "owner_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "published": {
+          "type": "boolean"
+        },
+        "feedback_policy": {
+          "enum": [
+            "observed_only",
+            "detailed"
+          ]
+        }
+      },
+      "required": [
+        "schema_version",
+        "assignment_id",
+        "title",
+        "lab_endpoints",
+        "assessment_policy",
+        "document_kind",
+        "owner_id",
+        "published",
+        "feedback_policy"
+      ],
+      "additionalProperties": false
+    },
+    "StudentAssignmentViewV3": {
+      "type": "object",
+      "properties": {
+        "schema_version": {
+          "const": "3.0"
+        },
+        "assignment_id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_][A-Za-z0-9_.:-]*$"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1
+        },
+        "assessment_policy": {
+          "enum": [
+            "STRICT_TOPOLOGY",
+            "FUNCTIONAL_ONLY",
+            "TOPOLOGY_AND_FUNCTION"
+          ]
+        },
+        "lab_endpoints": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "endpoint_id": {
+                "$ref": "#/$defs/LabEndpoint/properties/endpoint_id"
+              },
+              "role": {
+                "$ref": "#/$defs/LabEndpoint/properties/role"
+              },
+              "channel": {
+                "$ref": "#/$defs/LabEndpoint/properties/channel"
+              },
+              "required": {
+                "$ref": "#/$defs/LabEndpoint/properties/required"
+              }
+            },
+            "required": [
+              "endpoint_id",
+              "role"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "document_kind": {
+          "const": "student"
+        },
+        "published": {
+          "const": true
+        },
+        "feedback_policy": {
+          "enum": [
+            "observed_only",
+            "detailed"
+          ]
+        }
+      },
+      "required": [
+        "schema_version",
+        "assignment_id",
+        "title",
+        "assessment_policy",
+        "lab_endpoints",
+        "document_kind",
+        "published",
+        "feedback_policy"
+      ],
+      "additionalProperties": false
+    },
+    "AssignmentViewV3": {
+      "oneOf": [
+        {
+          "$ref": "#/$defs/InstructorAssignmentDocumentV3"
+        },
+        {
+          "$ref": "#/$defs/StudentAssignmentViewV3"
+        }
+      ]
     }
   },
   "type": "object",
@@ -9863,6 +10520,36 @@
     },
     "VirtualExperimentCreate": {
       "$ref": "#/$defs/VirtualExperimentCreate"
+    },
+    "AssignmentDefinitionV3": {
+      "$ref": "#/$defs/AssignmentDefinitionV3"
+    },
+    "AssignmentAuthoringSummaryV3": {
+      "$ref": "#/$defs/AssignmentAuthoringSummaryV3"
+    },
+    "AssignmentAuthoringDocumentV3": {
+      "$ref": "#/$defs/AssignmentAuthoringDocumentV3"
+    },
+    "AssignmentAuthoringPageV3": {
+      "$ref": "#/$defs/AssignmentAuthoringPageV3"
+    },
+    "AssignmentAuthoringCreateV3": {
+      "$ref": "#/$defs/AssignmentAuthoringCreateV3"
+    },
+    "AssignmentAuthoringSaveV3": {
+      "$ref": "#/$defs/AssignmentAuthoringSaveV3"
+    },
+    "AssignmentAuthoringPublicationV3": {
+      "$ref": "#/$defs/AssignmentAuthoringPublicationV3"
+    },
+    "InstructorAssignmentDocumentV3": {
+      "$ref": "#/$defs/InstructorAssignmentDocumentV3"
+    },
+    "StudentAssignmentViewV3": {
+      "$ref": "#/$defs/StudentAssignmentViewV3"
+    },
+    "AssignmentViewV3": {
+      "$ref": "#/$defs/AssignmentViewV3"
     }
   },
   "required": [
@@ -10064,7 +10751,17 @@
     "VirtualCircuitSummary",
     "VirtualCircuitDocument",
     "VirtualCircuitPage",
-    "VirtualExperimentCreate"
+    "VirtualExperimentCreate",
+    "AssignmentDefinitionV3",
+    "AssignmentAuthoringSummaryV3",
+    "AssignmentAuthoringDocumentV3",
+    "AssignmentAuthoringPageV3",
+    "AssignmentAuthoringCreateV3",
+    "AssignmentAuthoringSaveV3",
+    "AssignmentAuthoringPublicationV3",
+    "InstructorAssignmentDocumentV3",
+    "StudentAssignmentViewV3",
+    "AssignmentViewV3"
   ],
   "additionalProperties": false
 }

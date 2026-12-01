@@ -47,31 +47,13 @@ Bên sở hữu xác thực dây dựa trên tập tài nguyên nhất quán tr�
 Bộ ghi trường này cần bộ đọc hỗ trợ phần mở rộng. Bộ đọc nghiêm ngặt cũ
 từ chối trường bổ sung.
 
-### Di trú phiên bản cũ
+### Khôi phục ngoại tuyến
 
-Truyền JSON gốc vào standard input của lệnh native.
-
-~~~sh
-cirnet-contracts migrate-circuit CONTRACTS_ROOT < legacy.json > exchange.json
-cirnet-contracts validate CONTRACTS_ROOT CircuitGraphV13 structural < exchange.json
-~~~
-
-Trình di trú xác thực profile nguồn 1.0, 1.1 hoặc 1.2 rồi nhóm cạnh thành
-mạng. CLI xuất đồ thị ra standard output và báo trạng thái có cấu trúc qua
-standard error. Kết quả Rust mượn byte nguồn đồng thời ghi SHA-256 của chúng.
-Các trạng thái gồm chuyển đổi đầy đủ, cần ngữ cảnh hoặc chỉ bảo toàn dữ
-liệu. Nguồn sai, phiên bản ngoài phạm vi và định danh hoặc đầu cuối mơ hồ
-trả lỗi có kiểu. Giữ tệp nguồn khi cần đối chiếu nguyên byte.
-
-Cung cấp `LegacyContext` để chọn đúng revision danh mục, bí danh, mặc định
-lịch sử, ưu tiên tham số và điều khiển lưu bền. Giá trị chưa hiểu và null
-tường minh được giữ trong thuộc tính dạng văn bản. Độ rộng và hướng cổng
-cần khai báo danh mục. Chỉ áp dụng 2,54 mm trên 0,13 đơn vị khi bên gọi chọn
-quy ước bảng mạch lịch sử. Hệ tay phải ánh xạ `[x,y,z]` sang `[x,-z,y]`.
-Góc Euler thân lắp linh hoạt ghép theo YXZ. Cần tiếp điểm và revision chính
-xác của linh kiện, vỏ và profile để ánh xạ lắp đặt. Hình học chưa giải được
-giữ dữ liệu gốc và có chẩn đoán. `legacy_native_id` mã hóa hex UTF-8 có thể
-đảo ngược với ID tối đa 62 byte. ID dài hơn cần liên kết tường minh và đơn ánh.
+CLI native hiện tại xác thực CircuitGraph 1.3. Để khôi phục Graph 1.0–1.2,
+dùng candidate tương thích đã lưu, đúng các tệp nguồn và hướng dẫn chuyển
+đổi ngoại tuyến đã kiểm chứng. Khi chuyển đổi, chọn đúng thư viện, định
+danh, bố cục và ánh xạ tiếp điểm vật lý.
+[Hướng dẫn chuyển đổi lịch sử](https://github.com/cirnetlab/cirnet-contracts/blob/602b6b29c73d7d384386f2e3a8248c766bf3f3fd/docs/vi/api/circuit-graph.md#di-trú-phiên-bản-cũ)
 
 ### Liên thông dự án
 
@@ -85,7 +67,7 @@ native đã ghim và có chẩn đoán khi xuất hiện.
 
 `plan_schematic_import` nhận bố cục sơ đồ do bên gọi cung cấp. API chuyển
 mạng, bộ nhớ và giá trị lưu bền được hỗ trợ, đối chiếu revision linh kiện
-với nguồn native và yêu cầu liên kết thực thể cho nguồn cũ. Kết quả là byte
+và nguồn gốc native. Kết quả là byte
 được Format xác thực cùng nguồn trao đổi. Áp dụng qua giao dịch của dự án
 để kiểm tra revision và cập nhật cụm lắp ráp phụ thuộc. Sửa vị trí, mô hình
 vật lý và phần mở rộng cần thao tác từ bên sở hữu chuyên ngành.

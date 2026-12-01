@@ -11,7 +11,6 @@ use std::process::ExitCode;
 const USAGE: &str =
     "cirnet-contracts generate-sdk <source-root> <output-root> <node-tools> [openapi]
 cirnet-contracts validate <source-root> <contract> <profile>
-cirnet-contracts migrate-circuit <source-root>
 cirnet-contracts descriptor";
 
 fn validate(root: &OsStr, name: &OsStr, profile: &OsStr) -> Result<ExitCode, Box<dyn Error>> {
@@ -42,23 +41,6 @@ fn validate(root: &OsStr, name: &OsStr, profile: &OsStr) -> Result<ExitCode, Box
     }
 }
 
-fn migrate_circuit(root: &OsStr) -> Result<ExitCode, Box<dyn Error>> {
-    let source = exchange_input()?;
-    let registry = Registry::load(Path::new(root))?;
-    let migrated = circuit_graph::migrate_legacy(&registry, &source)?;
-    let bytes = migrated.graph.to_bytes()?;
-    let mut output = io::stdout().lock();
-    output.write_all(&bytes)?;
-    writeln!(output)?;
-    let mut diagnostics = io::stderr().lock();
-    serde_json::to_writer(
-        &mut diagnostics,
-        &serde_json::json!({"status":migrated.status,"issues":migrated.issues}),
-    )?;
-    writeln!(diagnostics)?;
-    Ok(ExitCode::SUCCESS)
-}
-
 fn exchange_input() -> Result<Vec<u8>, Box<dyn Error>> {
     let mut source = Vec::new();
     io::stdin()
@@ -85,9 +67,6 @@ fn run(args: &[OsString]) -> Result<ExitCode, Box<dyn Error>> {
         }
         [command, root, contract, profile] if command == "validate" => {
             return validate(root, contract, profile);
-        }
-        [command, root] if command == "migrate-circuit" => {
-            return migrate_circuit(root);
         }
         [command] if command == "descriptor" => {
             io::stdout().lock().write_all(FILE_DESCRIPTOR_SET)?;
