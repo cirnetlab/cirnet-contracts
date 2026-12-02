@@ -20,7 +20,7 @@ include = [
     "tests/fixtures/validation/*.json",
     "tests/fixtures/sdk/*.json",
     "tests/fixtures/capture/*.json",
-    "tests/fixtures/rpc/legacy-v2/rpc_v2.proto",
+    "tests/fixtures/rpc/rpc_v2.proto",
     "packages/public-sdk/package*.json",
     "packages/public-sdk/scripts/*.mjs",
     "packages/public-sdk/LICENSE",

@@ -34,8 +34,8 @@ try {
     $env:CIRNET_CONTRACTS_NATIVE_BINDING = $binding
 
     [ordered]@{
-        fixtureSha256 = (Get-FileHash -Algorithm SHA256 -LiteralPath 'tests/fixtures/legacy/contracts-0.1.2-parity.json').Hash.ToLowerInvariant()
-        descriptorSha256 = (Get-FileHash -Algorithm SHA256 -LiteralPath 'tests/fixtures/legacy/contracts-0.1.2-rpc-v2.textproto').Hash.ToLowerInvariant()
+        fixtureSha256 = (Get-FileHash -Algorithm SHA256 -LiteralPath 'tests/fixtures/parity/contracts-0.1.2-parity.json').Hash.ToLowerInvariant()
+        descriptorSha256 = (Get-FileHash -Algorithm SHA256 -LiteralPath 'tests/fixtures/rpc/contracts-0.1.2-rpc-v2.textproto').Hash.ToLowerInvariant()
         bindingSha256 = (Get-FileHash -Algorithm SHA256 -LiteralPath $binding).Hash.ToLowerInvariant()
     } | ConvertTo-Json | Set-Content -LiteralPath (Join-Path $output 'inputs.json') -Encoding utf8
 

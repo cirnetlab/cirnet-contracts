@@ -18,8 +18,7 @@ records the original source digest.
 [sealed package](design/sealed-package-parity.json) cases are maintained here
 with the native verification inputs. The native generator also publishes them
 under their existing browser and SDK fixture names. Compatibility tests
-compare the resulting bytes. Fixture files with established source paths
-remain under [design model resources](../../tests/fixtures/design/).
+compare the resulting bytes. All maintained design verification fixtures are located in design [design model resources](../../tests/fixtures/design/).
 
 ## Contracts 0.1.2 parity
 
