@@ -22,9 +22,8 @@ const OPENAPI: &str = "contracts/api/openapi.json";
 const MANIFEST: &str = "contracts/manifest.json";
 const PROFILE_SOURCE: &str = "contracts/profiles.json";
 const CODEGEN: &str = "tools/codegen";
-const LEGACY_CODEGEN: &str = "contracts/codegen";
 const DESIGN_PARITY: &str = "tests/fixtures/design";
-const RESOURCE_ALIASES: &str = "tools/resource-aliases.json";
+const DISTRIBUTION_ALIASES: &str = "tools/resource-aliases.json";
 const PROJECTED_CATALOGS: [&str; 2] = [
     "contracts/design-models/physical-parts.v1.json",
     "contracts/design-models/signal-port-catalog.json",
@@ -82,13 +81,8 @@ pub fn generate(
 ) -> Result<()> {
     let output = new_external_output(root, output_root)?;
     let source = Source(fs::canonicalize(root)?);
-    let codegen = if source.has_path(CODEGEN)? {
-        CODEGEN
-    } else {
-        LEGACY_CODEGEN
-    };
-    let emitter = source.file(format!("{codegen}/generate_typescript_contracts.mjs"))?;
-    let semantics = format!("{codegen}/check_circuit_graph_v13.mjs");
+    let emitter = source.file(format!("{CODEGEN}/generate_typescript_contracts.mjs"))?;
+    let semantics = format!("{CODEGEN}/check_circuit_graph_v13.mjs");
     let (artifacts, bundles) = project(&source, openapi, &semantics)?;
     let parent = output.parent().expect("validated output parent");
     let stage = tempfile::Builder::new()
@@ -112,6 +106,26 @@ pub fn generate(
         return Err(format!("TypeScript/Ajv code generation failed ({status})").into());
     }
     fs::remove_file(&bundle_file)?;
+    require_absent(&output)?;
+    fs::rename(stage.path(), output)?;
+    Ok(())
+}
+
+/// Emit the runtime catalog resources needed by native package consumers.
+pub fn generate_runtime_catalogs(root: &Path, output_root: &Path) -> Result<()> {
+    let output = new_external_output(root, output_root)?;
+    let source = Source(fs::canonicalize(root)?);
+    let registry = Registry::load(&source.0)?;
+    let mut artifacts = Artifacts::new();
+    catalog::project(&source, &registry, &mut artifacts)?;
+    let stage = tempfile::Builder::new()
+        .prefix(".cirnet-catalog-")
+        .tempdir_in(output.parent().expect("validated output parent"))?;
+    for path in PROJECTED_CATALOGS {
+        let destination = stage.path().join(path);
+        fs::create_dir_all(destination.parent().expect("catalog parent"))?;
+        fs::write(destination, &artifacts[path])?;
+    }
     require_absent(&output)?;
     fs::rename(stage.path(), output)?;
     Ok(())
@@ -147,14 +161,6 @@ fn require_absent(output: &Path) -> Result<()> {
 struct Source(PathBuf);
 
 impl Source {
-    fn catalog_root(&self) -> Result<&'static str> {
-        Ok(if self.has_path("contracts/catalog")? {
-            "contracts/catalog"
-        } else {
-            "device-library"
-        })
-    }
-
     fn has_path(&self, relative: &str) -> io::Result<bool> {
         match fs::symlink_metadata(self.0.join(relative)) {
             Ok(_) => Ok(true),
@@ -233,17 +239,13 @@ fn check_manifest(source: &Source, entries: &[Entry]) -> Result<()> {
         }
     }
 
-    let aliases: BTreeMap<String, String> = if source.has_path(RESOURCE_ALIASES)? {
-        serde_json::from_slice(&source.read(RESOURCE_ALIASES)?)?
-    } else {
-        BTreeMap::new()
-    };
-    for (alias, master) in &aliases {
-        if schemas.contains(Path::new(master)) {
-            let published = source.read(alias)?;
-            if normalize_lf(published) != normalize_lf(source.read(master)?) {
+    let aliases: BTreeMap<String, String> =
+        serde_json::from_slice(&source.read(DISTRIBUTION_ALIASES)?)?;
+    for (alias, canonical) in &aliases {
+        if schemas.contains(Path::new(canonical)) && source.has_path(alias)? {
+            if source.read(alias)? != source.read(canonical)? {
                 return Err(
-                    format!("Generated schema alias differs from {master}: {alias}").into(),
+                    format!("Packaged schema alias differs from {canonical}: {alias}").into(),
                 );
             }
             schemas.insert(Path::new(alias));
@@ -391,11 +393,7 @@ fn project_schema_metadata(
         alias_source.into_bytes(),
     );
 
-    let lab_path = if source.has_path("contracts/lab/lab.schema.json")? {
-        "contracts/lab/lab.schema.json"
-    } else {
-        "contracts/physical-lab/lab.schema.json"
-    };
+    let lab_path = "contracts/lab/lab.schema.json";
     let mut lab = source.json(lab_path)?;
     let lab_names: Vec<_> = entries
         .iter()
@@ -437,16 +435,8 @@ fn project_fixtures(
     artifacts: &mut Artifacts,
 ) -> Result<()> {
     for (folder, prefix) in [
-        ("contracts/fixtures", ""),
-        ("contracts/design-models/fixtures", ""),
-        (
-            if source.has_path("tests/fixtures/capture")? {
-                "tests/fixtures/capture"
-            } else {
-                "contracts/fixtures/capture"
-            },
-            "capture-",
-        ),
+        ("tests/fixtures/validation", ""),
+        ("tests/fixtures/capture", "capture-"),
         (DESIGN_PARITY, ""),
     ] {
         if folder == DESIGN_PARITY && !source.has_path(folder)? {
@@ -461,7 +451,7 @@ fn project_fixtures(
             if artifacts.contains_key(&output) {
                 return Err(format!("Multiple source fixtures project to {output}").into());
             }
-            if folder == "contracts/fixtures" {
+            if folder == "tests/fixtures/validation" {
                 let mut fixture = read_json(&source.contained(&path)?)?;
                 if let Some(cases) = fixture.get_mut("cases") {
                     cases
@@ -509,7 +499,7 @@ fn fingerprints(
         };
         hash_source(&mut source, name, value);
     }
-    let catalog_prefix = canonical_source.catalog_root()?;
+    let catalog_prefix = "contracts/catalog";
     let catalog_root = canonical_source.path(catalog_prefix)?;
     for path in json_files(canonical_source, &catalog_root, true)? {
         let relative = path.strip_prefix(&catalog_root)?;

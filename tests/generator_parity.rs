@@ -1,5 +1,6 @@
 use cirnet_contracts_native::generator::generate;
 use serde_json::{Value, json};
+use sha2::{Digest, Sha256};
 use std::fs;
 use std::path::{Path, PathBuf};
 use std::process::Command;
@@ -46,7 +47,6 @@ fn copy_sdk_sources(run: &Path) -> PathBuf {
     let repo = Path::new(env!("CARGO_MANIFEST_DIR"));
     let source = run.join("source");
     copy_sources(&repo.join("contracts"), &source.join("contracts"));
-    copy_sources(&repo.join("device-library"), &source.join("device-library"));
     copy_sources(&repo.join("tools/codegen"), &source.join("tools/codegen"));
     fs::copy(
         repo.join("tools/resource-aliases.json"),
@@ -61,6 +61,10 @@ fn copy_sdk_sources(run: &Path) -> PathBuf {
         &repo.join("tests/fixtures/capture"),
         &source.join("tests/fixtures/capture"),
     );
+    copy_sources(
+        &repo.join("tests/fixtures/validation"),
+        &source.join("tests/fixtures/validation"),
+    );
     source
 }
 
@@ -74,41 +78,12 @@ fn generates_sdk_projections_from_sources_without_python_or_browser_snapshots() 
 
     let first = run.join("first");
     generate(&source, &first, &node_tools, None).unwrap();
-    let browser = first.join("contracts/browser");
-    for relative in [
-        "schemas/structural.json",
-        "schemas/editor.json",
-        "schemas/transport.json",
-        "schemas/profiles.json",
-        "data/breadboardTopologies.json",
-        "data/editorCatalog.json",
-        "data/editorParts.json",
-        "data/physicalParts.json",
-        "data/signalPortCatalog.json",
-        "data/labContracts.json",
-        "data/flexibleMechanics.json",
-        "data/breadboardMechanics.json",
-        "fixtures/conformance.json",
-        "fixtures/capture-conformance.json",
-        "fixtures/rigid-leads-parity.json",
-        "fixtures/sealed-package-parity.json",
-    ] {
+    let oracle = json(&repo.join("tests/fixtures/sdk/projection-sha256.json"));
+    for (relative, expected) in oracle["files"].as_object().unwrap() {
+        let digest = Sha256::digest(fs::read(first.join(relative)).unwrap());
         assert_eq!(
-            json(&browser.join(relative)),
-            json(&repo.join("contracts/browser").join(relative)),
-            "{relative}"
-        );
-    }
-    for relative in [
-        "operations.ts",
-        "schemaAliases.ts",
-        "dto.ts",
-        "captureLayout.ts",
-        "validators.js",
-    ] {
-        assert_eq!(
-            fs::read(browser.join("generated").join(relative)).unwrap(),
-            fs::read(repo.join("contracts/browser/generated").join(relative)).unwrap(),
+            format!("{digest:x}"),
+            expected.as_str().unwrap(),
             "{relative}"
         );
     }
@@ -123,9 +98,10 @@ fn generates_sdk_projections_from_sources_without_python_or_browser_snapshots() 
         fs::read_to_string(second.join("contracts/browser/generated/captureLayout.ts")).unwrap();
     assert!(projected.contains(r#""max_header_bytes": 65535"#));
     let original = json(&first.join("contracts/fingerprints.json"));
-    let published = json(&repo.join("contracts/fingerprints.json"));
     assert_eq!(original["canonical_source_profile"], "native-v1");
-    assert_eq!(original, published);
+    for key in ["public_schema_sha256", "openapi_sha256"] {
+        assert_eq!(original[key], oracle["fingerprints"][key], "{key}");
+    }
     let modified = json(&second.join("contracts/fingerprints.json"));
     assert_ne!(
         original["canonical_source_sha256"],
@@ -140,62 +116,36 @@ fn generates_sdk_projections_from_sources_without_python_or_browser_snapshots() 
 
 #[test]
 #[ignore = "requires CIRNET_SDK_NODE_TOOLS and CIRNET_SDK_TEST_OUTPUT"]
-fn legacy_source_layout_projects_identical_browser_assets() {
+fn canonical_source_replays_identically_and_rejects_duplicate_fixtures() {
     let (node_tools, run) = sdk_inputs();
-    let current = copy_sdk_sources(run.path());
-    let current_output = run.path().join("current");
-    generate(&current, &current_output, &node_tools, None).unwrap();
-
-    let legacy = run.path().join("legacy");
-    for directory in ["contracts", "device-library"] {
-        copy_sources(&current.join(directory), &legacy.join(directory));
+    let source = copy_sdk_sources(run.path());
+    let first = run.path().join("first");
+    let second = run.path().join("second");
+    generate(&source, &first, &node_tools, None).unwrap();
+    generate(&source, &second, &node_tools, None).unwrap();
+    assert_eq!(
+        fs::read(first.join("contracts/fingerprints.json")).unwrap(),
+        fs::read(second.join("contracts/fingerprints.json")).unwrap()
+    );
+    for path in json(
+        &Path::new(env!("CARGO_MANIFEST_DIR")).join("tests/fixtures/sdk/projection-sha256.json"),
+    )["files"]
+        .as_object()
+        .unwrap()
+        .keys()
+    {
+        assert_eq!(
+            fs::read(first.join(path)).unwrap(),
+            fs::read(second.join(path)).unwrap(),
+            "{path}"
+        );
     }
-    fs::create_dir(legacy.join("tools")).unwrap();
     fs::copy(
-        current.join("tools/resource-aliases.json"),
-        legacy.join("tools/resource-aliases.json"),
+        source.join("tests/fixtures/design/rigid-leads-parity.json"),
+        source.join("tests/fixtures/validation/rigid-leads-parity.json"),
     )
     .unwrap();
-    copy_sources(
-        &current.join("tools/codegen"),
-        &legacy.join("contracts/codegen"),
-    );
-    copy_sources(
-        &current.join("tests/fixtures/design"),
-        &legacy.join("contracts/design-models/fixtures"),
-    );
-    copy_sources(
-        &current.join("tests/fixtures/capture"),
-        &legacy.join("contracts/fixtures/capture"),
-    );
-    let legacy_output = run.path().join("legacy-output");
-    generate(&legacy, &legacy_output, &node_tools, None).unwrap();
-    for folder in ["data", "fixtures", "generated", "schemas", "types"] {
-        let relative = Path::new("contracts/browser").join(folder);
-        let current_browser = current_output.join(&relative);
-        for entry in fs::read_dir(current_browser).unwrap() {
-            let entry = entry.unwrap();
-            assert_eq!(
-                fs::read(entry.path()).unwrap(),
-                fs::read(legacy_output.join(&relative).join(entry.file_name())).unwrap(),
-                "{:?}",
-                entry.file_name()
-            );
-        }
-    }
-
-    let old_path = current.join("contracts/design-models/fixtures/rigid-leads-parity.json");
-    fs::copy(
-        current.join("tests/fixtures/design/rigid-leads-parity.json"),
-        old_path,
-    )
-    .unwrap();
-    assert_generation_rejected(
-        &current,
-        run.path(),
-        &node_tools,
-        "Multiple source fixtures",
-    );
+    assert_generation_rejected(&source, run.path(), &node_tools, "Multiple source fixtures");
 }
 
 fn assert_generation_rejected(source: &Path, run: &Path, node_tools: &Path, expected: &str) {
@@ -326,11 +276,15 @@ fn rejects_canonical_directory_linked_outside_source() {
 fn sdk_pack_cannot_reuse_stale_staging() {
     let (node_tools, run) = sdk_inputs();
     let repo = Path::new(env!("CARGO_MANIFEST_DIR"));
+    let projection = run.path().join("projection");
+    generate(repo, &projection, &node_tools, None).unwrap();
     let stage = run.path().join("sdk-source/dist");
     fs::create_dir_all(&stage).unwrap();
     fs::write(stage.join("stale.js"), "export const stale = true").unwrap();
     let result = Command::new("node")
         .arg(repo.join("scripts/check_public_sdk.mjs"))
+        .arg("--source")
+        .arg(projection.join("contracts/browser"))
         .arg("--output")
         .arg(run.path())
         .arg("--node-tools")

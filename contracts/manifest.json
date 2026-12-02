@@ -2578,7 +2578,7 @@
     {
       "id": "FlexibleMountingParity",
       "kind": "data",
-      "path": "contracts/design-models/fixtures/flexible-mounting-parity.json",
+      "path": "tests/fixtures/design/flexible-mounting-parity.json",
       "uri": "https://cirnet.local/contracts/design/flexible-mount/1.0/parity.json",
       "pointer": "",
       "version": "1.0",
@@ -2640,7 +2640,7 @@
     {
       "id": "ComponentMechanicsLegacyFixture",
       "kind": "data",
-      "path": "contracts/design-models/fixtures/component-mechanics-legacy.json",
+      "path": "tests/fixtures/design/component-mechanics-legacy.json",
       "uri": "https://cirnet.local/contracts/design/flexible-mount/1.1/legacy.json",
       "pointer": "",
       "version": "1.1",

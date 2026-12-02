@@ -15,7 +15,7 @@ partial/truncated capture returned (the Hardware Service reports `UNEXECUTABLE`)
 
 The canonical library is [`contracts/catalog/parts/physical-parts.json`](../catalog/parts/physical-parts.json).
 Run the [native catalog generator](../../docs/en/catalog.md) after changing it. The generated
-[`editorParts.json`](../browser/data/editorParts.json) contains the editor descriptor: identity and
+external browser projection's `data/editorParts.json` contains the editor descriptor: identity and
 revision, short label/function, package/footprint, pin IDs and roles, polarity,
 and property parameters/defaults. Development provenance and optional execution
 profiles remain in the full registry snapshots. Rendering, placement, mounting

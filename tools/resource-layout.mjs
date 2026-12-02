@@ -1,4 +1,4 @@
-import { lstat, readFile, realpath, writeFile } from 'node:fs/promises'
+import { copyFile, lstat, mkdir, readFile, realpath } from 'node:fs/promises'
 import { dirname, isAbsolute, relative, resolve, sep } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
@@ -17,29 +17,26 @@ export async function readResourceAliases(root) {
   return new Map(pairs)
 }
 
-export async function checkResourceAliases(root, aliases, sync = false) {
+export async function checkResourceAliases(root, aliases) {
   root = await realpath(root)
-  async function inside(path) {
-    const fromRoot = relative(root, await realpath(path))
-    if (isAbsolute(fromRoot) || fromRoot === '..' || fromRoot.startsWith('..' + sep)) {
-      throw Error('Resource escapes its source root: ' + path)
-    }
-  }
   for (const [alias, source] of aliases) {
     const input = resolve(root, source)
-    const target = resolve(root, alias)
-    await inside(input)
-    await inside(dirname(target))
-    const existing = await lstat(target).catch(error => {
-      if (error.code === 'ENOENT' && sync) return null
-      throw error
-    })
-    if (existing && !existing.isFile()) throw Error('Expected a regular resource alias: ' + alias)
-    const content = await readFile(input)
-    if (sync) await writeFile(target, content)
-    else if (!(await readFile(target)).equals(content)) {
-      throw Error('Generated resource alias differs from ' + source + ': ' + alias)
+    const fromRoot = relative(root, await realpath(input))
+    if (isAbsolute(fromRoot) || fromRoot === '..' || fromRoot.startsWith('..' + sep) || !(await lstat(input)).isFile()) {
+      throw Error('Expected a regular canonical resource within the source root: ' + source)
     }
+    const existing = await lstat(resolve(root, alias)).catch(error => {
+      if (error.code !== 'ENOENT') throw error
+    })
+    if (existing) throw Error('Distribution alias exists in canonical source: ' + alias)
+  }
+}
+
+export async function projectResourceAliases(root, output, aliases) {
+  for (const [alias, source] of aliases) {
+    const destination = resolve(output, alias)
+    await mkdir(dirname(destination), { recursive: true })
+    await copyFile(resolve(root, source), destination)
   }
 }
 
@@ -55,12 +52,11 @@ export async function runtimeResource(root, path, aliases) {
 }
 
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
-  const option = process.argv[2]
-  if (process.argv.length !== 3 || !['--check', '--sync'].includes(option)) {
-    throw Error('Usage: node tools/resource-layout.mjs --check|--sync')
+  if (process.argv.length !== 3 || process.argv[2] !== '--check') {
+    throw Error('Usage: node tools/resource-layout.mjs --check')
   }
   const root = fileURLToPath(new URL('../', import.meta.url))
   const aliases = await readResourceAliases(root)
-  await checkResourceAliases(root, aliases, option === '--sync')
+  await checkResourceAliases(root, aliases)
   console.log('Verified resource aliases: ' + aliases.size)
 }

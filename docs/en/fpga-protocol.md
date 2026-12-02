@@ -35,4 +35,4 @@ The [capability example](../../tests/fixtures/design/examples/v1-target-capabili
 
 CircuitGraph 1.3, Assignment 3.0, Physical Lab 1.0 and local Hardware RPC 2.0 have independent versions. The logical envelope, register domains, binary framing, firmware and hardware profile are separate domains as well. Absent physical drivers still report FPGA protocol `UNAVAILABLE` in StationCapabilities. Implemented, measured and compatible hardware is required before advertising physical capabilities.
 
-See the original [command table](../../contracts/fpga-protocol/commands.md), [packet format](../../contracts/fpga-protocol/packet-format.md), [register map](../../contracts/fpga-protocol/register-map.md) and [version matrix](../../contracts/fpga-protocol/versions.md).
+See the original [command table](../../contracts/hardware/fpga/commands.md), [packet format](../../contracts/hardware/fpga/packet-format.md), [register map](../../contracts/hardware/fpga/register-map.md) and [version matrix](../../contracts/hardware/fpga/versions.md).

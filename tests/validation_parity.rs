@@ -22,9 +22,10 @@ fn issue(result: Result<Value, ValidationError>, code: &str, path: &str, profile
 }
 
 fn corpus(file: &str, default_name: &str) {
-    let data: Value =
-        serde_json::from_slice(&fs::read(root().join("contracts/fixtures").join(file)).unwrap())
-            .unwrap();
+    let data: Value = serde_json::from_slice(
+        &fs::read(root().join("tests/fixtures/validation").join(file)).unwrap(),
+    )
+    .unwrap();
     for case in data["cases"].as_array().unwrap() {
         let id = case["id"].as_str().unwrap();
         let name = case["contract"].as_str().unwrap_or(default_name);

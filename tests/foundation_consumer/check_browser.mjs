@@ -3,8 +3,8 @@ import { readFile } from 'node:fs/promises'
 import { pathToFileURL } from 'node:url'
 import { resolve } from 'node:path'
 
-const [input, browser = resolve(import.meta.dirname, '../../contracts/browser')] = process.argv.slice(2)
-assert.ok(input, 'Supply the exchange JSON from the Rust qualification consumer')
+const [input, browser] = process.argv.slice(2)
+assert.ok(input && browser, 'Supply the exchange JSON and its generated browser projection')
 const { CircuitGraphV13 } = await import(pathToFileURL(resolve(browser, 'generated/validators.structural.js')))
 const graph = JSON.parse(await readFile(resolve(input), 'utf8'))
 assert.ok(CircuitGraphV13(graph), JSON.stringify(CircuitGraphV13.errors))

@@ -5,7 +5,7 @@ import { dirname, isAbsolute, join, relative, resolve, sep } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { getArtifactDirectory, validateArtifactDirectory } from '../packages/artifact-paths/artifact-paths.mjs'
 import { sourceIdentity } from './source-identity.mjs'
-import { checkResourceAliases, readResourceAliases, runtimeResource } from './resource-layout.mjs'
+import { checkResourceAliases, projectResourceAliases, readResourceAliases, runtimeResource } from './resource-layout.mjs'
 
 const root = fileURLToPath(new URL('../', import.meta.url))
 const target = 'x86_64-pc-windows-msvc'
@@ -83,13 +83,30 @@ execFileSync(cargo, ['build', '--release', '--locked', '--no-default-features', 
 })
 
 const crateArgs = ['package', '--locked', '--allow-dirty', '--no-verify']
-const packagedPaths = execFileSync(cargo, [...crateArgs, '--list'], { ...metadata, env: cargoEnv }).trim().split(/\r?\n/)
+function packagePaths(args) {
+  return execFileSync(cargo, [...args, '--list'], { ...metadata, env: cargoEnv })
+    .trim().split(/\r?\n/).map(path => path.replaceAll('\\', '/'))
+}
+const packageSource = await mkdtemp(join(session, '.contracts-crate-'))
+const sourcePaths = new Set(packagePaths(crateArgs))
+for (const { path } of source.files) {
+  if (!sourcePaths.has(path)) continue
+  const destination = join(packageSource, path)
+  await mkdir(dirname(destination), { recursive: true })
+  await copyFile(join(root, path), destination)
+}
+await projectResourceAliases(root, packageSource, aliases)
+const nativeBinary = join(targetDir, target, 'release', binary)
+const catalogProjection = join(packageSource, '.catalog')
+execFileSync(nativeBinary, ['generate-runtime-catalogs', root, catalogProjection], metadata)
+await rename(join(catalogProjection, 'contracts/design-models'), join(packageSource, 'contracts/design-models'))
+const stagedArgs = [...crateArgs, '--manifest-path', join(packageSource, 'Cargo.toml')]
+const packagedPaths = packagePaths(stagedArgs)
 if (packagedPaths.some(path => /\.(py|pyc|pyd|whl)$/i.test(path))) throw Error('Python file in native crate inventory')
-execFileSync(cargo, crateArgs, { cwd: root, stdio: 'inherit', windowsHide: true, env: cargoEnv })
+execFileSync(cargo, stagedArgs, { cwd: root, stdio: 'inherit', windowsHide: true, env: cargoEnv })
 const crateFilename = `cirnet-contracts-native-${version}.crate`
 const cratePath = join(targetDir, 'package', crateFilename)
 const crateBytes = await readFile(cratePath)
-const nativeBinary = join(targetDir, target, 'release', binary)
 const descriptor = execFileSync(nativeBinary, ['descriptor'], { cwd: root, windowsHide: true })
 
 const stage = await mkdtemp(join(dirname(output), '.contracts-native-'))
@@ -105,7 +122,7 @@ async function include(source, path, projected) {
   files.push({ path, size: bytes.length, sha256: digest(bytes) })
 }
 
-const resources = source.files.filter(({ path }) => {
+const resources = packagedPaths.filter(path => {
   return /^(contracts|device-library)\//.test(path) && /\.(?:json|proto)$/.test(path) &&
     !relocated.has(path) &&
     !path.split('/').some(part => ['fixtures', 'examples', 'browser'].includes(part))
@@ -114,9 +131,9 @@ for (const path of ['LICENSE', 'LICENSING.md', 'LICENSES/GPL-3.0.txt', 'LICENSES
   await include(join(root, ...path.split('/')), path)
 }
 await include(nativeBinary, 'bin/' + binary)
-for (const { path } of resources) {
-  const projected = path === 'contracts/manifest.json' ? await runtimeResource(root, path, aliases) : undefined
-  await include(join(root, path), 'resources/' + path, projected)
+for (const path of resources) {
+  const projected = path === 'contracts/manifest.json' ? await runtimeResource(packageSource, path, aliases) : undefined
+  await include(join(packageSource, path), 'resources/' + path, projected)
 }
 files.sort((a, b) => a.path < b.path ? -1 : a.path > b.path ? 1 : 0)
 if ((await sourceIdentity(root)).sourceSha256 !== source.sourceSha256) {

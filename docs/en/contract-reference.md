@@ -38,11 +38,11 @@ The `cirnet-contracts-native` crate resolves both schema URI hosts offline from 
 | `src/` and `build.rs` | Rust contract models, validation, NCAP codecs, generator, CLI and Hardware RPC compilation. `src/python_tests.rs` exposes the test-only PyO3 bridge. |
 | [`contracts/`](../../contracts/README.md) | Schema and protocol resources at their registered paths. `circuit/` owns canonical exchange. `design/` owns visual, mounting, geometry and signal schemas. `catalog/mechanics/` owns authored topology and mechanics. |
 | [`contracts/catalog/`](../../contracts/catalog/README.md) | Editable device definitions. Rust projects physical part and signal-port catalogs into the runtime paths in `contracts/design-models/`. |
-| `contracts/browser/` and [`packages/public-sdk/`](../../packages/public-sdk/README.md) | Checked-in browser projections support local bootstrap and parity. The npm package builds the same consumer layout from a generated projection. `artifacts.json` records historical copies. |
+| [Public SDK](../../packages/public-sdk/README.md) | The npm package builds from a generated browser projection in an external artifact session. |
 | `packages/format-projection/` | Optional bridge from portable Format Core to canonical exchange. Contracts Core builds and packages independently. |
 | `tools/codegen/` and `tools/` | Node emitter and graph checks, native packaging and source identity, and native and SDK verification. `scripts/` keeps the established downstream entrypoints. [Build commands](native.md) |
 | [`packages/artifact-paths/`](../../packages/artifact-paths/README.md) | Independently packaged allocator and Python bridge for external outputs. |
-| [`tests/fixtures/`](../../tests/fixtures/README.md) and `contracts/fixtures/` | Current conformance inputs and frozen parity oracles. `tests/fixtures/design/` feeds the selected design parity cases into the existing SDK fixture layout. `contracts/design-models/fixtures/` retains the inputs referenced at their existing resource paths. |
+| [Test fixtures](../../tests/fixtures/README.md) | Validation, geometry, capture and RPC inputs, plus independent parity digests. SDK fixture paths stay stable. |
 | [RPC parity fixture](../../tests/fixtures/rpc/legacy-v2/rpc_v2.proto) | Frozen RPC v2 protobuf used for descriptor parity. The Cargo source archive includes this build input. |
 | [Compatibility archive](../history/compatibility/pre-w1-post-w7/README.md) | Historical schema and wire records outside the product packages. |
 | [Hardware RPC v1 archive](../history/hardware-rpc-v1/README.md) | Retired protobuf sources preserved outside the product packages. |
@@ -51,12 +51,7 @@ The root crate provides Contracts Core. The Format Projection adapter and both
 npm packages have their own manifests under `packages/`. Core requires neither
 Format Core nor Project Manager.
 
-The [resource alias map](../../tools/resource-aliases.json) lists paths still
-used by Interface, Hardware, Embedded Hardware or Remote. Edit the canonical
-source and run `node tools/resource-layout.mjs --sync` after changing an
-aliased file. The verifier checks byte equality. The Windows bundle projects
-the manifest to match its packaged paths. The SDK has its own generated layout
-and independent schema and OpenAPI fingerprints.
+The [resource alias map](../../tools/resource-aliases.json) lists distributed paths still used by other repositories. Packaging creates aliases and runtime catalogs in external staging and projects the runtime manifest to match. Run `node tools/resource-layout.mjs --check` to verify the canonical checkout.
 [Release and OpenAPI identities](api/compatibility.md#release-and-openapi-identities)
 
 ## Contract lifecycle

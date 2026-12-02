@@ -7,10 +7,13 @@ if (!isAbsolute(root ?? '') || !isAbsolute(output ?? '')) {
   throw new Error('Use absolute Contracts and output directories.')
 }
 
-const data = async name => JSON.parse(await readFile(join(root, 'contracts', 'design-models', name), 'utf8'))
+const runtime = process.env.CIRNET_CONTRACTS_ROOT ?? root
+const data = async (directory, name) => JSON.parse(await readFile(join(directory, name), 'utf8'))
+const catalogs = join(runtime, 'contracts', 'design-models')
+const mechanicsSource = join(root, 'contracts', 'catalog', 'mechanics')
 const [signalCatalog, physicalCatalog, boardCatalog, flexibleCatalog] = await Promise.all([
-  data('signal-port-catalog.json'), data('physical-parts.v1.json'),
-  data('breadboards.json'), data('flexible-mechanics.json'),
+  data(catalogs, 'signal-port-catalog.json'), data(catalogs, 'physical-parts.v1.json'),
+  data(mechanicsSource, 'breadboards.json'), data(mechanicsSource, 'flexible-mechanics.json'),
 ])
 const parts = new Map(physicalCatalog.parts.map(part => [part.editorType, part]))
 const profiles = new Map(flexibleCatalog.profiles.map(profile =>

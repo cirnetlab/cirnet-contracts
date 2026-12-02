@@ -35,4 +35,4 @@ Các miền thanh ghi dự kiến `1.0-reserved` bao gồm định danh và kh�
 
 CircuitGraph 1.3, Assignment 3.0, Physical Lab 1.0 và Hardware RPC cục bộ 2.0 có phiên bản độc lập. Bao lệnh logic, miền thanh ghi, khung nhị phân, firmware và hồ sơ phần cứng cũng là các miền riêng. Khi thiếu trình điều khiển vật lý, StationCapabilities vẫn báo giao thức FPGA `UNAVAILABLE`. Chỉ công bố khả năng vật lý sau khi đã triển khai, đo kiểm và xác nhận tương thích.
 
-Xem [bảng lệnh gốc](../../contracts/fpga-protocol/commands.md), [định dạng gói](../../contracts/fpga-protocol/packet-format.md), [bản đồ thanh ghi](../../contracts/fpga-protocol/register-map.md) và [ma trận phiên bản](../../contracts/fpga-protocol/versions.md).
+Xem [bảng lệnh gốc](../../contracts/hardware/fpga/commands.md), [định dạng gói](../../contracts/hardware/fpga/packet-format.md), [bản đồ thanh ghi](../../contracts/hardware/fpga/register-map.md) và [ma trận phiên bản](../../contracts/hardware/fpga/versions.md).

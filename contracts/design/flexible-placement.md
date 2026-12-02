@@ -38,7 +38,7 @@ tolerance is allowed. Different holes on one electrical strip are valid.
 Electrical bonds come only from explicit connections, declared internals and
 pin/contact bindings. Body pose and bends never create a net or short a passive
 component. Shared local and whole-graph cases live in
-`../design-models/fixtures/flexible-mounting-parity.json`.
+`../../tests/fixtures/design/flexible-mounting-parity.json`.
 
 Opening, saving or executing a legacy design does not migrate its mounting.
 The old `leadForm`, `leadLengthMm` and `bodyLiftMm` rendering remains available.
@@ -71,7 +71,7 @@ standoff while preserving every old DIP descriptor and electrical pin identity.
 Other exact parts, such as 1N4148 and 2N3904, retain their dimensions.
 Explicit re-anchor or **Rebuild component geometry**
 may adopt current defaults after a validated preview; passive read/write cannot.
-`../design-models/fixtures/component-mechanics-legacy.json` captures a pinned revision 1 standing
+`../../tests/fixtures/design/component-mechanics-legacy.json` captures a pinned revision 1 standing
 pose with saved controls and opaque properties for round-trip regression.
 
 Shape exits are body-centered local millimetres, separate from board-local
@@ -85,7 +85,7 @@ use their catalog standoff for exact-pitch placement; historical profiles and
 V1/V2 readers preserve their former reconstruction. The shared 24-case
 [sealed package parity](../../tests/fixtures/design/sealed-package-parity.json) covers all new two-pin families, four spans,
 board yaw, external points, curved lengths and bend radii in both runtimes;
-`../design-models/fixtures/sealed-package-legacy.json` freezes hashes of all prior descriptors and
+`../../tests/fixtures/design/sealed-package-legacy.json` freezes hashes of all prior descriptors and
 mechanical profiles.
 
 Shaped fixed modules also expose their external metal to collision validation.

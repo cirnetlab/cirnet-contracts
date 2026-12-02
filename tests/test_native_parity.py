@@ -50,7 +50,7 @@ def validation_error(registry, name, profile, payload):
 
 
 @pytest.mark.parametrize(
-    "case", reference_cases("contracts/fixtures/conformance.json", "validation"),
+    "case", reference_cases("tests/fixtures/validation/conformance.json", "validation"),
     ids=lambda case: case["id"],
 )
 def test_validation_matches_reference(registry, case):

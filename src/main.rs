@@ -10,6 +10,7 @@ use std::process::ExitCode;
 
 const USAGE: &str =
     "cirnet-contracts generate-sdk <source-root> <output-root> <node-tools> [openapi]
+cirnet-contracts generate-runtime-catalogs <source-root> <output-root>
 cirnet-contracts validate <source-root> <contract> <profile>
 cirnet-contracts descriptor";
 
@@ -64,6 +65,9 @@ fn run(args: &[OsString]) -> Result<ExitCode, Box<dyn Error>> {
                 Path::new(tools),
                 openapi.first().map(Path::new),
             )?;
+        }
+        [command, root, output] if command == "generate-runtime-catalogs" => {
+            generator::generate_runtime_catalogs(Path::new(root), Path::new(output))?;
         }
         [command, root, contract, profile] if command == "validate" => {
             return validate(root, contract, profile);

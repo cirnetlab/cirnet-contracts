@@ -6,7 +6,8 @@ import {parseArgs} from 'node:util'
 
 const root=resolve(dirname(fileURLToPath(import.meta.url)),'../../..')
 const {values}=parseArgs({options:{source:{type:'string'},output:{type:'string'},'node-tools':{type:'string'}}})
-const source=resolve(values.source??resolve(root,'contracts/browser'))
+if(!values.source)throw Error('Supply --source with the generated browser projection')
+const source=resolve(values.source)
 const output=resolve(values.output??resolve(root,'packages/public-sdk/dist'))
 const toolRoot=resolve(values['node-tools']??resolve(root,'packages/public-sdk'))
 const require=createRequire(resolve(toolRoot,'package.json'))

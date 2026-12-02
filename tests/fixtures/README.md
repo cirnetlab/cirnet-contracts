@@ -1,5 +1,7 @@
 # Verification fixtures
 
+The [SDK projection digests](sdk/projection-sha256.json) come from the previous qualified projection. The generator tests verify these digests and replay the generation byte for byte.
+
 ## Hardware RPC descriptor parity
 
 The [legacy v2 protobuf](rpc/legacy-v2/rpc_v2.proto) preserves the published
@@ -17,13 +19,13 @@ records the original source digest.
 with the native verification inputs. The native generator also publishes them
 under their existing browser and SDK fixture names. Compatibility tests
 compare the resulting bytes. Fixture files with established source paths
-remain under [design model resources](../../contracts/design-models/fixtures/).
+remain under [design model resources](../../tests/fixtures/design/).
 
 ## Contracts 0.1.2 parity
 
 `legacy/contracts-0.1.2-parity.json` records validated values, the first diagnostic
 and its tested fields, NCAP decoded values and errors, and sampled frame times.
-The inputs for the shared cases remain in `contracts/fixtures/`. The Hardware
+The inputs for the shared cases remain in `tests/fixtures/validation/`. The Hardware
 RPC fixture `legacy/contracts-0.1.2-rpc-v2.textproto` records the canonical
 `FileDescriptorProto` with the implicit JSON field names made explicit.
 

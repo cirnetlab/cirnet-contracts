@@ -4,6 +4,8 @@
 
 ## Unreleased
 
+- Consolidate canonical sources and test fixtures. Generate distribution aliases, runtime catalogs and browser projections outside the checkout.
+
 - Keep the editable catalog in one directory, remove unused resource aliases and archive Hardware RPC v1 by protocol version.
 - Name historical compatibility records by the baselines they describe and remove the obsolete SDK metadata and verifier environment fallbacks.
 - Move the legacy Hardware RPC v2 protobuf to the RPC parity fixtures and archive the dated compatibility records outside the product packages.

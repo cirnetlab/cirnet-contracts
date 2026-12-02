@@ -28,7 +28,7 @@ Profile bổ sung Virtual Digital khai báo sáu thao tác `/api/v3` để xác 
 
 Profile mở rộng bản bàn giao bên cạnh Foundation `1.0.0-candidate.2`. Chọn fragment OpenAPI đã xác minh với bản build Remote tương thích rồi sinh SDK từ đúng bản xuất của máy chủ. [Schema của profile](../../../contracts/api/virtual-digital.schema.json) · [Fragment OpenAPI](../../../contracts/api/virtual-digital.openapi.json)
 
-Bản chiếu browser trong kho chứa DTO và validator của profile. Binding cho `/api/v3` được sinh từ bản xuất Remote tương thích. Sau khi thay đổi schema hoặc manifest, sinh lại bản chiếu browser cùng các fingerprint. [Kiểm tra SDK](../native.md#sinh-và-kiểm-chứng-sdk)
+Bản chiếu browser được sinh chứa DTO và validator của profile. Binding cho `/api/v3` lấy từ bản xuất Remote tương thích. Sau khi thay đổi schema hoặc manifest, sinh lại bản chiếu và dấu vân tay trong phiên artifact ngoài kho. [Kiểm tra SDK](../native.md#sinh-và-kiểm-chứng-sdk)
 
 ## Kiểm chứng và hồ sơ lịch sử
 

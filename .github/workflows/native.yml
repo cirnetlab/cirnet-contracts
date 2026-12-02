@@ -75,13 +75,13 @@ jobs:
           $ErrorActionPreference = 'Stop'
           $PSNativeCommandUseErrorActionPreference = $true
           $bundle = Join-Path $env:CIRNET_ARTIFACTS_SESSION 'contracts-native'
-          $projection = Join-Path $env:CIRNET_ARTIFACTS_SESSION 'sdk-projection'
           $sdk = Join-Path $env:CIRNET_ARTIFACTS_SESSION 'sdk-pack'
           node tools/package-native.mjs $bundle
           $receipt = Get-Content -Raw (Join-Path $bundle 'contracts-native-manifest.json') | ConvertFrom-Json
-          node tools/check-native-package.mjs $bundle (Join-Path $env:CARGO_TARGET_DIR ('package/' + $receipt.crate.filename))
-          & (Join-Path $bundle 'bin/cirnet-contracts.exe') generate-sdk $env:GITHUB_WORKSPACE $projection $env:CIRNET_SDK_NODE_TOOLS
-          node tools/check-public-sdk.mjs --source (Join-Path $projection 'contracts/browser') --node-tools $env:CIRNET_SDK_NODE_TOOLS --output $sdk
+          $crate = Join-Path $env:CARGO_TARGET_DIR ('package/' + $receipt.crate.filename)
+          node tools/check-native-package.mjs $bundle $crate
+          $receiptSha = (Get-FileHash (Join-Path $bundle 'contracts-native-manifest.json')).Hash.ToLowerInvariant()
+          node tools/check-public-sdk.mjs --native-bundle $bundle --native-bundle-sha256 $receiptSha --native-crate $crate --remote-openapi (Join-Path $env:GITHUB_WORKSPACE 'contracts/api/openapi.json') --node-tools $env:CIRNET_SDK_NODE_TOOLS --output $sdk
           npm.cmd pack ./packages/artifact-paths --ignore-scripts --pack-destination $sdk
       - uses: actions/upload-artifact@v4
         if: github.event_name == 'workflow_dispatch' && inputs.retain_candidate

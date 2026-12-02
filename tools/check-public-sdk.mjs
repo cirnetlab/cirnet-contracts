@@ -19,6 +19,7 @@ if(nativeMode&&(![native,crate,openapi].every(path=>isAbsolute(path??''))||
    !/^[a-f0-9]{64}$/.test(manifestSha256??'')||values.source||!values['node-tools'])){
   throw Error('Native SDK generation requires --native-bundle, --native-bundle-sha256, --native-crate, --remote-openapi and --node-tools')
 }
+if(!nativeMode&&!values.source)throw Error('Supply --source with the generated browser projection')
 const {validateArtifactDirectory}=await import(process.env.CIRNET_ARTIFACT_PATHS_MODULE??'@cirnet/artifact-paths')
 const output=validateArtifactDirectory(resolve(values.output))
 await mkdir(output,{recursive:true})

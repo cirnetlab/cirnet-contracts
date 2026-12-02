@@ -14,4 +14,8 @@ cirnet-contracts generate-sdk "$PWD" "$CIRNET_ARTIFACTS_SESSION/catalog-projecti
 
 The native generator reads the canonical definitions and projects the editor catalog, lean authoring descriptors and full catalog under the external projection’s contracts/browser/data directory. See the [native guide](native.md) for the locked tool setup.
 
+Set `CIRNET_CONTRACTS_ROOT` to the packaged `resources` directory when running
+`tools/codegen/generate-native-catalog.mjs` against the checkout. The packaging
+step generates the runtime physical-parts and signal-port catalogs.
+
 Keep physical pin identity distinct from logical port names and 3D meshes. A part can support authoring and mounting before an execution profile exists. Breadboard contacts and rails derive from the declared topology. A rail has no inherent voltage. Keep saved part and package revision bindings and use explicit rebuild semantics for a newer revision. See [flexible placement](../../contracts/design/flexible-placement.md).

@@ -13,3 +13,5 @@ The corresponding `.core` entrypoints retain the bounded eager validator sets.
 JSON resources use `./data/*.json`, `./schemas/*.json` and `./fixtures/*.json`.
 Validators perform no runtime schema compilation or network reference lookup.
 Application semantic adapters continue to enforce their established domain rules.
+
+Build from source with an external browser projection. Pass its directory as `--source` to the package build script.

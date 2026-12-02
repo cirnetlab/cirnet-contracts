@@ -50,12 +50,8 @@ pub(super) fn project(
     registry: &Registry,
     artifacts: &mut Artifacts,
 ) -> Result<()> {
-    let catalog = source.catalog_root()?;
-    let mechanics_root = if catalog == "contracts/catalog" {
-        "contracts/catalog/mechanics"
-    } else {
-        "contracts/design-models"
-    };
+    let catalog = "contracts/catalog";
+    let mechanics_root = "contracts/catalog/mechanics";
     let mut editor = source.json(format!("{catalog}/editor/components.json"))?;
     let parts_bytes = normalize_lf(source.read(format!("{catalog}/parts/physical-parts.json"))?);
     let parts: Value = serde_json::from_slice(&parts_bytes)?;

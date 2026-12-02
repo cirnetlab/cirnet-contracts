@@ -38,11 +38,11 @@ Crate `cirnet-contracts-native` phân giải ngoại tuyến cả hai host URI c
 | `src/` và `build.rs` | Mô hình hợp đồng Rust, xác thực, codec NCAP, bộ sinh, CLI và biên dịch Hardware RPC. `src/python_tests.rs` cung cấp cầu nối PyO3 dành cho kiểm thử. |
 | [`contracts/`](../../contracts/README.md) | Schema và giao thức tại các đường dẫn đã đăng ký. `circuit/` chứa schema trao đổi chuẩn. `design/` chứa schema trình bày, lắp đặt, hình học và tín hiệu. `catalog/mechanics/` chứa dữ liệu tô pô và cơ khí được khai báo. |
 | [`contracts/catalog/`](../../contracts/catalog/README.md) | Định nghĩa thiết bị có thể chỉnh sửa. Rust sinh danh mục linh kiện vật lý và cổng tín hiệu vào các đường dẫn runtime trong `contracts/design-models/`. |
-| `contracts/browser/` và [`packages/public-sdk/`](../../packages/public-sdk/README.md) | Bản chiếu lưu trong kho hỗ trợ khởi tạo cục bộ và đối chứng. Gói npm dựng cùng cấu trúc tiêu thụ từ đầu ra đã sinh. `artifacts.json` ghi ánh xạ sao chép trước đây. |
+| [SDK công khai](../../packages/public-sdk/README.md) | Gói npm dựng từ bản chiếu browser sinh trong phiên artifact ngoài kho. |
 | `packages/format-projection/` | Cầu nối tùy chọn từ Format Core portable sang hợp đồng trao đổi chuẩn. Contracts Core build và đóng gói độc lập. |
 | `tools/codegen/` và `tools/` | Bộ sinh Node và kiểm tra đồ thị, đóng gói native và định danh nguồn, kiểm chứng native và SDK. `scripts/` giữ các điểm vào đang được repo khác sử dụng. [Lệnh build](native.md) |
 | [`packages/artifact-paths/`](../../packages/artifact-paths/README.md) | Gói cấp phát đầu ra ngoài kho và cầu nối Python được phân phối riêng. |
-| [`tests/fixtures/`](../../tests/fixtures/README.md) và `contracts/fixtures/` | Dữ liệu kiểm tra tuân thủ và mốc đối chứng. `tests/fixtures/design/` cấp dữ liệu cho các fixture đối chứng thiết kế trong cấu trúc SDK hiện có. `contracts/design-models/fixtures/` giữ các đầu vào đang được tham chiếu theo đường dẫn tài nguyên. |
+| [Fixture kiểm thử](../../tests/fixtures/README.md) | Đầu vào xác thực, hình học, bản ghi và RPC, cùng mã băm đối chứng độc lập. SDK giữ các đường dẫn fixture đã có. |
 | [Fixture đối chiếu RPC](../../tests/fixtures/rpc/legacy-v2/rpc_v2.proto) | Protobuf RPC v2 đã chốt để đối chiếu descriptor. Crate nguồn chứa đầu vào build này. |
 | [Hồ sơ tương thích](../history/compatibility/pre-w1-post-w7/README.md) | Bản chụp schema và định dạng truyền lưu ngoài các gói sản phẩm. |
 | [Hồ sơ Hardware RPC v1](../history/hardware-rpc-v1/README.md) | Các tệp protobuf đã ngừng dùng được lưu ngoài các gói sản phẩm. |
@@ -51,11 +51,7 @@ Crate gốc cung cấp Contracts Core. Adapter Format Projection và hai gói np
 có manifest riêng trong `packages/`. Core hoạt động độc lập với Format Core và
 Project Manager.
 
-[Bảng ánh xạ](../../tools/resource-aliases.json) ghi các đường dẫn mà Interface,
-Hardware, Embedded Hardware hoặc Remote vẫn sử dụng. Chỉnh sửa tại nguồn chuẩn
-rồi chạy `node tools/resource-layout.mjs --sync` nếu tệp có ánh xạ. Trình kiểm tra
-đối chiếu từng byte. Gói Windows điều chỉnh manifest theo các đường dẫn đã đóng
-gói. SDK có cấu trúc đầu ra và dấu vân tay schema, OpenAPI độc lập.
+[Bảng ánh xạ](../../tools/resource-aliases.json) ghi đường dẫn phân phối mà repo khác vẫn dùng. Bước đóng gói sinh alias, catalog runtime và manifest tương ứng trong thư mục tạm ngoài kho. Chạy `node tools/resource-layout.mjs --check` để kiểm tra cây nguồn chuẩn.
 [Định danh phát hành và OpenAPI](api/compatibility.md#định-danh-phát-hành-và-openapi)
 
 ## Vòng đời hợp đồng

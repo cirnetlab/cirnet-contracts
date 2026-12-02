@@ -28,7 +28,7 @@ The additive Virtual Digital profile declares six `/api/v3` operations for Circu
 
 The profile extends the handoff beside Foundation `1.0.0-candidate.2`. Select its verified OpenAPI fragment with a compatible Remote build and generate the SDK from that server's exact export. [Profile schemas](../../../contracts/api/virtual-digital.schema.json) · [OpenAPI fragment](../../../contracts/api/virtual-digital.openapi.json)
 
-The checked-in browser projection includes the profile's DTOs and validators. Operation bindings for `/api/v3` are generated from the compatible Remote export. After a schema or manifest change, regenerate the browser projection and its fingerprints together. [SDK verification](../native.md#generate-and-verify-the-sdk)
+The generated browser projection includes the profile's DTOs and validators. Operation bindings for `/api/v3` come from the compatible Remote export. Regenerate the projection and its fingerprints in the external artifact session after a schema or manifest change. [SDK verification](../native.md#generate-and-verify-the-sdk)
 
 ## Verification and historical records
 
