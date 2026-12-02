@@ -43,7 +43,7 @@ Crate `cirnet-contracts-native` phân giải ngoại tuyến cả hai host URI c
 | `tools/codegen/` và `tools/` | Bộ sinh Node và kiểm tra đồ thị, đóng gói native và định danh nguồn, kiểm chứng native và SDK. `scripts/` giữ các điểm vào đang được repo khác sử dụng. [Lệnh build](native.md) |
 | [`packages/artifact-paths/`](../../packages/artifact-paths/README.md) | Gói cấp phát đầu ra ngoài kho và cầu nối Python được phân phối riêng. |
 | [Fixture kiểm thử](../../tests/fixtures/README.md) | Đầu vào xác thực, hình học, bản ghi và RPC, cùng mã băm đối chứng độc lập. SDK giữ các đường dẫn fixture đã có. |
-| [Fixture đối chiếu RPC](../../tests/fixtures/rpc/legacy-v2/rpc_v2.proto) | Protobuf RPC v2 đã chốt để đối chiếu descriptor. Crate nguồn chứa đầu vào build này. |
+| [Fixture đối chiếu RPC](../../tests/fixtures/rpc/rpc_v2.proto) | Protobuf RPC v2 đã chốt để đối chiếu descriptor. Crate nguồn chứa đầu vào build này. |
 | [Hồ sơ tương thích](../history/compatibility/pre-w1-post-w7/README.md) | Bản chụp schema và định dạng truyền lưu ngoài các gói sản phẩm. |
 | [Hồ sơ Hardware RPC v1](../history/hardware-rpc-v1/README.md) | Các tệp protobuf đã ngừng dùng được lưu ngoài các gói sản phẩm. |
 

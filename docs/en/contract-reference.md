@@ -43,7 +43,7 @@ The `cirnet-contracts-native` crate resolves both schema URI hosts offline from 
 | `tools/codegen/` and `tools/` | Node emitter and graph checks, native packaging and source identity, and native and SDK verification. `scripts/` keeps the established downstream entrypoints. [Build commands](native.md) |
 | [`packages/artifact-paths/`](../../packages/artifact-paths/README.md) | Independently packaged allocator and Python bridge for external outputs. |
 | [Test fixtures](../../tests/fixtures/README.md) | Validation, geometry, capture and RPC inputs, plus independent parity digests. SDK fixture paths stay stable. |
-| [RPC parity fixture](../../tests/fixtures/rpc/legacy-v2/rpc_v2.proto) | Frozen RPC v2 protobuf used for descriptor parity. The Cargo source archive includes this build input. |
+| [RPC parity fixture](../../tests/fixtures/rpc/rpc_v2.proto) | Frozen RPC v2 protobuf used for descriptor parity. The Cargo source archive includes this build input. |
 | [Compatibility archive](../history/compatibility/pre-w1-post-w7/README.md) | Historical schema and wire records outside the product packages. |
 | [Hardware RPC v1 archive](../history/hardware-rpc-v1/README.md) | Retired protobuf sources preserved outside the product packages. |
 

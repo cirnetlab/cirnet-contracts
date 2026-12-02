@@ -44,7 +44,7 @@ if (crate) {
   assert(members.length > 1)
   assert(!members.some(path => /\.(py|pyc|pyd|whl)$|(^|\/)node_modules\//i.test(path)))
   const crateRoot = basename(crate, '.crate') + '/'
-  assert(members.includes(crateRoot + 'tests/fixtures/rpc/legacy-v2/rpc_v2.proto'), 'Missing RPC parity fixture')
+  assert(members.includes(crateRoot + 'tests/fixtures/rpc/rpc_v2.proto'), 'Missing RPC parity fixture')
   assert(!members.some(path => path.startsWith(crateRoot + 'docs/history/') ||
     path.startsWith(crateRoot + 'contracts/compatibility/') ||
     path.startsWith(crateRoot + 'contracts/catalog-source/') ||

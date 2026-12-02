@@ -34,7 +34,7 @@ The generated browser projection includes the profile's DTOs and validators. Ope
 
 The Rust generator checks operation ID uniqueness across direct HTTP operations in the handoff before selecting SDK routes. It recognizes operation DTOs through `x-cirnet-contract` and rejects unsupported operation-bearing shapes such as webhooks, callbacks and referenced path items. Run the current SDK, NCAP and RPC checks from the [verification guide](../verification.md).
 
-The [Pre-W1 and post-W7 archive](../../history/compatibility/pre-w1-post-w7/README.md) preserves the unpublished pre-W1 source and post-W7 public wire snapshots as repository history. The [RPC parity fixture](../../../tests/fixtures/rpc/legacy-v2/rpc_v2.proto) retains the frozen protobuf bytes for descriptor comparison. The native runtime bundle ships the canonical RPC contract.
+The [Pre-W1 and post-W7 archive](../../history/compatibility/pre-w1-post-w7/README.md) preserves the unpublished pre-W1 source and post-W7 public wire snapshots as repository history. The [RPC parity fixture](../../../tests/fixtures/rpc/rpc_v2.proto) retains the frozen protobuf bytes for descriptor comparison. The native runtime bundle ships the canonical RPC contract.
 
 ## Name migration
 

@@ -7,6 +7,7 @@ import { fileURLToPath } from 'node:url'
 import { createHash, randomUUID } from 'node:crypto'
 
 const marker = '.cirnet-artifact-session.json'
+const legacyMarker = '.netcircuit-artifact-session.json'
 function getenv(name) {
   const current = process.env[name]
   const legacy = process.env[name.replace(/^CIRNET_/, 'NETCIRCUIT_')]

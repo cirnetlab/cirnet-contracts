@@ -17,7 +17,7 @@ node tools/resource-layout.mjs --check
 ~~~
 
 Run `cargo test --locked --test hardware_v2_parity` to compare the canonical
-descriptor with the [legacy v2 fixture](../../tests/fixtures/rpc/legacy-v2/rpc_v2.proto).
+descriptor with the [legacy v2 fixture](../../tests/fixtures/rpc/rpc_v2.proto).
 The package verifier checks that the crate includes this build input, the
 runtime exposes the canonical descriptor, and the historical records stay
 outside both artifacts.

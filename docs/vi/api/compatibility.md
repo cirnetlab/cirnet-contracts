@@ -34,7 +34,7 @@ Bản chiếu browser được sinh chứa DTO và validator của profile. Bind
 
 Trình sinh Rust kiểm tra tính duy nhất của ID trên toàn bộ thao tác HTTP trực tiếp trước khi chọn các tuyến SDK. Trình sinh nhận diện DTO của thao tác qua `x-cirnet-contract` và từ chối các cấu trúc chưa hỗ trợ như webhook, callback và path item qua tham chiếu. Chạy các kiểm tra SDK, NCAP và RPC hiện hành theo [hướng dẫn kiểm chứng](../verification.md).
 
-[Hồ sơ trước W1 và sau W7](../../history/compatibility/pre-w1-post-w7/README.md) giữ bản chụp mã nguồn trước W1 và định dạng truyền công khai sau W7 trong lịch sử kho. Đây là các mốc chưa phát hành. [Fixture RPC](../../../tests/fixtures/rpc/legacy-v2/rpc_v2.proto) giữ nguyên byte protobuf để đối chiếu descriptor. Gói chạy native chứa hợp đồng RPC chuẩn.
+[Hồ sơ trước W1 và sau W7](../../history/compatibility/pre-w1-post-w7/README.md) giữ bản chụp mã nguồn trước W1 và định dạng truyền công khai sau W7 trong lịch sử kho. Đây là các mốc chưa phát hành. [Fixture RPC](../../../tests/fixtures/rpc/rpc_v2.proto) giữ nguyên byte protobuf để đối chiếu descriptor. Gói chạy native chứa hợp đồng RPC chuẩn.
 
 ## Chuyển đổi tên
 

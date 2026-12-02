@@ -54,7 +54,7 @@ The [Windows native workflow](../../.github/workflows/native.yml) builds this ca
 
 The packaging receipt records the compiler provider, RPC descriptor SHA-256,
 and the separate Rust crate archive identity. The native crate excludes Python
-source. The crate carries the [RPC parity fixture](../../tests/fixtures/rpc/legacy-v2/rpc_v2.proto)
+source. The crate carries the [RPC parity fixture](../../tests/fixtures/rpc/rpc_v2.proto)
 for descriptor compilation. The Windows runtime bundle ships the canonical
 RPC contract. The crate's optional Python parity feature belongs to the test lane. The default
 compiler comes from the locked vendored package. To use a reviewed alternative

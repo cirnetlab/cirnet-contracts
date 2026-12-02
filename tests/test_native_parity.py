@@ -127,7 +127,7 @@ def test_descriptor_matches_reference(native):
     canonical = FileDescriptorSet.FromString(native.hardware_descriptor(False)).file[0]
     legacy = FileDescriptorSet.FromString(native.hardware_descriptor(True)).file[0]
     reference = Parse(
-        (FIXTURES / "contracts-0.1.2-rpc-v2.textproto").read_text(encoding="utf-8"),
+        (ROOT / "tests/fixtures/rpc/contracts-0.1.2-rpc-v2.textproto").read_text(encoding="utf-8"),
         FileDescriptorProto(),
     )
 
