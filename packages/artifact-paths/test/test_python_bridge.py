@@ -28,10 +28,11 @@ class PythonBridgeTests(unittest.TestCase):
             os.environ.pop(name, None)
         os.environ.update(self.environment)
 
-    def test_legacy_import_is_a_leaf_and_exports_the_same_functions(self):
-        import netcircuit_artifact_paths as legacy
-        self.assertIs(legacy.artifact_directory, allocator.artifact_directory)
-        self.assertIs(legacy.cleanup_artifact_session, allocator.cleanup_artifact_session)
+    def test_canonical_bridge_resolves_context_and_validates_external_directory(self):
+        selected = allocator.artifact_context(CONTEXT)
+        self.assertEqual(selected['owner'], CONTEXT['owner'])
+        self.assertEqual([Path(root) for root in selected['roots']], [SOURCE])
+        self.assertEqual(allocator.validate_artifact_directory(self.parent, context=selected), self.parent.resolve())
 
     def test_explicit_allocation_does_not_reassign_parent_session(self):
         session = allocator.artifact_directory('python', directory=self.parent, context=CONTEXT)

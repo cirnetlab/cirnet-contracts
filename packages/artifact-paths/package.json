@@ -14,16 +14,14 @@
     }
   },
   "bin": {
-    "cirnet-artifact-paths": "./artifact-paths.mjs",
-    "netcircuit-artifact-paths": "./artifact-paths.mjs"
+    "cirnet-artifact-paths": "./artifact-paths.mjs"
   },
   "files": [
     "artifact-paths.mjs",
     "artifact-paths.d.mts",
     "cirnet_artifact_paths/*.mjs",
     "README.md",
-    "LICENSE",
-    "netcircuit_artifact_paths/*.mjs"
+    "LICENSE"
   ],
   "scripts": {
     "test": "node --test test/artifact-paths.test.mjs"

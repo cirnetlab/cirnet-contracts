@@ -4,6 +4,7 @@
 
 ## Unreleased
 
+- Standardize the artifact allocator on the `cirnet_artifact_paths` Python import and `cirnet-artifact-paths` command.
 - Consolidate canonical sources and test fixtures. Generate distribution aliases, runtime catalogs and browser projections outside the checkout.
 
 - Keep the editable catalog in one directory, remove unused resource aliases and archive Hardware RPC v1 by protocol version.

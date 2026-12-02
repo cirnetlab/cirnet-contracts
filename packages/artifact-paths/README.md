@@ -47,8 +47,8 @@ Session aliases, output traversal, repository symlink destinations and unowned c
 
 Run tests with explicit `ALLOCATOR_TEST_SOURCE` and external `ALLOCATOR_TEST_SCRATCH`, then `npm test` and `python -B -m unittest discover -s test -p test_python_bridge.py`. Tests create no source/target commits or branches. These prerelease versions are local candidates, not published artifacts.
 
-The Python distribution is `cirnet-artifact-paths`. The legacy import
-`netcircuit_artifact_paths` and CLI name `netcircuit-artifact-paths` remain aliases.
+Use `cirnet_artifact_paths` for Python imports and `cirnet-artifact-paths` for
+the installed npm command.
 `NETCIRCUIT_*` settings remain readable when the corresponding `CIRNET_*` value
 is absent. Canonical values win; implicit allocation exports both prefixes to
 child processes. New sessions use `.cirnet-artifact-session.json`; old v1/v2
