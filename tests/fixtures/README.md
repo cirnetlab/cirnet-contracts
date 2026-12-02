@@ -1,5 +1,15 @@
 # Verification fixtures
 
+## Hardware RPC descriptor parity
+
+The [legacy v2 protobuf](rpc/legacy-v2/rpc_v2.proto) preserves the published
+`netcircuit.hardware.v2` namespace. Rust builds its descriptor for
+[`hardware_v2_parity`](../hardware_v2_parity.rs) and the optional Python parity
+bridge. The Cargo source archive carries this build input. The native runtime
+bundle exposes the descriptor for `cirnet.hardware.v2`. The
+[historical archive](../../docs/history/compatibility/2026-10-16/README.md)
+records the original source digest.
+
 ## Design parity inputs
 
 [Fixed lead](design/rigid-leads-parity.json) and

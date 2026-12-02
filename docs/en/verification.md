@@ -16,6 +16,12 @@ Use the resource alias checker before bundling. It verifies the distributed copi
 node tools/resource-layout.mjs --check
 ~~~
 
+Run `cargo test --locked --test hardware_v2_parity` to compare the canonical
+descriptor with the [legacy v2 fixture](../../tests/fixtures/rpc/legacy-v2/rpc_v2.proto).
+The package verifier checks that the crate includes this build input, the
+runtime exposes the canonical descriptor, and the historical records stay
+outside both artifacts.
+
 ## Qualify the exchange adapter
 
 The [Foundation Baseline](foundation-baseline.md) describes the pinned

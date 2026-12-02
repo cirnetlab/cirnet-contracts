@@ -1,5 +1,9 @@
 # Flexible component placement
 
+This is the historical CircuitGraph 1.2 placement specification. See the
+[current CircuitGraph guide](../../docs/en/api/circuit-graph.md) for native
+exchange and for recovering projects from earlier formats.
+
 CircuitGraph **1.2** is additive. The frozen CircuitGraph 1.0/1.1 schemas,
 rigid `MountBinding` v1, public API shapes and compatibility fixtures remain
 unchanged. `AnySupportedCircuitGraph` selects the legacy graph or the separate

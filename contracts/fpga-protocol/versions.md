@@ -2,8 +2,8 @@
 
 | Domain | Current status |
 |---|---|
-| CircuitGraph | 1.0/1.1 legacy schemas retained; additive 1.2 for flexible assemblies and explicit free descriptors |
-| Assignment | 1.0 retained; additive AssignmentDefinitionV2 2.0 for Graph 1.2 references |
+| CircuitGraph | 1.3 canonical exchange |
+| Assignment | 3.0 authoring and authorized views with CircuitGraph 1.3 references |
 | Physical Lab contracts | 1.0 retained independently of graph/assignment versions |
 | Hardware RPC | 2.0, implemented local service wire boundary |
 | FPGA logical control envelope | 1.0-scaffold, software/RTL control boundary |

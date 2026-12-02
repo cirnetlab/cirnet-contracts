@@ -1,3 +1,4 @@
 # Resource guide
 
-See the [current resource guide](../design/flexible-placement.md).
+See the [historical placement specification](../design/flexible-placement.md)
+and the [current CircuitGraph guide](../../docs/en/api/circuit-graph.md).

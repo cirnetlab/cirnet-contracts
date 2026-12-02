@@ -42,7 +42,7 @@ For the A6D, canonical pad IDs use top-view perimeter numbering 1..8; actuator n
 
 ## Compatibility and verification
 
-The generated editor catalog combines retained functional/visual definitions with the current physical registry, including all 37 requested logic codes and the three preserved HC variants. No implicit conversion adds missing power, ground or wires. Legacy arithmetic and memory abstractions retain no physical part/package identity and cannot mount. Rigid physical bindings use CircuitGraph 1.1/1.2; flexible mounting and explicit free descriptor identity use additive 1.2. Migration and runtime mounting validation are implemented at the circuit boundary, not in mesh metadata.
+The generated editor catalog combines retained functional/visual definitions with the current physical registry, including all 37 requested logic codes and the three preserved HC variants. No implicit conversion adds missing power, ground or wires. Legacy arithmetic and memory abstractions retain no physical part/package identity and cannot mount. [CircuitGraph 1.3](../../../docs/en/api/circuit-graph.md) carries explicit physical bindings for exchange.
 
 R/C values are configurable design properties. Their legacy definition, package, footprint and pin IDs remain stable so saved mounts and wires retain their identity. `identityKind: configurable-generic` and development `provenance.referencePartNumber` distinguish that compatibility identity from a claim that every edited value is the original manufacturer's SKU. Changing R/C/W/V/tolerance does not change body dimensions or mounting geometry. Resistance, power and tolerance use `resistanceOhms`, `powerWatts`, `tolerancePercent`; capacitance and rating use `capacitanceFarads`, `voltageRatingVolts`.
 

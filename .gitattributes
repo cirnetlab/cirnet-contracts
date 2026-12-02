@@ -1,4 +1,5 @@
-contracts/compatibility/** text eol=lf
+docs/history/compatibility/** text eol=lf
+tests/fixtures/rpc/legacy-v2/rpc_v2.proto text eol=lf
 contracts/api/openapi.json text eol=lf
 contracts/api/virtual-digital.*.json text eol=lf
 contracts/api/canonical-physical-preview.openapi.json text eol=lf

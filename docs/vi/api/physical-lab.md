@@ -4,7 +4,7 @@
 
 [Mục lục tài liệu](../index.md)
 
-[Schema Lab](../../../contracts/lab/lab.schema.json) định nghĩa Physical Lab 1.0 theo JSON Schema 2020-12. `DetectedTopologyGraph` giữ lỗi nối dây của sinh viên và các quan sát chưa diễn giải được hoặc mơ hồ. Lab 1.0 đã chốt độc lập với CircuitGraph 1.0, 1.1 và bản bổ sung 1.2 của trình biên tập. [Bài tập có phiên bản](../assignment.md) có thể mang đồ thị tham chiếu 1.2 mà không sửa Lab 1.0.
+[Schema Lab](../../../contracts/lab/lab.schema.json) định nghĩa Physical Lab 1.0 theo JSON Schema 2020-12. `DetectedTopologyGraph` giữ lỗi nối dây của sinh viên và các quan sát chưa diễn giải được hoặc mơ hồ. Lab 1.0 có phiên bản độc lập với [Assignment 3.0 và các tham chiếu CircuitGraph 1.3](../assignment.md).
 
 Kết quả an toàn, tô pô và chức năng độc lập. Schema đặt tên riêng cho `SafetyVerificationResult`, `TopologyVerificationResult`, `FunctionalVerificationResult` và `ExecutionDecision`. `InstrumentationExecutionPlan` chỉ định tuyến điểm cuối của phòng thí nghiệm. Dây nối nội bộ của sinh viên vẫn là quan sát, nằm ngoài kế hoạch định tuyến. Tập trường đóng loại trừ điều khiển truyền tải thô. `contracts.validation` kiểm tra ngữ nghĩa về tính duy nhất của điểm cuối và liên kết.
 

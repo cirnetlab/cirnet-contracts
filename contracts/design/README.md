@@ -1,8 +1,8 @@
 # Editor descriptors and instance properties
 
-Versioned flexible assemblies and generic component properties are described in
-[`flexible-placement.md`](flexible-placement.md). Graph 1.2 and its opt-in API
-coexist with the unchanged legacy graph and rigid mounting contracts below.
+Current physical exchange uses [CircuitGraph 1.3](../../docs/en/api/circuit-graph.md).
+The [historical placement specification](flexible-placement.md) records
+the original Graph 1.2 geometry and revision rules.
 
 Signal domains and typed local dispatch are described in
 [`signal-domains-and-simulation.md`](https://github.com/cirnetlab/cirnet-remote/blob/295797c/docs/architecture/signal-domains-and-simulation.md).

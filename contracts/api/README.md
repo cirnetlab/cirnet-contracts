@@ -1,4 +1,4 @@
-# Public Application API 1.0
+# Public API handoff
 
 This guide describes the frozen FastAPI handoff used by the published Python
 profile. Remote owns the native candidate's operation inventory and exports its
@@ -6,22 +6,17 @@ own OpenAPI document for native SDK generation. See the
 [handoff identities](../../docs/en/api/compatibility.md#release-and-openapi-identities)
 and [capture transport by profile](../../docs/en/api/ncap.md#http-transport-by-profile).
 
-The additive component-placement API uses `/api/v2/projects/{id}/circuits`,
-`/api/v2/circuits/{id}`, `/api/v2/circuits/validate`,
-`/api/v2/circuits/physical-preview`, `/api/v2/experiments` and
-`/api/v2/experiments/{id}/document-reference`. Its generated V2 DTOs accept the
-separate CircuitGraph 1.2 schema and retain legacy graphs. The original routes
-and DTOs below remain unchanged; a legacy document read/list/save or saved-run
-request that selects a 1.2 document returns `UNSUPPORTED_DOCUMENT_VERSION`.
-See [`flexible-placement.md`](../design/flexible-placement.md) for the
-wire frame and explicit migration. Assignment authoring also has opt-in
-`/api/v2/assignment-documents` CRUD/publication and `/api/v2/assignments`
-authorized views. `AssignmentDefinitionV2` supports flexible reference graphs;
-old assignment definitions and API wires retain their original versions.
-
-The canonical schema families registered in `contracts/manifest.json` own public DTO shapes: API, auth, projects/revisions, assignment authoring, history, realtime and instrument control. Lab domain definitions remain in `lab/lab.schema.json`; the legacy API accepts Graph 1.0/1.1 and additive versioned operations also accept Graph 1.2. FastAPI route registrations own methods, paths and status codes. `openapi.json` is exported from those routes with canonical schemas and explicit validation profiles. Generated browser operation bindings choose the named response parser from the operation identity; callers cannot assert an unrelated generic response shape.
+The [resource manifest](../manifest.json) registers public DTO shapes. The
+native [Virtual Digital profile](virtual-digital.openapi.json) uses
+CircuitGraph 1.3. [Assignment 3.0](assignments-v3.schema.json) references the
+same graph version. The [historical placement specification](../design/flexible-placement.md)
+documents the earlier V2 document and assignment routes.
 
 Generate DTOs from the reviewed handoff with the [native SDK generator](../../docs/en/native.md#generate-and-verify-the-sdk). The native Remote service owns the operation registry and exports the exact OpenAPI handoff with `cirnet-remote --export-openapi` and the selected Contracts resources. See the [Contracts verification guide](../../docs/en/verification.md) for standalone checks.
+
+## Historical FastAPI reference
+
+The following routes and behavior describe the frozen Python handoff.
 
 | Route | Request / success contract |
 |---|---|
@@ -64,4 +59,4 @@ Durable principals own data independently of revocable hashed server sessions. E
 
 Run/live instrument changes also require the bound non-secret `X-Control-Client`. Typed access queries opt into this header without turning ordinary reads into control heartbeats. Stop remains owner-authorized. New Generator commands persist intent before RPC, distinguish ACCEPTED/APPLIED, and preserve REQUESTED/ACKNOWLEDGEMENT_UNKNOWN after a lost driver reply. GET recovery never replays output; the legacy instrument response remains its original accepted/code/status shape.
 
-The realtime protocol in `contracts/api/realtime.schema.json` has explicit version, stream identity/sequence, revision and resync. Clients reconcile authorized snapshots after overflow/gap/reset/reconnect; stale/duplicate snapshots cannot replace newer state and historical selection cannot become live control. Structured metadata-only logs link request → operation → experiment → capture; critical actions also retain durable audits. Supported unpublished public wire/NCAP anchors are covered by the [frozen reference fixtures](../compatibility/README.md) and [native parity checks](../../docs/en/verification.md); this is not a fabricated release or a generic JSON Schema subtype proof. Physical execution remains safety/executability gated; topology and assessment do not grant or veto power permission.
+The realtime protocol in `contracts/api/realtime.schema.json` has explicit version, stream identity/sequence, revision and resync. Clients reconcile authorized snapshots after overflow/gap/reset/reconnect; stale/duplicate snapshots cannot replace newer state and historical selection cannot become live control. Structured metadata-only logs link request → operation → experiment → capture; critical actions also retain durable audits. The [historical compatibility archive](../../docs/history/compatibility/2026-10-16/README.md) records the unpublished public wire and NCAP anchors. Physical execution remains safety/executability gated; topology and assessment do not grant or veto power permission.

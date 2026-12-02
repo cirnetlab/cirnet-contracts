@@ -17,7 +17,7 @@ pin cuối. Workflow yêu cầu đủ các định danh này trước khi checko
 | Dữ liệu gốc lịch sử | SUPPORTED | Giữ schema kỹ thuật 1.0, trình đọc định dạng hiện có và các hồ sơ PCB/CAD. Áp dụng chính sách schema, chuyển đổi và codec của Format Core được chọn. |
 | API Rust | CURRENT | Format Core quản lý lưu trữ, giới hạn, kiểm chứng và phục hồi. Project Manager quản lý phiên, context có giới hạn, lệnh và snapshot. Adapter tùy chọn dùng Format Core portable và Contracts Core. |
 | CircuitGraph 1.3 | CURRENT | Đọc, kiểm chứng và ghi xác định bằng native, DTO và validator sinh cho SDK, cùng đầu ra migrate. Tọa độ sơ đồ là chuỗi thập phân nanômét 64 bit có dấu. Tọa độ lắp ráp dùng milimét binary64 hữu hạn và quaternion XYZW hệ tay phải. |
-| CircuitGraph 1.0–1.2 | LEGACY | Giữ schema, trình đọc, kiểm chứng và migrate đã phát hành. Giữ byte nguồn và cung cấp catalog, bố trí hoặc ánh xạ ID khi chuyển đổi cần ngữ cảnh. |
+| CircuitGraph 1.0–1.2 | LEGACY | Bản Foundation đã chốt giữ schema, trình đọc, bộ kiểm chứng và bộ chuyển đổi. [Hướng dẫn khôi phục](api/circuit-graph.md#khôi-phục-ngoại-tuyến) chỉ nơi lấy các phiên bản này. |
 | SDK, RPC và hồ sơ wire | SUPPORTED | Giữ các export và hành vi validator của `@cirnet/contracts`, Hardware RPC v2, hồ sơ OpenAPI hiện có và fixture NCAP. |
 | Chiếu và nhập | CURRENT | Bản chiếu ghi nguồn gốc manifest và digest tài sản từ bộ đọc. Adapter tự kiểm tra digest từng tài liệu gốc đã đệm. Kế hoạch nhập sơ đồ dùng ánh xạ tường minh, qua Project Manager và kiểm chứng của Format Core. |
 | Giới hạn tài nguyên | CURRENT | Format Core quản lý giới hạn đọc, byte, đồ thị và gói. Project Manager giới hạn tổng context đệm. Contracts Core và adapter áp dụng giới hạn trao đổi và chiếu hiện có. |

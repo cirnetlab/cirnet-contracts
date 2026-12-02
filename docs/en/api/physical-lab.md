@@ -4,7 +4,7 @@ English · [Tiếng Việt](../../vi/api/physical-lab.md)
 
 [Documentation index](../index.md)
 
-The [Lab schema](../../../contracts/lab/lab.schema.json) defines Physical Lab 1.0 in JSON Schema 2020-12. `DetectedTopologyGraph` preserves student wiring mistakes and opaque or ambiguous observations. Lab 1.0 is frozen independently of editor CircuitGraph 1.0, 1.1 and additive 1.2. [Versioned assignments](../assignment.md) can carry 1.2 reference graphs without rewriting Lab 1.0.
+The [Lab schema](../../../contracts/lab/lab.schema.json) defines Physical Lab 1.0 in JSON Schema 2020-12. `DetectedTopologyGraph` preserves student wiring mistakes and opaque or ambiguous observations. Lab 1.0 is versioned independently of [Assignment 3.0 and its CircuitGraph 1.3 references](../assignment.md).
 
 Safety, topology and functional results are independent. The schema names `SafetyVerificationResult`, `TopologyVerificationResult`, `FunctionalVerificationResult` and `ExecutionDecision` separately. `InstrumentationExecutionPlan` routes lab endpoints only. Internal student wiring remains an observation, outside the routing plan. The closed field shapes exclude raw transport controls. `contracts.validation` checks semantic endpoint uniqueness and binding.
 

@@ -4,6 +4,7 @@
 
 ## Unreleased
 
+- Move the legacy Hardware RPC v2 protobuf to the RPC parity fixtures and archive the dated compatibility records outside the product packages.
 - Bind the standard generic resistor to the axial simulation model so powered/DC previews use its authored resistance.
 - Add Assignment authoring 3.0 with CircuitGraph 1.3 references. Remove the current CLI and Rust legacy graph migrator. Retain the previous candidate for offline recovery.
 

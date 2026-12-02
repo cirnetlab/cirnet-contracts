@@ -49,7 +49,7 @@ fn main() -> Result<(), Box<dyn Error>> {
         &protoc,
     )?;
     descriptor(
-        Path::new("contracts/compatibility/2026-10-16/hardware/v2"),
+        Path::new("tests/fixtures/rpc/legacy-v2"),
         &output.join("hardware-v2-legacy.pb"),
         &protoc,
     )?;

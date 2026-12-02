@@ -15,11 +15,9 @@ tham chiếu, ID, phân cấp, độ rộng và độ sâu bộ nhớ, cùng li�
 Các profile API, bài tập, mô phỏng và phần cứng giữ tham chiếu hiện hành.
 [Schema CircuitGraph 1.3](../../../contracts/circuit/circuit-v1.3.schema.json)
 
-Ngày 2026-12-01, chủ dự án phê duyệt ngừng dùng CircuitGraph 1.0–1.2 trong
-sản phẩm đang phát triển sau khi các luồng thay thế bảo toàn chức năng và
-qua kiểm thử. CircuitGraph 1.3 là định dạng trao đổi đích. Giữ các định dạng
-trước trong Foundation đã kiểm định, lịch sử Git và luồng chuyển đổi ngoại
-tuyến được phê duyệt. Các luồng đang chuyển đổi vẫn giữ hỗ trợ hiện tại.
+Các phiên bản CircuitGraph 1.0–1.2 đã ngừng dùng trong sản phẩm native.
+Đường cơ sở Foundation đã kiểm định và lịch sử Git lưu các định dạng cũ
+cùng quy trình chuyển đổi ngoại tuyến đã được xác minh.
 
 Bên gọi cấp định danh mạch. Nguồn gốc native chứa ID dự án, ID sơ đồ,
 ID cụm lắp ráp nếu có, digest manifest nguồn và digest tài nguyên đã chọn.
@@ -79,28 +77,4 @@ và Hardware dùng profile hỗ trợ, quyết định thực thi và phân quy�
 của bên sở hữu. Dữ liệu đo, dây đã quan sát và kích thích lúc chạy nằm ngoài
 trao đổi thiết kế đã soạn.
 
-## Phiên bản cũ
-
-[CircuitGraph](../../../contracts/circuit/legacy/circuit.schema.json) biểu diễn ý định logic ở cấp ứng dụng. Cấu trúc 1.0 yêu cầu `schema_version`, `circuit_id`, `modules` và `connections`. Đây là ví dụ tối thiểu về cấu trúc.
-
-~~~json
-{"schema_version":"1.0","circuit_id":"empty","modules":[],"connections":[]}
-~~~
-
-Không đưa địa chỉ thanh ghi FPGA, đường dẫn SPI Linux hoặc địa chỉ ma trận chuyển mạch thô vào đồ thị. Hardware Service phụ trách chuyển đổi sang thao tác phần cứng. Thay đổi phá vỡ tương thích cần phiên bản schema mới và cập nhật bên tiêu thụ.
-
-Cùng schema đọc được lắp đặt vật lý cứng 1.1 qua [schema mô-đun](../../../contracts/circuit/legacy/module.schema.json). [Schema 1.2](../../../contracts/circuit/legacy/circuit-v1.2.schema.json) bổ sung cụm lắp linh hoạt và bộ mô tả vật lý tự do được ghim. `AnySupportedCircuitGraph` chọn cấu trúc cũ hoặc 1.2 được hỗ trợ. Trình đọc 1.0 và 1.1 cũ giữ ranh giới phiên bản đã chốt. Xem [bố trí linh kiện](https://github.com/cirnetlab/cirnet-remote/blob/master/docs/vi/architecture/component-placement.md) và [lắp đặt linh hoạt](../../../contracts/design/flexible-placement.md) để biết hành vi lưu trữ và API.
-
-## Trường trình biên tập cũ
-
-Mô-đun có thể chứa `position: {x,y,z}` trong hệ tọa độ thế giới Three, với Y là độ cao và XZ là mặt làm việc. `rotation` không bắt buộc, tính theo độ quanh trục Y của thế giới. Các trường trình bày này không đổi ý nghĩa điện. Schema mô-đun có thể mở rộng vốn đã cho phép xoay. Trường này được định nghĩa rõ kiểu số mà không đổi phiên bản đồ thị 1.0.
-
-Một [kết nối](../../../contracts/circuit/legacy/connection.schema.json) có các điểm cuối được đặt tên.
-
-~~~json
-{"source":"moduleID.portID","destination":"moduleID.portID"}
-~~~
-
-Lệnh biên tập dùng cổng từ [danh mục thiết bị](../../../contracts/catalog/editor/components.json). Lệnh từ chối hướng hoặc độ rộng không tương thích, cạnh trùng và bộ điều khiển đầu vào bổ sung. Cho phép một đầu ra nối nhiều đầu vào. Đầu cuối thụ động dùng `inout`. Backend và bộ mô phỏng phân tích mạng điện. Xóa mô-đun xóa các cạnh nối với nó, còn di chuyển hoặc xoay giữ nguyên ID điểm cuối.
-
-Nhập cục bộ từ chối ID mô-đun trùng, tham chiếu tới mô-đun không tồn tại, hình học không hữu hạn và ảnh bộ nhớ cục bộ sai. Kiểu linh kiện và tên cổng chưa nhận diện vẫn được giữ khi nhập. Hình biểu diễn dự phòng và Inspector hiển thị chúng mà không tự tạo ánh xạ. Schema hoặc API chấp nhận cấu trúc chưa xác nhận tính đúng điện hoặc khả năng thực thi. Xem [tài liệu đồ thị gốc](../../../contracts/circuit/README.md) và [ví dụ lắp cứng](../../../tests/fixtures/circuit/physical-hc08-led.json).
+[Tài liệu lịch sử về đồ thị và trình biên tập](https://github.com/cirnetlab/cirnet-contracts/blob/602b6b29c73d7d384386f2e3a8248c766bf3f3fd/docs/vi/api/circuit-graph.md#phiên-bản-cũ)

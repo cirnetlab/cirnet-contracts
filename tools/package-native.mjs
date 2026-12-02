@@ -108,8 +108,7 @@ async function include(source, path, projected) {
 const resources = source.files.filter(({ path }) => {
   return /^(contracts|device-library)\//.test(path) && /\.(?:json|proto)$/.test(path) &&
     !relocated.has(path) &&
-    !path.split('/').some(part => ['fixtures', 'examples', 'browser'].includes(part)) &&
-    !path.startsWith('contracts/compatibility/')
+    !path.split('/').some(part => ['fixtures', 'examples', 'browser'].includes(part))
 })
 for (const path of ['LICENSE', 'LICENSING.md', 'LICENSES/GPL-3.0.txt', 'LICENSES/Apache-2.0.txt']) {
   await include(join(root, ...path.split('/')), path)

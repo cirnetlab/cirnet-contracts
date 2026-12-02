@@ -54,6 +54,8 @@ Nếu phiên bản đã ghim và xác minh chỉ được cài dưới bí danh 
 
 Receipt đóng gói ghi nguồn trình biên dịch, SHA-256 của descriptor RPC
 và định danh riêng của archive crate Rust. Crate native loại trừ source Python.
+Crate chứa [fixture đối chiếu RPC](../../tests/fixtures/rpc/legacy-v2/rpc_v2.proto)
+để biên dịch descriptor. Gói chạy Windows chứa hợp đồng RPC chuẩn.
 Tính năng đối chứng tùy chọn chỉ dùng trong kiểm thử. Mặc định dùng trình
 biên dịch từ gói vendored đã khóa. Muốn chọn trình biên dịch thay thế đã
 rà soát, truyền `PROTOC` tuyệt đối và `CIRNET_PROTOC_SHA256` chữ thường.

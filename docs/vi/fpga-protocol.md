@@ -33,6 +33,6 @@ Các miền thanh ghi dự kiến `1.0-reserved` bao gồm định danh và kh�
 
 [Ví dụ khả năng](../../tests/fixtures/design/examples/v1-target-capabilities.json) dùng `2.0-scaffold` cho mục tiêu thiết kế có `available: false` và firmware `UNAVAILABLE`. Schema điều khiển thực thi chấp nhận `1.0-scaffold` và từ chối phiên bản trong ví dụ. Lưu ví dụ và schema logic làm hai bằng chứng riêng.
 
-CircuitGraph 1.0/1.1 và bản bổ sung 1.2, Assignment 1.0 và bản bổ sung 2.0, Physical Lab 1.0 và Hardware RPC cục bộ 2.0 có phiên bản độc lập. Bao lệnh logic, miền thanh ghi, khung nhị phân, firmware và hồ sơ phần cứng cũng là các miền riêng. Khi thiếu trình điều khiển vật lý, StationCapabilities vẫn báo giao thức FPGA `UNAVAILABLE`. Chỉ công bố khả năng vật lý sau khi đã triển khai, đo kiểm và xác nhận tương thích.
+CircuitGraph 1.3, Assignment 3.0, Physical Lab 1.0 và Hardware RPC cục bộ 2.0 có phiên bản độc lập. Bao lệnh logic, miền thanh ghi, khung nhị phân, firmware và hồ sơ phần cứng cũng là các miền riêng. Khi thiếu trình điều khiển vật lý, StationCapabilities vẫn báo giao thức FPGA `UNAVAILABLE`. Chỉ công bố khả năng vật lý sau khi đã triển khai, đo kiểm và xác nhận tương thích.
 
 Xem [bảng lệnh gốc](../../contracts/fpga-protocol/commands.md), [định dạng gói](../../contracts/fpga-protocol/packet-format.md), [bản đồ thanh ghi](../../contracts/fpga-protocol/register-map.md) và [ma trận phiên bản](../../contracts/fpga-protocol/versions.md).

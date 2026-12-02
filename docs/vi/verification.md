@@ -19,6 +19,11 @@ Chạy bộ kiểm tra ánh xạ trước khi đóng gói để đối chiếu b
 node tools/resource-layout.mjs --check
 ~~~
 
+Chạy `cargo test --locked --test hardware_v2_parity` để đối chiếu descriptor
+chuẩn với [fixture RPC v2 cũ](../../tests/fixtures/rpc/legacy-v2/rpc_v2.proto).
+Trình kiểm tra gói xác nhận crate chứa đầu vào build này, gói chạy cung cấp
+descriptor chuẩn và hồ sơ lịch sử nằm ngoài cả hai gói.
+
 ## Kiểm chứng adapter trao đổi
 
 Build crate Contracts mặc định từ thư mục gốc. Dùng manifest adapter riêng

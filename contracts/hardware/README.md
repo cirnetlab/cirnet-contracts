@@ -1,11 +1,12 @@
 # Hardware RPC resource identities
 
-`v2/rpc_v2.proto` is the current CIRNET lifecycle contract and uses the
-`cirnet.hardware.v2` package. Generated server registration also serves the
-legacy `netcircuit.hardware.v2` route. Synchronous clients try the canonical
-route and retry the legacy route only for an unsupported method.
+[The canonical lifecycle protobuf](rpc/v2/rpc_v2.proto) uses the
+`cirnet.hardware.v2` package. The published Python profile also served the
+legacy `netcircuit.hardware.v2` route and retried it after `UNIMPLEMENTED`.
 
 The deprecated `experiment.proto`, `instrument.proto`, and `station.proto`
 resources preserve their original v1 namespace for legacy serialized and source
-compatibility. They are not active lifecycle-codegen inputs. Frozen v2 source
-and wire evidence remain in `contracts/compatibility/2026-10-16`.
+compatibility. Lifecycle code generation uses the canonical protobuf. The
+[legacy v2 protobuf](../../tests/fixtures/rpc/legacy-v2/rpc_v2.proto) supplies
+the descriptor parity test. The [compatibility archive](../../docs/history/compatibility/2026-10-16/README.md)
+preserves its provenance.

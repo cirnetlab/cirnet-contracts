@@ -30,18 +30,16 @@ The profile extends the handoff beside Foundation `1.0.0-candidate.2`. Select it
 
 The checked-in browser projection includes the profile's DTOs and validators. Operation bindings for `/api/v3` are generated from the compatible Remote export. After a schema or manifest change, regenerate the browser projection and its fingerprints together. [SDK verification](../native.md#generate-and-verify-the-sdk)
 
-The [source baseline](../../../contracts/compatibility/2026-10-16/baseline.json) preserves pre-W1 schema and protobuf source bytes and their recorded Git provenance. The [public wire baseline](../../../contracts/compatibility/2026-10-16/public-wire-baseline.json) records post-W7 public operation and schema shapes and NCAP layout anchors. Both are supported unpublished baselines. They do not establish a released ABI or hardware operation. The public snapshot records the reviewed workspace without inventing a commit or tag for the phase.
+## Verification and historical records
 
-## Comparison scope
+The Rust generator checks operation ID uniqueness across direct HTTP operations in the handoff before selecting SDK routes. It rejects unsupported operation-bearing shapes such as webhooks, callbacks and referenced path items. Run the current SDK, NCAP and RPC checks from the [verification guide](../verification.md).
 
-The Python and Rust generators check operation ID uniqueness across direct HTTP operations in the handoff before selecting the SDK routes. They reject unsupported operation-bearing shapes such as webhooks, callbacks and referenced path items. The wire comparison also protects the IDs and shapes already recorded for supported consumers.
-
-Schema and operation descriptions, titles and examples are editorial. The checker traverses actual schema positions. A property named `description`, or a default or example containing schema-like keys, remains data. Manifest ownership prose is outside the wire snapshot. Booleans and numbers remain distinct. NCAP magic, prefix, byte order, records, versions and resource limits are part of the supported format.
+The [2026-10-16 archive](../../history/compatibility/2026-10-16/README.md) preserves the unpublished pre-W1 source and post-W7 public wire snapshots as repository history. The [RPC parity fixture](../../../tests/fixtures/rpc/legacy-v2/rpc_v2.proto) retains the frozen protobuf bytes for descriptor comparison. The native runtime bundle ships the canonical RPC contract.
 
 ## Name migration
 
-Current schema hosts and the RPC v2 package use canonical CIRNET names. The Contracts 0.3.0-dev.1 native package exposes the canonical descriptor only. Offline URI aliases and the older RPC route remain part of the published comparison inputs. The source identity comparison reverses only the exact approved spelling substitutions before comparing original digests. The frozen OpenAPI retains legacy metadata alongside the canonical alias. Inconsistent alias metadata fails. Its exact health service names `cirnet-api` and `netcircuit-api` are accepted together. Other values and shapes receive no widening exemption.
+Current schema hosts and the RPC v2 package use canonical CIRNET names. The native package exposes the canonical descriptor, and the offline registry resolves the supported schema URI aliases. The original spelling comparison and the health service aliases are recorded in the [archived notes](../../history/compatibility/2026-10-16/original-notes.md).
 
 The frozen handoff compares `cirnet_session` and `X-CIRNET-CSRF` as exact aliases for `netcircuit_session` and `X-CSRF-Token`. It records credential types, locations and requirements along with both capture media types. The Python profile exercised dual cookie, header and capture Accept behavior. The native candidate uses the canonical credentials and capture MIME. [Capture transport by profile](ncap.md#http-transport-by-profile)
 
-The three current graph schema titles use `CIRNET`. Exact per-file aliases recover the original `net*CIRCUIT` titles for frozen-source digest comparison only. The preserved baseline bytes and digests remain the original evidence. See the [original compatibility reference](../../../contracts/compatibility/README.md).
+CircuitGraph 1.3 is the current graph exchange profile. The [CircuitGraph recovery guide](circuit-graph.md#offline-recovery) points to the retained candidate for 1.0–1.2.

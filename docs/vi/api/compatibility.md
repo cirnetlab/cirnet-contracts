@@ -30,20 +30,16 @@ Profile mở rộng bản bàn giao bên cạnh Foundation `1.0.0-candidate.2`. 
 
 Bản chiếu browser trong kho chứa DTO và validator của profile. Binding cho `/api/v3` được sinh từ bản xuất Remote tương thích. Sau khi thay đổi schema hoặc manifest, sinh lại bản chiếu browser cùng các fingerprint. [Kiểm tra SDK](../native.md#sinh-và-kiểm-chứng-sdk)
 
-[Mốc mã nguồn](../../../contracts/compatibility/2026-10-16/baseline.json) giữ byte mã nguồn schema và protobuf trước W1 cùng nguồn gốc Git đã ghi. [Mốc định dạng truyền công khai](../../../contracts/compatibility/2026-10-16/public-wire-baseline.json) ghi cấu trúc thao tác và schema công khai sau W7 cùng các mốc bố cục NCAP. Cả hai là mốc được hỗ trợ nhưng chưa phát hành. Chúng không xác nhận ABI đã phát hành hoặc thao tác phần cứng. Bản chụp công khai ghi lại không gian làm việc đã rà soát, không tạo commit hay tag giả cho giai đoạn đó.
+## Kiểm chứng và hồ sơ lịch sử
 
-## Phạm vi đối chiếu
+Trình sinh Rust kiểm tra tính duy nhất của ID trên toàn bộ thao tác HTTP trực tiếp trước khi chọn các tuyến SDK. Trình sinh từ chối các cấu trúc chưa hỗ trợ như webhook, callback và path item qua tham chiếu. Chạy các kiểm tra SDK, NCAP và RPC hiện hành theo [hướng dẫn kiểm chứng](../verification.md).
 
-Trình sinh Python và Rust kiểm tra ID duy nhất trên toàn bộ thao tác HTTP trực tiếp của bản bàn giao trước khi chọn các tuyến SDK. Chúng từ chối cấu trúc thao tác chưa hỗ trợ như webhook, callback và path item qua tham chiếu. Phép so sánh định dạng truyền bảo vệ ID và cấu trúc đã ghi cho các bên tiêu thụ được hỗ trợ.
-
-Mô tả, tiêu đề và ví dụ của schema và thao tác là nội dung biên tập. Trình kiểm tra chỉ đi qua vị trí schema thực sự. Thuộc tính tên `description`, hoặc mặc định hay ví dụ chứa khóa giống schema, vẫn là dữ liệu. Nội dung mô tả quyền sở hữu trong manifest nằm ngoài bản chụp định dạng truyền. Boolean và số vẫn phân biệt. Magic, tiền tố, thứ tự byte, bản ghi, phiên bản và giới hạn tài nguyên NCAP thuộc định dạng được hỗ trợ.
-
-Lệnh kiểm tra không có chế độ cập nhật mốc. Thay đổi phá vỡ tương thích cần phiên bản và cách di chuyển tường minh hoặc quyết định chính sách tương thích đã rà soát. Lưu bản chụp trước đó cùng bằng chứng cho bản thay thế. Chỉ sinh lại dữ liệu không cho phép đổi cấu trúc đã hỗ trợ. CI còn kiểm tra mốc byte schema và proto gốc, bộ dữ liệu Python và trình duyệt dùng chung, ca sửa đổi phải bị từ chối, thao tác được sinh và tài nguyên đã cài. Hành vi bên tiêu thụ, an toàn điện và khả năng vật lý cần kiểm tra riêng.
+[Hồ sơ ngày 2026-10-16](../../history/compatibility/2026-10-16/README.md) giữ bản chụp mã nguồn trước W1 và định dạng truyền công khai sau W7 trong lịch sử kho. Đây là các mốc chưa phát hành. [Fixture RPC](../../../tests/fixtures/rpc/legacy-v2/rpc_v2.proto) giữ nguyên byte protobuf để đối chiếu descriptor. Gói chạy native chứa hợp đồng RPC chuẩn.
 
 ## Chuyển đổi tên
 
-Tên máy chủ schema và gói RPC v2 hiện tại dùng tên CIRNET chuẩn. Gói native Contracts 0.3.0-dev.1 chỉ xuất descriptor chuẩn. Bí danh URI ngoại tuyến và tuyến RPC cũ thuộc đầu vào đối chứng đã công bố. Phép so sánh định danh mã nguồn chỉ đảo các thay thế chính tả đã duyệt trước khi đối chiếu mã băm gốc. OpenAPI đã chốt giữ siêu dữ liệu cũ cùng bí danh chuẩn. Siêu dữ liệu bí danh không nhất quán làm kiểm tra thất bại. Hai tên dịch vụ kiểm tra trạng thái chính xác `cirnet-api` và `netcircuit-api` được chấp nhận trong bản chụp này. Các giá trị và cấu trúc khác không có ngoại lệ nới rộng.
+Tên máy chủ schema và gói RPC v2 hiện tại dùng tên CIRNET chuẩn. Gói native xuất descriptor chuẩn. Registry ngoại tuyến phân giải các bí danh URI schema được hỗ trợ. [Ghi chú gốc](../../history/compatibility/2026-10-16/original-notes.md) lưu cách đối chiếu tên và các bí danh dịch vụ kiểm tra trạng thái.
 
 Bản bàn giao đã chốt đối chiếu `cirnet_session` và `X-CIRNET-CSRF` như bí danh chính xác của `netcircuit_session` và `X-CSRF-Token`. Bản chụp ghi loại, vị trí và yêu cầu thông tin xác thực cùng hai kiểu media bản ghi đo. Profile Python đã kiểm thử cả hai tên cookie, header và Accept. Ứng viên native dùng thông tin xác thực và MIME bản ghi đo chuẩn. [Truyền tải theo profile](ncap.md#truyền-tải-http-theo-profile)
 
-Ba tiêu đề schema đồ thị hiện tại dùng `CIRNET`. Bí danh chính xác theo từng tệp chỉ khôi phục tiêu đề `net*CIRCUIT` ban đầu để đối chiếu mã băm mã nguồn đã chốt. Byte và mã băm mốc được giữ làm bằng chứng gốc. Xem [tài liệu tương thích gốc](../../../contracts/compatibility/README.md).
+CircuitGraph 1.3 là profile trao đổi đồ thị hiện hành. [Hướng dẫn khôi phục CircuitGraph](circuit-graph.md#khôi-phục-ngoại-tuyến) dẫn đến ứng viên đã lưu cho bản 1.0–1.2.

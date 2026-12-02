@@ -33,6 +33,6 @@ The conceptual `1.0-reserved` register domains cover identification and capabili
 
 The [capability example](../../tests/fixtures/design/examples/v1-target-capabilities.json) uses `2.0-scaffold` for a design target with `available: false` and firmware `UNAVAILABLE`. The executable control schema accepts `1.0-scaffold` and rejects the example's version. Keep the example and the logical schema as separate evidence.
 
-CircuitGraph 1.0/1.1 and additive 1.2, Assignment 1.0 and additive 2.0, Physical Lab 1.0 and local Hardware RPC 2.0 have independent versions. The logical envelope, register domains, binary framing, firmware and hardware profile are separate domains as well. Absent physical drivers still report FPGA protocol `UNAVAILABLE` in StationCapabilities. Implemented, measured and compatible hardware is required before advertising physical capabilities.
+CircuitGraph 1.3, Assignment 3.0, Physical Lab 1.0 and local Hardware RPC 2.0 have independent versions. The logical envelope, register domains, binary framing, firmware and hardware profile are separate domains as well. Absent physical drivers still report FPGA protocol `UNAVAILABLE` in StationCapabilities. Implemented, measured and compatible hardware is required before advertising physical capabilities.
 
 See the original [command table](../../contracts/fpga-protocol/commands.md), [packet format](../../contracts/fpga-protocol/packet-format.md), [register map](../../contracts/fpga-protocol/register-map.md) and [version matrix](../../contracts/fpga-protocol/versions.md).

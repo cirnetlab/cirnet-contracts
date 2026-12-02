@@ -16,8 +16,8 @@ The [Ecosystem Architecture](https://github.com/cirnetlab/cirnet-rules/blob/mast
 
 | Topic | Current boundary and reference |
 | --- | --- |
-| CircuitGraph | CircuitGraph 1.3 is the canonical exchange. Existing consumers still use 1.0–1.2. Visual geometry carries no electrical connectivity. See [CircuitGraph](api/circuit-graph.md) and [flexible placement](../../contracts/design/flexible-placement.md). |
-| Assignment and physical lab | Assignment 1.0 remains available alongside AssignmentDefinitionV2 2.0. Physical Lab 1.0 has its own version. See [assignment](assignment.md) and [Physical Lab](api/physical-lab.md). |
+| CircuitGraph | CircuitGraph 1.3 is the canonical exchange. Visual geometry carries no electrical connectivity. See [CircuitGraph](api/circuit-graph.md). |
+| Assignment and physical lab | AssignmentDefinitionV3 3.0 references CircuitGraph 1.3. Physical Lab 1.0 has its own version. See [assignment](assignment.md) and [Physical Lab](api/physical-lab.md). |
 | Public API and real-time | Remote owns operation registration. The frozen FastAPI handoff preserves the Python API. The native candidate exports its supported operations for its own SDK build. See [release and OpenAPI identities](api/compatibility.md#release-and-openapi-identities). |
 | Capture | [NCAP formats](api/ncap.md) describe v1 digital event and v2 sampled formats. Validate layout and limits independently of application version. |
 | Editor and memory | See [editor descriptors and properties](../../contracts/design/README.md), [catalog authoring](catalog.md) and [memory images](memory.md). |
@@ -36,14 +36,16 @@ The `cirnet-contracts-native` crate resolves both schema URI hosts offline from 
 | Path | Responsibility |
 | --- | --- |
 | `src/` and `build.rs` | Rust contract models, validation, NCAP codecs, generator, CLI and Hardware RPC compilation. `src/python_tests.rs` exposes the test-only PyO3 bridge. |
-| [`contracts/`](../../contracts/README.md) | Schema and protocol resources at their registered paths. `circuit/` groups canonical exchange and supported older graph schemas. `design/` owns visual, mounting, geometry and signal schemas. `catalog/mechanics/` owns authored topology and mechanics. |
+| [`contracts/`](../../contracts/README.md) | Schema and protocol resources at their registered paths. `circuit/` owns canonical exchange. `design/` owns visual, mounting, geometry and signal schemas. `catalog/mechanics/` owns authored topology and mechanics. |
 | [`contracts/catalog/`](../../contracts/catalog/README.md) | Editable device definitions. Rust projects physical part and signal-port catalogs into the runtime paths in `contracts/design-models/`. |
 | `contracts/browser/` and [`packages/public-sdk/`](../../packages/public-sdk/README.md) | Checked-in browser projections support local bootstrap and parity. The npm package builds the same consumer layout from a generated projection. `artifacts.json` records historical copies. |
 | `packages/format-projection/` | Optional bridge from portable Format Core to canonical exchange. Contracts Core builds and packages independently. |
 | `tools/codegen/` and `tools/` | Node emitter and graph checks, native packaging and source identity, and native and SDK verification. `scripts/` keeps the established downstream entrypoints. [Build commands](native.md) |
 | [`packages/artifact-paths/`](../../packages/artifact-paths/README.md) | Independently packaged allocator and Python bridge for external outputs. |
 | [`tests/fixtures/`](../../tests/fixtures/README.md) and `contracts/fixtures/` | Current conformance inputs and frozen parity oracles. `tests/fixtures/design/` feeds the selected design parity cases into the existing SDK fixture layout. `contracts/design-models/fixtures/` retains the inputs referenced at their existing resource paths. |
-| [`contracts/compatibility/`](../../contracts/compatibility/README.md) and [`contracts/catalog-source/`](../../contracts/catalog-source/README.md) | Historical wire and catalog evidence. The catalog mirror is retained in the native resource inventory for compatibility. Current generation reads `contracts/catalog/`. |
+| [RPC parity fixture](../../tests/fixtures/rpc/legacy-v2/rpc_v2.proto) | Frozen RPC v2 protobuf used for descriptor parity. The Cargo source archive includes this build input. |
+| [Compatibility archive](../history/compatibility/2026-10-16/README.md) | Historical schema and wire records outside the product packages. |
+| [`contracts/catalog-source/`](../../contracts/catalog-source/README.md) | Catalog mirror retained in the native resource inventory for compatibility. Current generation reads `contracts/catalog/`. |
 
 The root crate provides Contracts Core. The Format Projection adapter and both
 npm packages have their own manifests under `packages/`. Core requires neither
@@ -63,17 +65,17 @@ keeps its generated layout and its independent schema and OpenAPI fingerprints.
 | Contract | Status and use |
 | --- | --- |
 | CircuitGraph 1.3 | CURRENT for independent exchange |
-| CircuitGraph 1.0 and 1.1, and CircuitGraph 1.2 | SUPPORTED for existing consumers and explicit migration. The first two versions share a schema and the existing union covers 1.0–1.2. |
+| CircuitGraph 1.0–1.2 | RETIRED from the native product. See [offline recovery](api/circuit-graph.md#offline-recovery). |
 | Hardware RPC 2.0 | CURRENT |
 | Hardware RPC v1 | LEGACY, retained for historical compatibility |
-| Assignment 1.0 and 2.0, Flexible Mount 1.0 and 1.1 | SUPPORTED in their respective profiles |
-| Memory Image 1.0, Physical Lab 1.0 and Public Placement API 2.0 | SUPPORTED, independently versioned |
+| Assignment 3.0 | CURRENT for authoring and authorized views. Earlier versions remain in the frozen Foundation revisions. |
+| Flexible Mount, Memory Image 1.0 and Physical Lab 1.0 | Independently versioned. See the resource manifest for registered profiles. |
 
 ## Relocated implementation
 
 | Previous path | Current source |
 | --- | --- |
-| `contracts/circuit-schema/` and `contracts/memory/` | `contracts/circuit/` and `contracts/circuit/legacy/` |
+| `contracts/circuit-schema/` and `contracts/memory/` | `contracts/circuit/` and `contracts/circuit/memory-image.schema.json` |
 | `contracts/design-models/` and `device-library/` | `contracts/design/` and `contracts/catalog/` |
 | `contracts/physical-lab/`, `contracts/assignment/` and `contracts/public/` | `contracts/lab/` and `contracts/api/` |
 | `contracts/hardware/v2/`, hardware v1 protos and FPGA control schema | `contracts/hardware/rpc/{v2,legacy}/` and `contracts/hardware/fpga/` |
