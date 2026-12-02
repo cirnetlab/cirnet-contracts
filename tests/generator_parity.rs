@@ -11,10 +11,7 @@ fn copy_sources(from: &Path, to: &Path) {
         let name = entry.file_name();
         let path = entry.path();
         if path.is_dir() {
-            if !matches!(
-                name.to_str(),
-                Some("browser" | "catalog-source" | "boundary" | "__pycache__")
-            ) {
+            if !matches!(name.to_str(), Some("browser" | "boundary" | "__pycache__")) {
                 copy_sources(&path, &to.join(name));
             }
         } else if !matches!(
@@ -166,6 +163,10 @@ fn legacy_source_layout_projects_identical_browser_assets() {
     copy_sources(
         &current.join("tests/fixtures/design"),
         &legacy.join("contracts/design-models/fixtures"),
+    );
+    copy_sources(
+        &current.join("tests/fixtures/capture"),
+        &legacy.join("contracts/fixtures/capture"),
     );
     let legacy_output = run.path().join("legacy-output");
     generate(&legacy, &legacy_output, &node_tools, None).unwrap();

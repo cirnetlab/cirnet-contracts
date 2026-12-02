@@ -32,13 +32,13 @@ Bản chiếu browser trong kho chứa DTO và validator của profile. Binding 
 
 ## Kiểm chứng và hồ sơ lịch sử
 
-Trình sinh Rust kiểm tra tính duy nhất của ID trên toàn bộ thao tác HTTP trực tiếp trước khi chọn các tuyến SDK. Trình sinh từ chối các cấu trúc chưa hỗ trợ như webhook, callback và path item qua tham chiếu. Chạy các kiểm tra SDK, NCAP và RPC hiện hành theo [hướng dẫn kiểm chứng](../verification.md).
+Trình sinh Rust kiểm tra tính duy nhất của ID trên toàn bộ thao tác HTTP trực tiếp trước khi chọn các tuyến SDK. Trình sinh nhận diện DTO của thao tác qua `x-cirnet-contract` và từ chối các cấu trúc chưa hỗ trợ như webhook, callback và path item qua tham chiếu. Chạy các kiểm tra SDK, NCAP và RPC hiện hành theo [hướng dẫn kiểm chứng](../verification.md).
 
-[Hồ sơ ngày 2026-10-16](../../history/compatibility/2026-10-16/README.md) giữ bản chụp mã nguồn trước W1 và định dạng truyền công khai sau W7 trong lịch sử kho. Đây là các mốc chưa phát hành. [Fixture RPC](../../../tests/fixtures/rpc/legacy-v2/rpc_v2.proto) giữ nguyên byte protobuf để đối chiếu descriptor. Gói chạy native chứa hợp đồng RPC chuẩn.
+[Hồ sơ trước W1 và sau W7](../../history/compatibility/pre-w1-post-w7/README.md) giữ bản chụp mã nguồn trước W1 và định dạng truyền công khai sau W7 trong lịch sử kho. Đây là các mốc chưa phát hành. [Fixture RPC](../../../tests/fixtures/rpc/legacy-v2/rpc_v2.proto) giữ nguyên byte protobuf để đối chiếu descriptor. Gói chạy native chứa hợp đồng RPC chuẩn.
 
 ## Chuyển đổi tên
 
-Tên máy chủ schema và gói RPC v2 hiện tại dùng tên CIRNET chuẩn. Gói native xuất descriptor chuẩn. Registry ngoại tuyến phân giải các bí danh URI schema được hỗ trợ. [Ghi chú gốc](../../history/compatibility/2026-10-16/original-notes.md) lưu cách đối chiếu tên và các bí danh dịch vụ kiểm tra trạng thái.
+Tên máy chủ schema và gói RPC v2 hiện tại dùng tên CIRNET chuẩn. Gói native xuất descriptor chuẩn. Registry ngoại tuyến phân giải các bí danh URI schema được hỗ trợ. [Ghi chú gốc](../../history/compatibility/pre-w1-post-w7/original-notes.md) lưu cách đối chiếu tên và các bí danh dịch vụ kiểm tra trạng thái.
 
 Bản bàn giao đã chốt đối chiếu `cirnet_session` và `X-CIRNET-CSRF` như bí danh chính xác của `netcircuit_session` và `X-CSRF-Token`. Bản chụp ghi loại, vị trí và yêu cầu thông tin xác thực cùng hai kiểu media bản ghi đo. Profile Python đã kiểm thử cả hai tên cookie, header và Accept. Ứng viên native dùng thông tin xác thực và MIME bản ghi đo chuẩn. [Truyền tải theo profile](ncap.md#truyền-tải-http-theo-profile)
 

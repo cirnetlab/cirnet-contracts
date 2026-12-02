@@ -44,20 +44,19 @@ The `cirnet-contracts-native` crate resolves both schema URI hosts offline from 
 | [`packages/artifact-paths/`](../../packages/artifact-paths/README.md) | Independently packaged allocator and Python bridge for external outputs. |
 | [`tests/fixtures/`](../../tests/fixtures/README.md) and `contracts/fixtures/` | Current conformance inputs and frozen parity oracles. `tests/fixtures/design/` feeds the selected design parity cases into the existing SDK fixture layout. `contracts/design-models/fixtures/` retains the inputs referenced at their existing resource paths. |
 | [RPC parity fixture](../../tests/fixtures/rpc/legacy-v2/rpc_v2.proto) | Frozen RPC v2 protobuf used for descriptor parity. The Cargo source archive includes this build input. |
-| [Compatibility archive](../history/compatibility/2026-10-16/README.md) | Historical schema and wire records outside the product packages. |
-| [`contracts/catalog-source/`](../../contracts/catalog-source/README.md) | Catalog mirror retained in the native resource inventory for compatibility. Current generation reads `contracts/catalog/`. |
+| [Compatibility archive](../history/compatibility/pre-w1-post-w7/README.md) | Historical schema and wire records outside the product packages. |
+| [Hardware RPC v1 archive](../history/hardware-rpc-v1/README.md) | Retired protobuf sources preserved outside the product packages. |
 
 The root crate provides Contracts Core. The Format Projection adapter and both
 npm packages have their own manifests under `packages/`. Core requires neither
 Format Core nor Project Manager.
 
-The resource alias map records the legacy checkout and distribution paths.
-Edit the source paths in `contracts/manifest.json` and run
-`node tools/resource-layout.mjs --sync` after updating an aliased source.
-The verifier checks byte equality. Cargo includes the aliases required by
-archive consumers. The Windows resource bundle keeps its established path
-inventory and receives a projected manifest with matching paths. The SDK
-keeps its generated layout and its independent schema and OpenAPI fingerprints.
+The [resource alias map](../../tools/resource-aliases.json) lists paths still
+used by Interface, Hardware, Embedded Hardware or Remote. Edit the canonical
+source and run `node tools/resource-layout.mjs --sync` after changing an
+aliased file. The verifier checks byte equality. The Windows bundle projects
+the manifest to match its packaged paths. The SDK has its own generated layout
+and independent schema and OpenAPI fingerprints.
 [Release and OpenAPI identities](api/compatibility.md#release-and-openapi-identities)
 
 ## Contract lifecycle
@@ -67,7 +66,7 @@ keeps its generated layout and its independent schema and OpenAPI fingerprints.
 | CircuitGraph 1.3 | CURRENT for independent exchange |
 | CircuitGraph 1.0–1.2 | RETIRED from the native product. See [offline recovery](api/circuit-graph.md#offline-recovery). |
 | Hardware RPC 2.0 | CURRENT |
-| Hardware RPC v1 | LEGACY, retained for historical compatibility |
+| Hardware RPC v1 | RETIRED, preserved in the history archive |
 | Assignment 3.0 | CURRENT for authoring and authorized views. Earlier versions remain in the frozen Foundation revisions. |
 | Flexible Mount, Memory Image 1.0 and Physical Lab 1.0 | Independently versioned. See the resource manifest for registered profiles. |
 
@@ -78,7 +77,7 @@ keeps its generated layout and its independent schema and OpenAPI fingerprints.
 | `contracts/circuit-schema/` and `contracts/memory/` | `contracts/circuit/` and `contracts/circuit/memory-image.schema.json` |
 | `contracts/design-models/` and `device-library/` | `contracts/design/` and `contracts/catalog/` |
 | `contracts/physical-lab/`, `contracts/assignment/` and `contracts/public/` | `contracts/lab/` and `contracts/api/` |
-| `contracts/hardware/v2/`, hardware v1 protos and FPGA control schema | `contracts/hardware/rpc/{v2,legacy}/` and `contracts/hardware/fpga/` |
+| `contracts/hardware/v2/` and FPGA control schema | `contracts/hardware/rpc/v2/` and `contracts/hardware/fpga/` |
 | `adapters/format-projection/` and `tools/artifact-paths/` | `packages/format-projection/` and `packages/artifact-paths/` |
 | `tools/packaging/` and `tools/verification/` | `tools/` |
 | Circuit, capture and historical parity inputs | `tests/fixtures/{circuit,capture,legacy}/` |

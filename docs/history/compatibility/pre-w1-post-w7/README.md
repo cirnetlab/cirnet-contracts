@@ -1,6 +1,6 @@
-# Compatibility records for 2026-10-16
+# Pre-W1 and post-W7 compatibility records
 
-The folder name records the snapshot date in YYYY-MM-DD format. [Source baseline](baseline.json)
+The snapshot was recorded on 2026-10-16. [Source baseline](baseline.json)
 records the pre-W1 source paths, Git provenance and SHA-256 values. [Public wire baseline](public-wire-baseline.json)
 records the reviewed post-W7 operation and schema shapes and NCAP layout anchors.
 These records document an unpublished baseline. The paths in the JSON files

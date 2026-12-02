@@ -32,13 +32,13 @@ The checked-in browser projection includes the profile's DTOs and validators. Op
 
 ## Verification and historical records
 
-The Rust generator checks operation ID uniqueness across direct HTTP operations in the handoff before selecting SDK routes. It rejects unsupported operation-bearing shapes such as webhooks, callbacks and referenced path items. Run the current SDK, NCAP and RPC checks from the [verification guide](../verification.md).
+The Rust generator checks operation ID uniqueness across direct HTTP operations in the handoff before selecting SDK routes. It recognizes operation DTOs through `x-cirnet-contract` and rejects unsupported operation-bearing shapes such as webhooks, callbacks and referenced path items. Run the current SDK, NCAP and RPC checks from the [verification guide](../verification.md).
 
-The [2026-10-16 archive](../../history/compatibility/2026-10-16/README.md) preserves the unpublished pre-W1 source and post-W7 public wire snapshots as repository history. The [RPC parity fixture](../../../tests/fixtures/rpc/legacy-v2/rpc_v2.proto) retains the frozen protobuf bytes for descriptor comparison. The native runtime bundle ships the canonical RPC contract.
+The [Pre-W1 and post-W7 archive](../../history/compatibility/pre-w1-post-w7/README.md) preserves the unpublished pre-W1 source and post-W7 public wire snapshots as repository history. The [RPC parity fixture](../../../tests/fixtures/rpc/legacy-v2/rpc_v2.proto) retains the frozen protobuf bytes for descriptor comparison. The native runtime bundle ships the canonical RPC contract.
 
 ## Name migration
 
-Current schema hosts and the RPC v2 package use canonical CIRNET names. The native package exposes the canonical descriptor, and the offline registry resolves the supported schema URI aliases. The original spelling comparison and the health service aliases are recorded in the [archived notes](../../history/compatibility/2026-10-16/original-notes.md).
+Current schema hosts and the RPC v2 package use canonical CIRNET names. The native package exposes the canonical descriptor, and the offline registry resolves the supported schema URI aliases. The original spelling comparison and the health service aliases are recorded in the [archived notes](../../history/compatibility/pre-w1-post-w7/original-notes.md).
 
 The frozen handoff compares `cirnet_session` and `X-CIRNET-CSRF` as exact aliases for `netcircuit_session` and `X-CSRF-Token`. It records credential types, locations and requirements along with both capture media types. The Python profile exercised dual cookie, header and capture Accept behavior. The native candidate uses the canonical credentials and capture MIME. [Capture transport by profile](ncap.md#http-transport-by-profile)
 

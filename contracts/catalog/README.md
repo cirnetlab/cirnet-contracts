@@ -6,8 +6,8 @@ This folder separates legacy logical editor tools from selected physical parts. 
 
 The source files here are the editable device catalog authority. The native
 generator reads this directory and writes the runtime catalog and browser
-projections. The [historical package mirror](../catalog-source/README.md)
-records the layout used by installed Python wheels.
+projections. The [former Python package mirror](https://github.com/cirnetlab/cirnet-contracts/tree/7406fb9/contracts/catalog-source)
+is preserved in Git history.
 
 ## Phase 2 functional editor catalog
 

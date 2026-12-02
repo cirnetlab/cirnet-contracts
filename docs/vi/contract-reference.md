@@ -44,20 +44,18 @@ Crate `cirnet-contracts-native` phân giải ngoại tuyến cả hai host URI c
 | [`packages/artifact-paths/`](../../packages/artifact-paths/README.md) | Gói cấp phát đầu ra ngoài kho và cầu nối Python được phân phối riêng. |
 | [`tests/fixtures/`](../../tests/fixtures/README.md) và `contracts/fixtures/` | Dữ liệu kiểm tra tuân thủ và mốc đối chứng. `tests/fixtures/design/` cấp dữ liệu cho các fixture đối chứng thiết kế trong cấu trúc SDK hiện có. `contracts/design-models/fixtures/` giữ các đầu vào đang được tham chiếu theo đường dẫn tài nguyên. |
 | [Fixture đối chiếu RPC](../../tests/fixtures/rpc/legacy-v2/rpc_v2.proto) | Protobuf RPC v2 đã chốt để đối chiếu descriptor. Crate nguồn chứa đầu vào build này. |
-| [Hồ sơ tương thích](../history/compatibility/2026-10-16/README.md) | Bản chụp schema và định dạng truyền lưu ngoài các gói sản phẩm. |
-| [`contracts/catalog-source/`](../../contracts/catalog-source/README.md) | Gói native giữ bản sao danh mục để tương thích. Bộ sinh hiện tại đọc `contracts/catalog/`. |
+| [Hồ sơ tương thích](../history/compatibility/pre-w1-post-w7/README.md) | Bản chụp schema và định dạng truyền lưu ngoài các gói sản phẩm. |
+| [Hồ sơ Hardware RPC v1](../history/hardware-rpc-v1/README.md) | Các tệp protobuf đã ngừng dùng được lưu ngoài các gói sản phẩm. |
 
 Crate gốc cung cấp Contracts Core. Adapter Format Projection và hai gói npm
 có manifest riêng trong `packages/`. Core hoạt động độc lập với Format Core và
 Project Manager.
 
-Bảng ánh xạ ghi các đường dẫn checkout và phân phối cũ. Chỉnh sửa nguồn
-tại đường dẫn trong `contracts/manifest.json` rồi chạy
-`node tools/resource-layout.mjs --sync` sau khi cập nhật tài nguyên có ánh xạ.
-Trình kiểm tra đối chiếu từng byte. Cargo giữ các bản sao cần thiết cho bên
-đọc trực tiếp archive. Gói tài nguyên Windows giữ danh sách đường dẫn đã
-phát hành và nhận manifest được chiếu theo danh sách đó. SDK giữ cấu trúc
-đầu ra cùng dấu vân tay schema và OpenAPI độc lập.
+[Bảng ánh xạ](../../tools/resource-aliases.json) ghi các đường dẫn mà Interface,
+Hardware, Embedded Hardware hoặc Remote vẫn sử dụng. Chỉnh sửa tại nguồn chuẩn
+rồi chạy `node tools/resource-layout.mjs --sync` nếu tệp có ánh xạ. Trình kiểm tra
+đối chiếu từng byte. Gói Windows điều chỉnh manifest theo các đường dẫn đã đóng
+gói. SDK có cấu trúc đầu ra và dấu vân tay schema, OpenAPI độc lập.
 [Định danh phát hành và OpenAPI](api/compatibility.md#định-danh-phát-hành-và-openapi)
 
 ## Vòng đời hợp đồng
@@ -67,7 +65,7 @@ phát hành và nhận manifest được chiếu theo danh sách đó. SDK giữ
 | CircuitGraph 1.3 | CURRENT cho trao đổi độc lập |
 | CircuitGraph 1.0–1.2 | Đã ngừng dùng trong sản phẩm native. Xem [khôi phục ngoại tuyến](api/circuit-graph.md#khôi-phục-ngoại-tuyến). |
 | Hardware RPC 2.0 | CURRENT |
-| Hardware RPC v1 | LEGACY, giữ để tương thích lịch sử |
+| Hardware RPC v1 | Đã ngừng dùng, lưu trong hồ sơ lịch sử |
 | Assignment 3.0 | Hiện hành cho biên soạn và truy cập theo quyền. Các phiên bản trước nằm trong bản Foundation đã chốt. |
 | Flexible Mount, Memory Image 1.0 và Physical Lab 1.0 | Có phiên bản độc lập. Xem manifest tài nguyên để biết các profile đã đăng ký. |
 
@@ -78,7 +76,7 @@ phát hành và nhận manifest được chiếu theo danh sách đó. SDK giữ
 | `contracts/circuit-schema/` và `contracts/memory/` | `contracts/circuit/` và `contracts/circuit/memory-image.schema.json` |
 | `contracts/design-models/` và `device-library/` | `contracts/design/` và `contracts/catalog/` |
 | `contracts/physical-lab/`, `contracts/assignment/` và `contracts/public/` | `contracts/lab/` và `contracts/api/` |
-| `contracts/hardware/v2/`, proto Hardware v1 và schema điều khiển FPGA | `contracts/hardware/rpc/{v2,legacy}/` và `contracts/hardware/fpga/` |
+| `contracts/hardware/v2/` và schema điều khiển FPGA | `contracts/hardware/rpc/v2/` và `contracts/hardware/fpga/` |
 | `adapters/format-projection/` và `tools/artifact-paths/` | `packages/format-projection/` và `packages/artifact-paths/` |
 | `tools/packaging/` và `tools/verification/` | `tools/` |
 | Fixture mạch, bản ghi và nguồn đối chứng lịch sử | `tests/fixtures/{circuit,capture,legacy}/` |

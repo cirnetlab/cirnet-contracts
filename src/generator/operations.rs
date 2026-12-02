@@ -16,10 +16,7 @@ pub(super) fn bindings(document: &Value) -> Result<String> {
     }
     let canonical: BTreeSet<_> = object(&components["schemas"], "OpenAPI schemas")?
         .iter()
-        .filter(|(_, schema)| {
-            schema.get("x-cirnet-contract").is_some()
-                || schema.get("x-netcircuit-contract").is_some()
-        })
+        .filter(|(_, schema)| schema.get("x-cirnet-contract").is_some())
         .map(|(name, _)| name.as_str())
         .collect();
 
@@ -285,6 +282,32 @@ fn parameter_type(
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn requires_canonical_metadata_for_operation_dtos() {
+        let mut document = json!({
+            "components": {"schemas": {
+                "HealthResponse": {"x-netcircuit-contract": {}},
+                "ErrorEnvelope": {"x-cirnet-contract": {}}
+            }},
+            "paths": {"/api/health": {"get": {
+                "operationId": "getHealth",
+                "responses": {
+                    "200": {"content": {"application/json": {
+                        "schema": {"$ref": "#/components/schemas/HealthResponse"}
+                    }}},
+                    "500": {"content": {"application/json": {
+                        "schema": {"$ref": "#/components/schemas/ErrorEnvelope"}
+                    }}}
+                }
+            }}}
+        });
+        let error = bindings(&document).unwrap_err().to_string();
+        assert!(error.contains("noncanonical DTO: HealthResponse"));
+
+        document["components"]["schemas"]["HealthResponse"]["x-cirnet-contract"] = json!({});
+        assert!(bindings(&document).unwrap().contains("DTO.HealthResponse"));
+    }
 
     #[test]
     fn rejects_duplicate_ids_outside_generated_routes() {

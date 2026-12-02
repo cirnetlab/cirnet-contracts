@@ -46,13 +46,17 @@ if (crate) {
   const crateRoot = basename(crate, '.crate') + '/'
   assert(members.includes(crateRoot + 'tests/fixtures/rpc/legacy-v2/rpc_v2.proto'), 'Missing RPC parity fixture')
   assert(!members.some(path => path.startsWith(crateRoot + 'docs/history/') ||
-    path.startsWith(crateRoot + 'contracts/compatibility/')), 'Historical compatibility files in crate')
+    path.startsWith(crateRoot + 'contracts/compatibility/') ||
+    path.startsWith(crateRoot + 'contracts/catalog-source/') ||
+    path.startsWith(crateRoot + 'contracts/hardware/rpc/legacy/')), 'Historical compatibility files in crate')
 }
 
 const paths = manifest.files.map(file => file.path)
 assert.deepEqual((await inventory(root)).sort(), [...paths, manifestName].sort())
 assert(!paths.some(path => path.startsWith('resources/contracts/compatibility/')))
 assert(!paths.some(path => path.startsWith('resources/contracts/circuit/legacy/')))
+assert(!paths.some(path => path.startsWith('resources/contracts/catalog-source/')), 'Historical catalog mirror in runtime bundle')
+assert(!paths.some(path => path.startsWith('resources/contracts/hardware/rpc/legacy/')), 'Retired Hardware RPC v1 sources in runtime bundle')
 const licensing = ['LICENSE', 'LICENSING.md', 'LICENSES/GPL-3.0.txt', 'LICENSES/Apache-2.0.txt']
 for (const required of [binaryName, ...licensing, 'resources/contracts/manifest.json', 'resources/contracts/api/openapi.json', 'resources/contracts/profiles.json']) {
   assert(paths.includes(required), 'Missing packaged file: ' + required)

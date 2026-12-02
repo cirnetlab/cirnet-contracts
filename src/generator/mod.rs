@@ -256,7 +256,6 @@ fn check_manifest(source: &Source, entries: &[Entry]) -> Result<()> {
         "generated",
         "boundary",
         "browser",
-        "catalog-source",
     ];
     let folder = Path::new("contracts");
     for entry in fs::read_dir(source.path(folder)?)? {

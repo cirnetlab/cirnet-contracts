@@ -19,7 +19,7 @@ if(nativeMode&&(![native,crate,openapi].every(path=>isAbsolute(path??''))||
    !/^[a-f0-9]{64}$/.test(manifestSha256??'')||values.source||!values['node-tools'])){
   throw Error('Native SDK generation requires --native-bundle, --native-bundle-sha256, --native-crate, --remote-openapi and --node-tools')
 }
-const {validateArtifactDirectory}=await import(process.env.CIRNET_ARTIFACT_PATHS_MODULE??process.env.NETCIRCUIT_ARTIFACT_PATHS_MODULE??'@cirnet/artifact-paths')
+const {validateArtifactDirectory}=await import(process.env.CIRNET_ARTIFACT_PATHS_MODULE??'@cirnet/artifact-paths')
 const output=validateArtifactDirectory(resolve(values.output))
 await mkdir(output,{recursive:true})
 const run=await mkdtemp(resolve(output,'sdk-pack-'))
