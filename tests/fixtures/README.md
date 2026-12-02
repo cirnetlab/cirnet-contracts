@@ -4,7 +4,7 @@ The [SDK projection digests](sdk/projection-sha256.json) come from the previous 
 
 ## Hardware RPC descriptor parity
 
-The [legacy v2 protobuf](rpc/legacy-v2/rpc_v2.proto) preserves the published
+The [protobuf](rpc/rpc_v2.proto) preserves the published
 `netcircuit.hardware.v2` namespace. Rust builds its descriptor for
 [`hardware_v2_parity`](../hardware_v2_parity.rs) and the optional Python parity
 bridge. The Cargo source archive carries this build input. The native runtime
