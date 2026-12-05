@@ -4,6 +4,8 @@
 
 ## Unreleased
 
+- Encode typed NCAP1 records incrementally and inspect validated metadata without building event JSON.
+
 - Restore artifact session marker validation and align native package and parity checks with the relocated RPC fixtures.
 - Standardize the artifact allocator on the `cirnet_artifact_paths` Python import and `cirnet-artifact-paths` command.
 - Consolidate canonical sources and test fixtures. Generate distribution aliases, runtime catalogs and browser projections outside the checkout.

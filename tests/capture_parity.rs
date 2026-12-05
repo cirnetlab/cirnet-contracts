@@ -1,5 +1,6 @@
 use cirnet_contracts_native::capture::{
-    decode_digital, decode_sampled, encode_digital, encode_sampled, sampled_frame_time,
+    DigitalEncoder, DigitalEvent, decode_digital, decode_sampled, encode_digital, encode_sampled,
+    inspect_digital, sampled_frame_time,
 };
 use serde_json::{Value, json};
 use sha2::{Digest, Sha256};
@@ -51,16 +52,47 @@ fn shared_digital_corpus_preserves_order_timestamps_and_exact_bytes() {
         let id = &case["id"];
         if case["valid"] == false {
             assert_eq!(actual.unwrap_err().code(), "CAPTURE_CORRUPT", "{id}");
+            assert!(inspect_digital(&bytes).is_err(), "{id}");
             continue;
         }
         let actual = actual.unwrap_or_else(|error| panic!("{id}: {error}"));
         assert_eq!(actual, case["expected"], "{id}");
+        let metadata = inspect_digital(&bytes).unwrap();
+        let samples = actual["samples"].as_array().unwrap();
+        assert_eq!(metadata.sample_count, samples.len(), "{id}");
+        assert_eq!(json!(metadata.duration_ns), actual["duration_ns"], "{id}");
+        let signals: std::collections::BTreeSet<_> = samples
+            .iter()
+            .map(|sample| sample["signal"].as_str().unwrap())
+            .collect();
+        assert_eq!(
+            metadata.signals,
+            signals.into_iter().collect::<Vec<_>>(),
+            "{id}"
+        );
         if case["canonical_encoding"] == true {
             assert_eq!(
                 encode_digital(&actual["samples"], &actual["duration_ns"]).unwrap(),
                 bytes,
                 "{id}",
             );
+            let signals: Vec<_> = metadata.signals.into_iter().rev().collect();
+            let mut encoder = DigitalEncoder::new(&signals, metadata.duration_ns).unwrap();
+            for sample in samples {
+                encoder
+                    .push(DigitalEvent {
+                        channel: signals
+                            .iter()
+                            .position(|signal| sample["signal"] == *signal)
+                            .unwrap(),
+                        time_ns: sample["time_ns"].as_u64().unwrap(),
+                        state: sample["value"].as_u64().unwrap_or(2) as u8,
+                    })
+                    .unwrap();
+            }
+            let (typed, count) = encoder.finish().unwrap();
+            assert_eq!(typed, bytes, "{id}");
+            assert_eq!(count, samples.len(), "{id}");
         }
     }
 }

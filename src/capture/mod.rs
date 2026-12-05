@@ -108,6 +108,105 @@ pub fn encode_digital(samples: &Value, duration_ns: &Value) -> Result<Vec<u8>, C
     encode_digital_inner(samples, duration_ns).ok_or(CaptureError::InvalidCapture)
 }
 
+/// A digital event referencing the caller's signal table.
+#[derive(Clone, Copy, Debug, Eq, PartialEq)]
+pub struct DigitalEvent {
+    pub channel: usize,
+    pub time_ns: u64,
+    /// Zero for low, one for high and two for unknown.
+    pub state: u8,
+}
+
+/// Build canonical NCAP1 incrementally from validated, typed events.
+pub struct DigitalEncoder {
+    signals: Vec<String>,
+    indices: Vec<u16>,
+    duration_ns: u64,
+    body: Vec<u8>,
+}
+
+impl DigitalEncoder {
+    pub fn new(signals: &[String], duration_ns: u64) -> Result<Self, CaptureError> {
+        let limit = &layout().digital_v1;
+        if signals.len() > limit.max_channels
+            || duration_ns > MAX_SAFE_INTEGER
+            || signals.iter().any(String::is_empty)
+            || signals
+                .iter()
+                .try_fold(0_usize, |sum, signal| sum.checked_add(signal.len()))
+                .is_none_or(|bytes| bytes >= layout().max_header_bytes)
+        {
+            return Err(CaptureError::InvalidCapture);
+        }
+        let mut sorted = signals.to_vec();
+        sorted.sort_unstable();
+        if sorted.windows(2).any(|pair| pair[0] == pair[1]) {
+            return Err(CaptureError::InvalidCapture);
+        }
+        let indices = signals
+            .iter()
+            .map(|signal| {
+                sorted
+                    .binary_search(signal)
+                    .expect("canonical signal table") as u16
+            })
+            .collect();
+        Ok(Self {
+            signals: sorted,
+            indices,
+            duration_ns,
+            body: Vec::new(),
+        })
+    }
+
+    pub fn push(&mut self, event: DigitalEvent) -> Result<(), CaptureError> {
+        let config = &layout().digital_v1;
+        let channel = self
+            .indices
+            .get(event.channel)
+            .ok_or(CaptureError::InvalidCapture)?;
+        if self.body.len() >= config.max_events * DIGITAL_RECORD_BYTES
+            || event.time_ns > self.duration_ns
+            || event.state > 2
+        {
+            return Err(CaptureError::InvalidCapture);
+        }
+        self.body.extend_from_slice(&channel.to_le_bytes());
+        self.body.extend_from_slice(&event.time_ns.to_le_bytes());
+        self.body.push(if event.state == 2 {
+            config.unknown_value_code
+        } else {
+            event.state
+        });
+        Ok(())
+    }
+
+    pub fn finish(self) -> Result<(Vec<u8>, usize), CaptureError> {
+        let config = &layout().digital_v1;
+        let count = self.body.len() / DIGITAL_RECORD_BYTES;
+        let header = digital_header(&self.signals, count, self.duration_ns)
+            .ok_or(CaptureError::InvalidCapture)?;
+        let mut bytes = start_payload(config.version, &header, self.body.len())
+            .ok_or(CaptureError::InvalidCapture)?;
+        bytes.extend_from_slice(&self.body);
+        Ok((bytes, count))
+    }
+}
+
+fn digital_header(
+    signals: &[impl serde::Serialize],
+    count: usize,
+    duration: u64,
+) -> Option<Vec<u8>> {
+    serde_json::to_vec(&json!({
+        "encoding": layout().digital_v1.encoding,
+        "signals": signals,
+        "sample_count": count,
+        "duration_ns": duration,
+    }))
+    .ok()
+}
+
 fn encode_digital_inner(samples: &Value, duration_ns: &Value) -> Option<Vec<u8>> {
     let config = &layout().digital_v1;
     let samples = samples.as_array()?;
@@ -140,13 +239,7 @@ fn encode_digital_inner(samples: &Value, duration_ns: &Value) -> Option<Vec<u8>>
         return None;
     }
     let signals: Vec<_> = signals.into_iter().collect();
-    let header = serde_json::to_vec(&json!({
-        "encoding": config.encoding,
-        "signals": signals,
-        "sample_count": events.len(),
-        "duration_ns": duration,
-    }))
-    .ok()?;
+    let header = digital_header(&signals, events.len(), duration)?;
     let mut payload = start_payload(config.version, &header, events.len() * DIGITAL_RECORD_BYTES)?;
     for (signal, timestamp, value) in events {
         let channel = u16::try_from(signals.binary_search(&signal).ok()?).ok()?;
@@ -166,6 +259,38 @@ pub fn decode_digital(payload: &[u8]) -> Result<Value, CaptureError> {
 }
 
 fn decode_digital_inner(payload: &[u8]) -> Option<Value> {
+    let mut samples = Vec::new();
+    let (duration, _) = visit_digital(payload, |signal, timestamp, state| {
+        let value = if state == 2 { json!("X") } else { json!(state) };
+        samples.push(json!({"signal": signal, "time_ns": timestamp, "value": value}));
+    })?;
+    Some(json!({"samples":samples,"duration_ns":duration}))
+}
+
+/// Metadata from fully validated NCAP1 bytes, without materializing the events.
+pub struct DigitalMetadata {
+    pub duration_ns: u64,
+    pub sample_count: usize,
+    /// Sorted signal names that occur in the payload.
+    pub signals: Vec<String>,
+}
+
+pub fn inspect_digital(payload: &[u8]) -> Result<DigitalMetadata, CaptureError> {
+    let mut signals = BTreeSet::new();
+    let (duration_ns, sample_count) = visit_digital(payload, |signal, _, _| {
+        if !signals.contains(signal) {
+            signals.insert(signal.to_owned());
+        }
+    })
+    .ok_or(CaptureError::CaptureCorrupt)?;
+    Ok(DigitalMetadata {
+        duration_ns,
+        sample_count,
+        signals: signals.into_iter().collect(),
+    })
+}
+
+fn visit_digital(payload: &[u8], mut event: impl FnMut(&str, u64, u8)) -> Option<(u64, usize)> {
     let config = &layout().digital_v1;
     if payload.len()
         > PREFIX_BYTES + layout().max_header_bytes + config.max_events * DIGITAL_RECORD_BYTES
@@ -198,29 +323,21 @@ fn decode_digital_inner(payload: &[u8]) -> Option<Value> {
             return None;
         }
     }
-    let mut samples = Vec::with_capacity(count);
     for record in body.as_chunks::<DIGITAL_RECORD_BYTES>().0 {
         let channel = u16::from_le_bytes(record[..2].try_into().ok()?) as usize;
         let timestamp = u64::from_le_bytes(record[2..10].try_into().ok()?);
-        let signal = signals.get(channel)?;
+        let signal = signals.get(channel)?.as_str()?;
         if timestamp > duration {
             return None;
         }
         let value = match record[10] {
-            value @ (0 | 1) => json!(value),
-            value if value == config.unknown_value_code => json!("X"),
+            value @ (0 | 1) => value,
+            value if value == config.unknown_value_code => 2,
             _ => return None,
         };
-        samples.push(json!({"signal": signal, "time_ns": timestamp, "value": value}));
+        event(signal, timestamp, value);
     }
-    Some(Value::Object(
-        [
-            ("samples".to_owned(), Value::Array(samples)),
-            ("duration_ns".to_owned(), json!(duration)),
-        ]
-        .into_iter()
-        .collect(),
-    ))
+    Some((duration, count))
 }
 
 #[derive(Clone, Copy)]

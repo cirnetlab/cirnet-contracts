@@ -25,6 +25,8 @@ Giải mã giữ thứ tự sự kiện, kể cả khi dấu thời gian trùng 
 | Hệ thống Python 0.1.4 đã phát hành với Contracts 0.1.2 đã chọn | Trả `application/vnd.cirnet.capture; version=1` mặc định và khi được yêu cầu tường minh. Accept chỉ yêu cầu tên cũ nhận `application/vnd.netcircuit.capture; version=1` với cùng định dạng tải. Khi có cả hai tên, ưu tiên tên chuẩn. |
 | Ứng viên native 0.2.4 | Trả `application/vnd.cirnet.capture; version=1` mặc định và khi có tên chuẩn. Accept chỉ yêu cầu tên cũ nhận HTTP 406. |
 
+Codec Rust hỗ trợ mã hoá từng sự kiện có kiểu và đọc metadata NCAP1 đã kiểm chứng mà không cấp phát JSON cho từng mẫu. Hai đường xử lý dùng chung header và bố cục bản ghi v1.
+
 ## Khung mẫu phiên bản 2
 
 `AnalogCaptureDescriptor` 2.0 gồm toàn bộ phần đầu dự kiến, đúng `payload_byte_count` và `sha256` chữ thường của toàn bộ tải nhị phân. Giá trị trong `AnalogCaptureHeader` phải khớp bộ mô tả bất kể thứ tự trường JSON. Định danh và thế hệ bản ghi tham gia cả phép băm lẫn đối chiếu. Mã băm nằm ngoài phần đầu nhị phân để tránh phụ thuộc vòng.

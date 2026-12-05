@@ -14,6 +14,8 @@ The header contains exactly `encoding: "digital_events"`, the ordered `signals` 
 
 Decoding preserves event order, including equal or nonmonotonic timestamps. Values and timestamps retain the original samples. Timestamps are bounded by both the declared duration and 9,007,199,254,740,991. The channel table allows at most 4,096 unique nonempty names and a payload allows at most 100,000 events. The encoder sorts the channel table and preserves the committed legacy golden bytes.
 
+The Rust codec can encode typed events incrementally and inspect validated NCAP1 metadata without allocating event JSON. Both paths use the same v1 header and record layout.
+
 The capture payload endpoint and CaptureStore produce and validate v1. The SHA-256 covers the entire prefix, JSON header and body and is stored externally in CaptureMetadata. There is no checksum field in the v1 binary header.
 
 ### HTTP transport by profile
